@@ -1,18 +1,11 @@
-# Standard mode boot, run 50575491601, b91fc5ae6bde6aba62ab8e83f547b261d2bc93cb
+# APK, run 50580082114, d2db77b4ce236e8a05f9658f55b8fb7c8ee03f36
 
-- ikernel: success
-- boot: failure
+- ios-kept: success
+- ios: success
+- build: failure
 
-Run: https://github.com/JFredeluxe/iDroid/actions/runs/50575491601
+Run: https://github.com/JFredeluxe/iDroid/actions/runs/50580082114
 
-## boot-v1.log: first problems
-144:FAILED: standard mode
+## artifacts.log: first problems
 
-## boot-v2.log: first problems
-169:ok: standard mode
-
-## boot-v3.log: first problems
-193:ok: standard mode
-
-## boot-v4.log: first problems
-251:ok: standard mode
+## failed.log: first problems
