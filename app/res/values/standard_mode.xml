@@ -7,6 +7,7 @@
     <string name="standard_full">Full: no limit on iOS processes</string>
     <string name="standard_new">Standard mode is new. Widgets and background tasks in iOS may pause or take a moment to come back.</string>
     <string name="standard_detail">Standard mode needs no change to Android’s settings.\n\nFull mode runs every iOS service at once. It needs Android’s child process limit lifted, which only Developer options or a computer can do. Choose it only if you have done that: otherwise Android stops iOS.\n\nA change applies the next time iOS starts.</string>
+    <string name="standard_untested">Not proven yet: in our tests iOS did not reach its Home Screen with 40 processes or fewer, and Android allows an app 32. If iOS does not start, choose Full mode in Settings and lift Android’s limit.</string>
     <string name="standard_use">Use standard mode</string>
     <string name="standard_use_full">Use full mode</string>
 </resources>

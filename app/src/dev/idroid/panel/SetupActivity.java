@@ -627,6 +627,7 @@ public final class SetupActivity extends Activity {
         if (mac) macProcessLimit(p);
         else item(R.string.standard_item, Setup.processMode(this), GREEN);
         if (Setup.processLimit(this) > 0) text(body, getString(R.string.standard_new), 14, GREY);
+        if (Setup.processLimit(this) > 0) text(body, getString(R.string.standard_untested), 14, GREY);
 
         boolean battery = Setup.batteryUnrestricted(this);
         item(R.string.battery_item, getString(battery ? R.string.battery_off : R.string.battery_on), battery ? GREEN : AMBER);

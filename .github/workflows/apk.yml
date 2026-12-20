@@ -28,7 +28,7 @@ name: APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'standard-mode-apk']
     tags: ['v*']
     paths-ignore: ['site/**', '**/*.md', '.github/workflows/site.yml', '.github/workflows/issues.yml', '.github/workflows/pr-review.yml', '.github/workflows/docker.yml', '.github/workflows/cache-prune.yml', '.github/ISSUE_TEMPLATE/**', '.github/scripts/**', '.github/prompts/**']
   pull_request:
@@ -470,3 +470,33 @@ jobs:
             gh release create "$TAG" beta/iDroid-beta.apk beta/iDroid-beta.apk.sha256 --verify-tag \
               --prerelease --latest=false --title "iDroid beta $VERSION" --notes-file notes.md
           fi
+
+  # On a fork, where nobody watches the Actions page: what each job came to, the console output of
+  # the ones that failed, and the artifacts, written to the branch ci-results (scripts/ci-report.sh).
+  report:
+    if: always() && !cancelled() && github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/')
+    needs: [ios-kept, ios, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Console output of what failed, and the artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p logs/apk
+          # Not `gh run view --log-failed`: it refuses while this job, part of the run, is still going.
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" \
+                      --jq '.jobs[] | select(.conclusion == "failure") | .id'); do
+            { echo "=== job $id"; gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" 2>&1 | tail -n 300; } >> logs/apk/failed.log || true
+          done
+          touch logs/apk/failed.log
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+            --jq '.artifacts[] | "artifact \(.name) \(.size_in_bytes) bytes"' > logs/apk/artifacts.log || true
+      - name: Write the results to the branch ci-results
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: scripts/ci-report.sh
