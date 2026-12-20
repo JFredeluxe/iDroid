@@ -1981,6 +1981,20 @@ int lock_with_room() {
   }
 }
 
+// A start that was refused for lack of room, for the log: once a second at most, the program it
+// was to start and how many were refused since the last line. Which start cannot be had is what
+// tells whether the limit is too low for the system or only too tight for a moment.
+void note_refused(const char* path) {
+  static std::atomic<int64_t> last_ns{0};
+  static std::atomic<int> count{0};
+  count.fetch_add(1);
+  const int64_t now = steady_ns();
+  int64_t last = last_ns.load();
+  if (now - last < 1'000'000'000 || !last_ns.compare_exchange_strong(last, now)) return;
+  logf("ikernel: budget: %d starts refused, the last one of %s, by %s", count.exchange(0), path ? path : "?",
+       budget::basename(self().path).data());
+}
+
 // Releases the lock lock_with_room took.
 struct Admitted {
   Admitted() = default;
@@ -2768,6 +2782,7 @@ trap::Sys posix_spawn(trap::Ctx& c, const uint64_t* a) {
   } else {
     if (guest_sigchld_autoreap()) reap_auto_reaped_children();
     if (int err = lock_with_room()) {
+      note_refused(spawn_path);
       for (char** v : {argv, envp}) {
         if (!v) continue;
         for (char** s = v; *s; ++s) free(*s);

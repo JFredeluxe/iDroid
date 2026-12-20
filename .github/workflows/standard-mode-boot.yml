@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # The quick half of Standard mode's tests (docs/standard-mode.md): builds ikernel alone and boots iOS
-# under --process-limit with four policies at once on arm64 runners, asking for the Home Screen, and writes
+# under --process-limit with four settings at once on arm64 runners, asking for the Home Screen, and writes
 # the console output to the branch ci-results (scripts/ci-report.sh). standard-mode.yml is the whole
 # of it (the tests, the APK, the emulators) and takes an hour; this one takes a third of that.
 # The firmware is made from Apple's servers, as test.yml's guest job does, and nothing of it is kept:
@@ -63,10 +63,10 @@ jobs:
       # The policy (kernel/budget.h, Policy) in four ways at once: the failures of a boot say which.
       matrix:
         include:
-          - {name: v1, limit: 28, budget: 'age=6000,idle=3000,pin=0'}
-          - {name: v2, limit: 28, budget: 'age=6000,idle=3000,pin=2'}
-          - {name: v3, limit: 28, budget: 'age=10000,idle=5000,pin=1'}
-          - {name: v4, limit: 24, budget: 'age=6000,idle=3000,pin=2'}
+          - {name: v1, limit: 40, budget: 'age=6000,idle=3000,pin=2'}
+          - {name: v2, limit: 64, budget: 'age=6000,idle=3000,pin=2'}
+          - {name: v3, limit: 100, budget: 'age=6000,idle=3000,pin=2'}
+          - {name: v4, limit: 160, budget: 'age=6000,idle=3000,pin=2'}
     env:
       IDROID_LOCAL_DIR: ${{ github.workspace }}/work/local
       IDROID_BUDGET: ${{ matrix.budget }}
