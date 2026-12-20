@@ -1,0 +1,190 @@
+go: downloading github.com/blacktop/go-plist v1.0.2
+go: downloading github.com/blacktop/lzfse-cgo v1.3.0
+go: downloading github.com/klauspost/compress v1.20.2
+go: downloading github.com/ulikunitz/xz v0.5.17
+go: downloading golang.org/x/sys v0.50.0
+go: downloading github.com/apex/log v1.9.0
+go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+go: downloading github.com/dustin/go-humanize v1.1.0
+go: downloading github.com/fatih/color v1.19.0
+go: downloading github.com/vbauerster/mpb/v7 v7.5.3
+go: downloading golang.org/x/crypto v0.60.0
+go: downloading golang.org/x/sync v0.25.0
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading github.com/mattn/go-colorable v0.1.14
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d
+go: downloading github.com/mattn/go-runewidth v0.0.16
+go: downloading github.com/VividCortex/ewma v1.2.0
+go: downloading github.com/rivo/uniseg v0.4.7
+[#91b1d8 225MiB/10GiB(2%) CN:8 DL:292MiB ETA:36s]
+[#91b1d8 616MiB/10GiB(5%) CN:8 DL:349MiB ETA:29s]
+[#91b1d8 0.9GiB/10GiB(9%) CN:8 DL:367MiB ETA:26s]
+[#91b1d8 1.3GiB/10GiB(12%) CN:8 DL:375MiB ETA:25s]
+[#91b1d8 1.7GiB/10GiB(16%) CN:8 DL:380MiB ETA:23s]
+[#91b1d8 2.1GiB/10GiB(20%) CN:8 DL:382MiB ETA:22s]
+[#91b1d8 2.5GiB/10GiB(23%) CN:8 DL:383MiB ETA:21s]
+[#91b1d8 2.8GiB/10GiB(27%) CN:8 DL:385MiB ETA:20s]
+[#91b1d8 3.1GiB/10GiB(29%) CN:8 DL:374MiB ETA:20s]
+[#91b1d8 3.4GiB/10GiB(32%) CN:8 DL:364MiB ETA:20s]
+[#91b1d8 3.7GiB/10GiB(34%) CN:8 DL:359MiB ETA:19s]
+[#91b1d8 3.9GiB/10GiB(37%) CN:8 DL:345MiB ETA:19s]
+[#91b1d8 4.2GiB/10GiB(39%) CN:8 DL:331MiB ETA:19s]
+[#91b1d8 4.4GiB/10GiB(41%) CN:8 DL:316MiB ETA:20s]
+[#91b1d8 4.6GiB/10GiB(44%) CN:8 DL:301MiB ETA:20s]
+[#91b1d8 4.9GiB/10GiB(46%) CN:8 DL:286MiB ETA:20s]
+[#91b1d8 5.1GiB/10GiB(48%) CN:8 DL:271MiB ETA:20s]
+[#91b1d8 5.4GiB/10GiB(50%) CN:8 DL:255MiB ETA:21s]
+[#91b1d8 5.6GiB/10GiB(52%) CN:8 DL:252MiB ETA:20s]
+[#91b1d8 5.8GiB/10GiB(55%) CN:8 DL:249MiB ETA:19s]
+[#91b1d8 6.1GiB/10GiB(57%) CN:8 DL:247MiB ETA:18s]
+[#91b1d8 6.3GiB/10GiB(59%) CN:8 DL:246MiB ETA:17s]
+[#91b1d8 6.5GiB/10GiB(61%) CN:8 DL:245MiB ETA:16s]
+[#91b1d8 6.8GiB/10GiB(64%) CN:8 DL:245MiB ETA:15s]
+[#91b1d8 7.0GiB/10GiB(66%) CN:8 DL:244MiB ETA:15s]
+[#91b1d8 7.2GiB/10GiB(68%) CN:8 DL:243MiB ETA:14s]
+[#91b1d8 7.5GiB/10GiB(70%) CN:8 DL:243MiB ETA:13s]
+[#91b1d8 7.7GiB/10GiB(72%) CN:8 DL:242MiB ETA:12s]
+[#91b1d8 7.9GiB/10GiB(74%) CN:8 DL:241MiB ETA:11s]
+[#91b1d8 8.2GiB/10GiB(77%) CN:8 DL:241MiB ETA:10s]
+[#91b1d8 8.4GiB/10GiB(79%) CN:8 DL:240MiB ETA:9s]
+[#91b1d8 8.6GiB/10GiB(81%) CN:8 DL:237MiB ETA:8s]
+[#91b1d8 8.8GiB/10GiB(83%) CN:8 DL:235MiB ETA:7s]
+[#91b1d8 9.1GiB/10GiB(85%) CN:8 DL:235MiB ETA:6s]
+[#91b1d8 9.3GiB/10GiB(87%) CN:8 DL:235MiB ETA:5s]
+[#91b1d8 9.5GiB/10GiB(89%) CN:8 DL:234MiB ETA:4s]
+[#91b1d8 9.7GiB/10GiB(91%) CN:8 DL:233MiB ETA:3s]
+[#91b1d8 10GiB/10GiB(94%) CN:8 DL:234MiB ETA:2s]
+[#91b1d8 10GiB/10GiB(96%) CN:8 DL:234MiB ETA:1s]
+[#91b1d8 10GiB/10GiB(98%) CN:8 DL:238MiB]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+91b1d8|OK  |   269MiB/s|/home/runner/work/iDroid/iDroid/work/local/fw.ipsw
+
+Status Legend:
+(OK):download completed.
+fwprep: system took 1m43.268s
+step cryptex
+fwprep: cryptex took 31.433s
+step cache
+fwprep: cache took 100ms
+step registry
+fwprep: registry took 159ms
+step data
+fwprep: data took 2.746s
+step done
+no Home Screen within 600 s
+limit 28: at most 28 processes in 2894 looks
+ended for room: 2915, refused: 179
+most often ended:
+    211 /System/Library/Frameworks/HealthKit.framework/healthd
+    178 /usr/libexec/profiled
+    162 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod
+     92 /usr/libexec/audiomxd
+     90 /usr/libexec/cameracaptured
+     74 /System/Library/Frameworks/Accounts.framework/accountsd
+     72 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+     58 /usr/sbin/bluetoothd
+     58 /usr/libexec/fseventsd
+     58 /System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd
+     57 /usr/libexec/mobileactivationd
+     57 /usr/libexec/dasd
+     57 /System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd
+     57 /System/Library/CoreServices/powerd.bundle/powerd
+     56 /usr/libexec/mobileassetd
+who held the places, name(seconds lived/idle), the first look and the last two:
+ikernel: budget: 2 of 28: launchd(273/0)
+ikernel: budget: 28 of 28: launchd(848/0) profiled(3/1) runningboardd(574/7) configd(574/0) SpringBoard(574/19) keybagd(574/553) lsd(572/11) systemstatusd(2/2) healthd(2/1) accountsd(1/0) backboardd(574/0) mDNSResponder(1/1) logd_helper(7/0) containermanagerd(574/7) PerfPowerTelemetryClientRegistrationService(1/1) UserEventAgent(1/0) xpcproxy(0/0) logd(574/0) notifyd(574/0) usermanagerd(574/17) cfprefsd(573/3) cfprefsd(573/1) nehelper(1/0) MobileGestaltHelper(0/0) securityd(561/8) findmylocated(2/2) tccd(2/2) containermanagerd_system(2/1)
+ikernel: budget: 28 of 28: launchd(868/0) profiled(1/0) runningboardd(594/6) configd(594/0) SpringBoard(594/7) keybagd(594/573) lsd(592/31) healthd(1/0) PerfPowerTelemetryClientRegistrationService(1/0) biomed(1/1) backboardd(594/1) mDNSResponder(0/0) xpcproxy(0/0) containermanagerd(594/27) UserEventAgent(0/0) findmylocated(1/1) logd(594/0) notifyd(594/0) usermanagerd(594/5) cfprefsd(594/0) cfprefsd(594/0) containermanagerd_system(1/1) accountsd(0/0) securityd(581/4) nehelper(1/0) systemstatusd(1/1) tccd(1/1) MobileGestaltHelper(1/0)
+running at the end:
+   4513     600 00:00:28 272808 Ssl
+   4628     599 00:00:01 371592 Ssl
+   4630     599 00:00:00 586984 Ssl
+   4631     599 00:00:00 881724 Ssl
+   4633     599 00:00:00 216660 Ssl
+   4651     599 00:00:03 994084 Ssl
+   4657     599 00:00:06 274828 Ssl
+   4665     599 00:00:12 247652 Ssl
+   4667     599 00:00:02 203244 Ssl
+   4669     599 00:00:00 223868 Ssl
+   4816     598 00:00:03 211112 Ssl
+   4819     598 00:00:03 216704 Ssl
+   5050     597 00:00:26 763848 Ssl
+   6109     585 00:00:00 424596 Ssl
+  65514       3 00:00:01 975452 Ssl
+  65778       1 00:00:00 402440 Ssl
+  65805       1 00:00:00 531912 Ssl
+  65840       0 00:00:00 573000 Ssl
+  65842       0 00:00:00 421248 Ssl
+  65860       0 00:00:00 516208 Ssl
+  65862       0 00:00:00 374916 Ssl
+  65877       0 00:00:00 443684 Ssl
+  65884       0 00:00:00 205088 Ssl
+  65893       0 00:00:00 527148 Ssl
+  65896       0 00:00:00 922272 Ssl
+  65936       0 00:00:00 259316 Ssl
+  65945       0 00:00:00 253164 Ssl
+  65954       0 00:00:00 165068 Ssl
+FAILED: standard mode
+ikernel: jetsam: pid 2910 (/System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd, host 64566) ended for room: 28 of 28 processes, idle 1511 ms
+ikernel: jetsam: pid 2903 (/usr/sbin/distnoted, host 64455) ended for room: 28 of 28 processes, idle 3011 ms
+ikernel: jetsam: pid 2913 (/System/Library/PrivateFrameworks/TCC.framework/Support/tccd, host 64627) ended for room: 28 of 28 processes, idle 1633 ms
+ikernel: jetsam: pid 2912 (/usr/libexec/cameracaptured, host 64625) ended for room: 28 of 28 processes, idle 1981 ms
+ikernel: jetsam: pid 2888 (/usr/libexec/audiomxd, host 64147) ended for room: 28 of 28 processes, idle 1098 ms
+ikernel: jetsam: pid 2918 (/usr/libexec/profiled, host 64721) ended for room: 28 of 28 processes, idle 2297 ms
+ikernel: jetsam: pid 2914 (/System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd, host 64705) ended for room: 28 of 28 processes, idle 2304 ms
+ikernel: jetsam: pid 2917 (/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod, host 64718) ended for room: 28 of 28 processes, idle 2758 ms
+ikernel: jetsam: pid 2916 (/System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd, host 64709) ended for room: 28 of 28 processes, idle 2769 ms
+ikernel: jetsam: pid 2922 (/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd, host 64811) ended for room: 28 of 28 processes, idle 1996 ms
+ikernel: jetsam: pid 2923 (/usr/sbin/bluetoothd, host 64844) ended for room: 28 of 28 processes, idle 1948 ms
+ikernel: jetsam: pid 2920 (/System/Library/Frameworks/HealthKit.framework/healthd, host 64725) ended for room: 28 of 28 processes, idle 1619 ms
+ikernel: jetsam: pid 2924 (/usr/libexec/installd, host 64855) ended for room: 28 of 28 processes, idle 1987 ms
+ikernel: jetsam: pid 2925 (/System/Library/PrivateFrameworks/MobileInstallation.framework/XPCServices/com.apple.MobileInstallationHelperService.xpc/com.apple.MobileInstallationHelperService, host 64865) ended for room: 28 of 28 processes, idle 2273 ms
+ikernel: jetsam: pid 2926 (/usr/libexec/fseventsd, host 64889) ended for room: 28 of 28 processes, idle 999 ms
+ikernel: jetsam: pid 2919 (/System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd, host 64723) ended for room: 28 of 28 processes, idle 1086 ms
+ikernel: jetsam: pid 2927 (/usr/libexec/rapportd, host 64891) ended for room: 28 of 28 processes, idle 1459 ms
+ikernel: jetsam: pid 2915 (/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/identityservicesd, host 64707) ended for room: 28 of 28 processes, idle 1480 ms
+ikernel: jetsam: pid 2921 (/usr/libexec/logd_helper, host 64783) ended for room: 28 of 28 processes, idle 0 ms
+ikernel: jetsam: pid 2929 (/usr/libexec/profiled, host 64961) ended for room: 28 of 28 processes, idle 2316 ms
+ikernel: jetsam: pid 2930 (/usr/libexec/appprotectiond, host 65006) ended for room: 28 of 28 processes, idle 2557 ms
+ikernel: jetsam: pid 2931 (/System/Library/PrivateFrameworks/CoreAccessories.framework/Support/accessoryd, host 65008) ended for room: 28 of 28 processes, idle 2430 ms
+ikernel: jetsam: pid 2933 (/usr/libexec/sharingd, host 65037) ended for room: 28 of 28 processes, idle 2435 ms
+ikernel: jetsam: pid 2934 (/usr/libexec/PerfPowerServices, host 65052) ended for room: 28 of 28 processes, idle 2465 ms
+ikernel: jetsam: pid 2935 (/System/Library/Frameworks/HealthKit.framework/healthd, host 65058) ended for room: 28 of 28 processes, idle 2750 ms
+ikernel: jetsam: pid 2938 (/usr/libexec/dmd, host 65118) ended for room: 28 of 28 processes, idle 2255 ms
+ikernel: jetsam: pid 2940 (/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod, host 65150) ended for room: 28 of 28 processes, idle 2138 ms
+ikernel: jetsam: pid 2941 (/usr/libexec/nsurlsessiond, host 65179) ended for room: 28 of 28 processes, idle 1141 ms
+ikernel: jetsam: pid 2936 (/System/Library/PrivateFrameworks/Search.framework/searchd, host 65090) ended for room: 28 of 28 processes, idle 1150 ms
+ikernel: jetsam: pid 2937 (/usr/libexec/cameracaptured, host 65108) ended for room: 28 of 28 processes, idle 2908 ms
+ikernel: jetsam: pid 2932 (/usr/libexec/dasd, host 65032) ended for room: 28 of 28 processes, idle 978 ms
+ikernel: jetsam: pid 2939 (/System/Library/CoreServices/powerd.bundle/powerd, host 65146) ended for room: 28 of 28 processes, idle 408 ms
+ikernel: jetsam: pid 2928 (/usr/libexec/audiomxd, host 64959) ended for room: 28 of 28 processes, idle 750 ms
+ikernel: budget: 28 of 28: launchd(868/0) profiled(1/0) runningboardd(594/6) configd(594/0) SpringBoard(594/7) keybagd(594/573) lsd(592/31) healthd(1/0) PerfPowerTelemetryClientRegistrationService(1/0) biomed(1/1) backboardd(594/1) mDNSResponder(0/0) xpcproxy(0/0) containermanagerd(594/27) UserEventAgent(0/0) findmylocated(1/1) logd(594/0) notifyd(594/0) usermanagerd(594/5) cfprefsd(594/0) cfprefsd(594/0) containermanagerd_system(1/1) accountsd(0/0) securityd(581/4) nehelper(1/0) systemstatusd(1/1) tccd(1/1) MobileGestaltHelper(1/0)
+ikernel: jetsam: pid 2942 (/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed, host 65229) ended for room: 28 of 28 processes, idle 2490 ms
+ikernel: jetsam: pid 2943 (/System/Library/PrivateFrameworks/SystemStatusServer.framework/Support/systemstatusd, host 65259) ended for room: 28 of 28 processes, idle 2446 ms
+ikernel: jetsam: pid 2945 (/usr/libexec/findmylocated, host 65263) ended for room: 28 of 28 processes, idle 1943 ms
+ikernel: jetsam: pid 2944 (/usr/libexec/profiled, host 65261) ended for room: 28 of 28 processes, idle 1648 ms
+ikernel: jetsam: pid 2946 (/System/Library/PrivateFrameworks/TCC.framework/Support/tccd, host 65288) ended for room: 28 of 28 processes, idle 1989 ms
+ikernel: jetsam: pid 2947 (/usr/libexec/containermanagerd_system, host 65326) ended for room: 28 of 28 processes, idle 1952 ms
+ikernel: jetsam: pid 2948 (/usr/libexec/nehelper, host 65336) ended for room: 28 of 28 processes, idle 1727 ms
+ikernel: jetsam: pid 2950 (/System/Library/Frameworks/HealthKit.framework/healthd, host 65341) ended for room: 28 of 28 processes, idle 1815 ms
+ikernel: jetsam: pid 2951 (/System/Library/PrivateFrameworks/PowerLog.framework/XPCServices/PerfPowerTelemetryClientRegistrationService.xpc/PerfPowerTelemetryClientRegistrationService, host 65344) ended for room: 28 of 28 processes, idle 1837 ms
+ikernel: jetsam: pid 2952 (/usr/libexec/UserEventAgent, host 65393) ended for room: 28 of 28 processes, idle 489 ms
+ikernel: jetsam: pid 2954 (/System/Library/Frameworks/Accounts.framework/accountsd, host 65426) ended for room: 28 of 28 processes, idle 1775 ms
+ikernel: jetsam: pid 2949 (/usr/libexec/MobileGestaltHelper, host 65338) ended for room: 28 of 28 processes, idle 716 ms
+ikernel: jetsam: pid 2953 (/usr/sbin/mDNSResponder, host 65396) ended for room: 28 of 28 processes, idle 1061 ms
+ikernel: jetsam: pid 2955 (/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod, host 65470) ended for room: 28 of 28 processes, idle 2080 ms
+ikernel: jetsam: pid 2956 (/System/Library/PrivateFrameworks/DataMigration.framework/XPCServices/com.apple.datamigrator.xpc/com.apple.datamigrator, host 65512) ended for room: 28 of 28 processes, idle 2450 ms
+ikernel: jetsam: pid 2961 (/usr/libexec/profiled, host 65561) ended for room: 28 of 28 processes, idle 2766 ms
+ikernel: jetsam: pid 2958 (/usr/libexec/deviceaccessd, host 65547) ended for room: 28 of 28 processes, idle 2773 ms
+ikernel: jetsam: pid 2962 (/usr/libexec/mobileactivationd, host 65586) ended for room: 28 of 28 processes, idle 2715 ms
+ikernel: jetsam: pid 2959 (/System/Library/PrivateFrameworks/GeoServices.framework/geod, host 65557) ended for room: 28 of 28 processes, idle 2721 ms
+ikernel: jetsam: pid 2960 (/usr/libexec/mobileassetd, host 65559) ended for room: 28 of 28 processes, idle 2730 ms
+ikernel: jetsam: pid 2964 (/System/Library/Frameworks/HealthKit.framework/healthd, host 65625) ended for room: 28 of 28 processes, idle 2591 ms
+ikernel: jetsam: pid 2966 (/System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd, host 65689) ended for room: 28 of 28 processes, idle 1021 ms
+ikernel: jetsam: pid 2967 (/System/Library/PrivateFrameworks/ApplePushService.framework/apsd, host 65699) ended for room: 28 of 28 processes, idle 1031 ms
+ikernel: jetsam: pid 2963 (/usr/sbin/distnoted, host 65623) ended for room: 28 of 28 processes, idle 2920 ms
+ikernel: jetsam: pid 2965 (/usr/libexec/cameracaptured, host 65661) ended for room: 28 of 28 processes, idle 2440 ms
+ikernel: jetsam: pid 2968 (/System/Library/PrivateFrameworks/TCC.framework/Support/tccd, host 65721) ended for room: 28 of 28 processes, idle 1431 ms
