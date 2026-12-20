@@ -1,0 +1,109 @@
+ok  	idroid/tools/fwprep	1.107s
+ok  	idroid/tools/fwprep/aea	0.019s
+[1/54] Building CXX object CMakeFiles/ikernel.dir/kernel/cred.cpp.o
+[2/54] Building CXX object CMakeFiles/ikernel.dir/kernel/log.cpp.o
+[3/54] Building CXX object CMakeFiles/ikernel.dir/kernel/darwin.cpp.o
+[4/54] Building CXX object CMakeFiles/ikernel.dir/kernel/pacga.cpp.o
+[5/54] Building CXX object CMakeFiles/ikernel.dir/kernel/commpage.cpp.o
+[6/54] Building CXX object CMakeFiles/ikernel.dir/kernel/counter.cpp.o
+[7/54] Building CXX object CMakeFiles/ikernel.dir/kernel/avc.cpp.o
+[8/54] Building CXX object CMakeFiles/ikernel.dir/kernel/vm.cpp.o
+[9/54] Building CXX object CMakeFiles/ikernel.dir/kernel/rlimit.cpp.o
+[10/54] Building CXX object CMakeFiles/ikernel.dir/kernel/path.cpp.o
+[11/54] Building CXX object CMakeFiles/ikernel.dir/kernel/identity.cpp.o
+[12/54] Building CXX object CMakeFiles/ikernel.dir/kernel/diskimage.cpp.o
+[13/54] Building ASM object CMakeFiles/ikernel.dir/kernel/entry.S.o
+[14/54] Building CXX object CMakeFiles/ikernel.dir/kernel/device_id.cpp.o
+[15/54] Building CXX object CMakeFiles/ikernel.dir/kernel/isa_compat.cpp.o
+[16/54] Building CXX object CMakeFiles/ikernel.dir/kernel/main.cpp.o
+[17/54] Building CXX object CMakeFiles/ikernel.dir/kernel/loader.cpp.o
+[18/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_fd.cpp.o
+[19/54] Building CXX object CMakeFiles/ikernel.dir/kernel/trap.cpp.o
+[20/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_lock.cpp.o
+[21/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_aio.cpp.o
+[22/54] Building CXX object CMakeFiles/ikernel.dir/kernel/signals.cpp.o
+[23/54] Building CXX object CMakeFiles/ikernel.dir/kernel/sysv_sem.cpp.o
+[24/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_sysctl.cpp.o
+[25/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_misc.cpp.o
+[26/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_proc.cpp.o
+[27/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_if.cpp.o
+[28/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd.cpp.o
+[29/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_fs.cpp.o
+[30/54] Building CXX object CMakeFiles/ikernel.dir/kernel/fileport.cpp.o
+[31/54] Building CXX object CMakeFiles/ikernel.dir/kernel/mach.cpp.o
+[32/54] Building CXX object CMakeFiles/ikernel.dir/kernel/codesign.cpp.o
+[33/54] Building CXX object CMakeFiles/ikernel.dir/kernel/gpu.cpp.o
+[34/54] Building CXX object CMakeFiles/ikernel.dir/kernel/mig.cpp.o
+[35/54] Building CXX object CMakeFiles/ikernel.dir/kernel/scaler.cpp.o
+[36/54] Building CXX object CMakeFiles/ikernel.dir/kernel/shm.cpp.o
+[37/54] Building CXX object CMakeFiles/ikernel.dir/kernel/iosurface.cpp.o
+[38/54] Building CXX object CMakeFiles/ikernel.dir/kernel/sem.cpp.o
+[39/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_net.cpp.o
+[40/54] Building CXX object CMakeFiles/ikernel.dir/kernel/ipc.cpp.o
+[41/54] Building CXX object CMakeFiles/ikernel.dir/kernel/sandbox.cpp.o
+[42/54] Building CXX object CMakeFiles/ikernel.dir/kernel/battery.cpp.o
+[43/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bluetooth_audio.cpp.o
+[44/54] Building CXX object CMakeFiles/ikernel.dir/kernel/sensors.cpp.o
+[45/54] Building CXX object CMakeFiles/ikernel.dir/kernel/memobj.cpp.o
+[46/54] Building CXX object CMakeFiles/ikernel.dir/kernel/proc.cpp.o
+[47/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bluetooth.cpp.o
+[48/54] Building CXX object CMakeFiles/ikernel.dir/kernel/torch.cpp.o
+[49/54] Building CXX object CMakeFiles/ikernel.dir/kernel/wifi.cpp.o
+[50/54] Building CXX object CMakeFiles/ikernel.dir/kernel/threads.cpp.o
+[51/54] Building CXX object CMakeFiles/ikernel.dir/kernel/kevent.cpp.o
+[52/54] Building CXX object CMakeFiles/ikernel.dir/kernel/hostlink.cpp.o
+[53/54] Building CXX object CMakeFiles/ikernel.dir/kernel/iokit.cpp.o
+[54/54] Linking CXX executable ikernel
+ok   sample log: exits 0
+ok   sample log: section 'display and GPU (empty or frozen screen, no crash)'
+ok   sample log: section 'memory pressure (jetsam) and reboots'
+ok   sample log: section 'firmware and links that did not come up'
+ok   sample log: 7 display/GPU lines
+ok   sample log: 5 memory lines
+ok   sample log: 5 firmware/link lines
+ok   sample log: /System/Library/ExtensionKit/Extensions/Poster.appex/Poster  by runningboardd  signal 9
+ok   sample log: /usr/libexec/helper  by gone  signal 9
+ok   sample log: /x/baz  host signal 9
+ok   sample log: /x/other  host signal 15
+ok   sample log: /Applications/Fixture.app/Fixture  exit status 78
+ok   sample log: only process exit records in 'host signal 9 (sender unknown)'
+ok   sample log: only process exit records in 'other host signal observations'
+ok   sample log: includes wifi link line
+ok   sample log: 2 lines ended by a guest
+ok   sample log: crash totals
+ok   sample log: display/memory totals
+ok   empty log: exits 0
+ok   empty log: zero totals
+ok   empty log: zero display/memory totals
+ok   one-line log: exits 0
+ok   one-line log: 1 display/GPU line
+triagelogtest: all ok
+build-apk.sh: no git tag: version 0.0-unknown
+warning: unknown enum constant AnnotationRetention.BINARY
+  reason: class file for kotlin.annotation.AnnotationRetention not found
+warning: unknown enum constant AnnotationTarget.ANNOTATION_CLASS
+  reason: class file for kotlin.annotation.AnnotationTarget not found
+warning: unknown enum constant AnnotationTarget.CLASS
+warning: unknown enum constant AnnotationTarget.FUNCTION
+warning: unknown enum constant AnnotationTarget.PROPERTY_GETTER
+warning: unknown enum constant AnnotationTarget.PROPERTY_SETTER
+warning: unknown enum constant AnnotationTarget.CONSTRUCTOR
+warning: unknown enum constant AnnotationTarget.FIELD
+warning: unknown enum constant AnnotationTarget.FILE
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+9 warnings
+build-apk.sh: no build/gpu: the app will draw on the CPU, where that is chosen
+build-apk.sh: no build/camera/ISP.mediacapture: guest camera unavailable
+build-apk.sh: no build/guest-audio: iOS will have no sound device
+build-apk.sh: no build/guest-audio-mac: macOS will have no sound device
+build-apk.sh: no build/guest-installer/idroid-installd
+build-apk.sh: no build/guest-installer/idroid-pkgclient
+build-apk.sh: no build/guest-installer/idroid-map-snapshot.dylib
+build-apk.sh: no build/guest-installer/idroid-sensors.dylib
+build-apk.sh: no build/guest-dns/idroid-dns
+build-apk.sh: no build/guest-location/idroid-location
+build-apk.sh: no build/guest-dns/idroid-dns-mac
+build-apk.sh: no build/guest-installer/idroid-mac-input
+-rw-r--r-- 1 runner runner 10654032 Dec 20 01:14 build/apk/idroid.apk
+build-apk.sh: version 0.0-unknown (1296)

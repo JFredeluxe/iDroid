@@ -1,0 +1,400 @@
+go: downloading github.com/mattn/go-runewidth v0.0.16
+go: downloading github.com/rivo/uniseg v0.4.7
+[#e0903a 253MiB/10GiB(2%) CN:8 DL:296MiB ETA:35s]
+[#e0903a 614MiB/10GiB(5%) CN:8 DL:332MiB ETA:30s]
+[#e0903a 0.9GiB/10GiB(8%) CN:8 DL:343MiB ETA:28s]
+[#e0903a 1.3GiB/10GiB(12%) CN:8 DL:349MiB ETA:27s]
+[#e0903a 1.6GiB/10GiB(15%) CN:8 DL:351MiB ETA:26s]
+[#e0903a 2.0GiB/10GiB(18%) CN:8 DL:353MiB ETA:25s]
+[#e0903a 2.3GiB/10GiB(22%) CN:8 DL:354MiB ETA:23s]
+[#e0903a 2.7GiB/10GiB(25%) CN:8 DL:355MiB ETA:22s]
+[#e0903a 3.0GiB/10GiB(28%) CN:8 DL:356MiB ETA:21s]
+[#e0903a 3.3GiB/10GiB(31%) CN:8 DL:356MiB ETA:20s]
+[#e0903a 3.7GiB/10GiB(35%) CN:8 DL:361MiB ETA:19s]
+[#e0903a 4.0GiB/10GiB(38%) CN:8 DL:361MiB ETA:18s]
+[#e0903a 4.4GiB/10GiB(41%) CN:8 DL:360MiB ETA:17s]
+[#e0903a 4.7GiB/10GiB(44%) CN:8 DL:360MiB ETA:16s]
+[#e0903a 5.1GiB/10GiB(48%) CN:8 DL:358MiB ETA:15s]
+[#e0903a 5.4GiB/10GiB(51%) CN:8 DL:357MiB ETA:14s]
+[#e0903a 5.8GiB/10GiB(54%) CN:8 DL:357MiB ETA:13s]
+[#e0903a 6.1GiB/10GiB(57%) CN:8 DL:355MiB ETA:12s]
+[#e0903a 6.4GiB/10GiB(60%) CN:8 DL:354MiB ETA:12s]
+[#e0903a 6.8GiB/10GiB(64%) CN:8 DL:354MiB ETA:11s]
+[#e0903a 7.1GiB/10GiB(67%) CN:8 DL:352MiB ETA:10s]
+[#e0903a 7.5GiB/10GiB(70%) CN:8 DL:353MiB ETA:9s]
+[#e0903a 7.8GiB/10GiB(73%) CN:8 DL:353MiB ETA:8s]
+[#e0903a 8.2GiB/10GiB(77%) CN:8 DL:353MiB ETA:7s]
+[#e0903a 8.4GiB/10GiB(79%) CN:8 DL:348MiB ETA:6s]
+[#e0903a 8.7GiB/10GiB(82%) CN:8 DL:340MiB ETA:5s]
+[#e0903a 9.0GiB/10GiB(85%) CN:8 DL:335MiB ETA:4s]
+[#e0903a 9.3GiB/10GiB(87%) CN:8 DL:330MiB ETA:4s]
+[#e0903a 9.6GiB/10GiB(90%) CN:8 DL:326MiB ETA:3s]
+[#e0903a 9.9GiB/10GiB(93%) CN:8 DL:322MiB ETA:2s]
+[#e0903a 10GiB/10GiB(96%) CN:8 DL:317MiB ETA:1s]
+[#e0903a 10GiB/10GiB(99%) CN:7 DL:313MiB]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+e0903a|OK  |   341MiB/s|/home/runner/work/iDroid/iDroid/work/local/fw.ipsw
+
+Status Legend:
+(OK):download completed.
+step system
+fwprep: system took 1m39.09s
+step cryptex
+fwprep: cryptex took 41.096s
+step cache
+fwprep: cache took 8ms
+step registry
+fwprep: registry took 4ms
+step data
+fwprep: data took 277ms
+step done
+no Home Screen within 1500 s
+limit 24: at most 25 processes in 7254 looks
+ended for room: 1045, refused: 198
+most often ended:
+    985 /usr/libexec/xpcproxy
+      3 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod
+      3 /System/Library/Frameworks/Accounts.framework/accountsd
+      2 /usr/sbin/bluetoothd
+      2 /usr/libexec/logd_helper
+      2 /usr/libexec/fseventsd
+      2 /usr/libexec/containermanagerd_system
+      2 /usr/libexec/audiomxd
+      2 /usr/libexec/UserEventAgent
+      2 /usr/libexec/MobileGestaltHelper
+      2 /System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd
+      2 /System/Library/Frameworks/HealthKit.framework/healthd
+      1 /usr/sbin/mDNSResponder
+      1 /usr/sbin/distnoted
+      1 /usr/libexec/timed
+running at the end:
+   5039    1499 00:01:28 239752 Ssl
+   5154    1498 00:00:00 339304 Ssl
+   5155    1498 00:00:00 740220 Ssl
+   5157    1498 00:00:00 547292 Ssl
+   5159    1498 00:00:00 210676 Ssl
+   5169    1498 00:00:00 505536 Ssl
+   5175    1498 00:00:00 249552 Ssl
+   5183    1498 00:00:01 264012 Ssl
+   5185    1498 00:00:00 180048 Ssl
+   5187    1498 00:00:00 205772 Ssl
+   5287    1498 00:00:00 185688 Ssl
+   5313    1498 00:00:00 192408 Ssl
+   5527    1496 00:00:00 672080 Ssl
+   5694    1494 00:00:00 385148 Ssl
+  66082      15 00:00:00     0 Z
+  66092      14 00:00:00 156096 S
+  66118      14 00:00:00 164152 S
+  66128      14 00:00:00 156108 S
+  66130      14 00:00:00 156112 S
+  66641       1 00:00:00 163960 S
+  66643       1 00:00:00 156024 S
+  66677       0 00:00:00 164032 S
+  66679       0 00:00:00 156016 S
+  66681       0 00:00:00 156044 S
+FAILED: standard mode
+ikernel: jetsam: pid 1037 (/usr/libexec/xpcproxy, host 63085) ended for room: 24 of 24 processes, idle 15002 ms
+ikernel: jetsam: pid 1038 (/usr/libexec/xpcproxy, host 63095) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1039 (/usr/libexec/xpcproxy, host 63097) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: jetsam: pid 1040 (/usr/libexec/xpcproxy, host 63607) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1041 (/usr/libexec/xpcproxy, host 63609) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1042 (/usr/libexec/xpcproxy, host 63643) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1043 (/usr/libexec/xpcproxy, host 63645) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1044 (/usr/libexec/xpcproxy, host 63647) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1045 (/usr/libexec/xpcproxy, host 63657) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1046 (/usr/libexec/xpcproxy, host 63659) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1047 (/usr/libexec/xpcproxy, host 63693) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1048 (/usr/libexec/xpcproxy, host 63695) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1049 (/usr/libexec/xpcproxy, host 63697) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: jetsam: pid 1050 (/usr/libexec/xpcproxy, host 64208) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1051 (/usr/libexec/xpcproxy, host 64210) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1052 (/usr/libexec/xpcproxy, host 64252) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1053 (/usr/libexec/xpcproxy, host 64254) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1054 (/usr/libexec/xpcproxy, host 64256) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1055 (/usr/libexec/xpcproxy, host 64258) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1056 (/usr/libexec/xpcproxy, host 64268) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1057 (/usr/libexec/xpcproxy, host 64294) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1058 (/usr/libexec/xpcproxy, host 64304) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1059 (/usr/libexec/xpcproxy, host 64306) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: jetsam: pid 1060 (/usr/libexec/xpcproxy, host 64818) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1061 (/usr/libexec/xpcproxy, host 64820) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1062 (/usr/libexec/xpcproxy, host 64858) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1063 (/usr/libexec/xpcproxy, host 64860) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1064 (/usr/libexec/xpcproxy, host 64862) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1065 (/usr/libexec/xpcproxy, host 64872) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1066 (/usr/libexec/xpcproxy, host 64882) ended for room: 24 of 24 processes, idle 15002 ms
+ikernel: jetsam: pid 1067 (/usr/libexec/xpcproxy, host 64908) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1068 (/usr/libexec/xpcproxy, host 64910) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1069 (/usr/libexec/xpcproxy, host 64920) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: jetsam: pid 1070 (/usr/libexec/xpcproxy, host 65431) ended for room: 24 of 24 processes, idle 15002 ms
+ikernel: jetsam: pid 1071 (/usr/libexec/xpcproxy, host 65433) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1072 (/usr/libexec/xpcproxy, host 65467) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1073 (/usr/libexec/xpcproxy, host 65469) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1074 (/usr/libexec/xpcproxy, host 65471) ended for room: 24 of 24 processes, idle 15002 ms
+ikernel: jetsam: pid 1075 (/usr/libexec/xpcproxy, host 65481) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1076 (/usr/libexec/xpcproxy, host 65483) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1077 (/usr/libexec/xpcproxy, host 65517) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1078 (/usr/libexec/xpcproxy, host 65519) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1079 (/usr/libexec/xpcproxy, host 65521) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: jetsam: pid 1080 (/usr/libexec/xpcproxy, host 66032) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1081 (/usr/libexec/xpcproxy, host 66034) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1082 (/usr/libexec/xpcproxy, host 66068) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1083 (/usr/libexec/xpcproxy, host 66070) ended for room: 24 of 24 processes, idle 15001 ms
+ikernel: jetsam: pid 1084 (/usr/libexec/xpcproxy, host 66080) ended for room: 24 of 24 processes, idle 15000 ms
+ikernel: jetsam: pid 1085 (/usr/libexec/xpcproxy, host 66082) ended for room: 24 of 24 processes, idle 15002 ms
+ikernel: jetsam: pid 1086 (/usr/libexec/xpcproxy, host 66092) ended for room: 24 of 24 processes, idle 15001 ms
+Home Screen after 49 s
+limit 0: at most 246 processes in 758 looks
+ended for room: 0, refused: 0
+most often ended:
+running at the end:
+  66760     168 00:00:04 268988 Ssl
+  66864     168 00:00:00 1654448 Ssl
+  66868     168 00:00:05 439344 Ssl
+  66869     168 00:00:11 2013640 Ssl
+  66871     168 00:00:00 562804 Ssl
+  66873     168 00:00:00 447580 Ssl
+  66875     168 00:00:00 471800 Ssl
+  66877     168 00:00:00 209248 Ssl
+  66879     168 00:00:00 446312 Ssl
+  66881     168 00:00:00 316264 Ssl
+  66883     168 00:00:00 608396 Ssl
+  66887     168 00:00:05 989016 Ssl
+  66889     168 00:00:00 390864 Ssl
+  66891     168 00:00:00 589404 Ssl
+  66893     168 00:00:00 402268 Ssl
+  66895     168 00:00:08 251704 Ssl
+  66897     168 00:00:02 759376 Ssl
+  66899     168 00:00:00 821248 Ssl
+  66901     168 00:00:00 622372 Ssl
+  66903     168 00:00:00 200732 Ssl
+  66905     168 00:00:02 237692 Ssl
+  66907     168 00:00:00 207340 Ssl
+  66909     168 00:00:00 197456 Ssl
+  66911     168 00:00:00 210568 Ssl
+  66985     168 00:00:01 208724 Ssl
+  67074     168 00:00:00 206332 Ssl
+  67080     168 00:00:00 201988 Ssl
+  67083     168 00:00:01 213124 Ssl
+  67114     168 00:00:00 620364 Ssl
+  67167     168 00:00:00 230368 Ssl
+  67176     168 00:00:00 486720 Ssl
+  67179     168 00:00:09 1183884 Ssl
+  67187     168 00:00:00 1208084 Ssl
+  67202     168 00:00:00 612364 Ssl
+  67210     168 00:00:00 401812 Ssl
+  67213     168 00:00:02 1057284 Ssl
+  67227     168 00:00:28 743300 Ssl
+  67229     168 00:00:00 981756 Ssl
+  67233     168 00:00:00 208232 Ssl
+  67245     168 00:00:02 566164 Ssl
+  67258     168 00:00:00 458720 Ssl
+  67270     167 00:00:00 724120 Ssl
+  67281     167 00:00:03 940964 Ssl
+  67289     167 00:00:00 442288 Ssl
+  67314     167 00:00:03 829012 Ssl
+  67318     167 00:00:00 539256 Ssl
+  67332     167 00:00:00 613352 Ssl
+  67339     167 00:00:00 643328 Ssl
+  67343     167 00:00:00 638072 Ssl
+  67355     167 00:00:00 843584 Ssl
+  67365     167 00:00:00 528740 Ssl
+  67384     167 00:00:00 407916 Ssl
+  67420     167 00:00:02 589972 Ssl
+  67428     167 00:00:00 415328 Ssl
+  67459     167 00:00:00 394528 Ssl
+  67502     167 00:00:00 383780 Ssl
+  67505     167 00:00:00 798208 Ssl
+  67512     167 00:00:00 515312 Ssl
+  67526     167 00:00:00 539928 Ssl
+  67540     167 00:00:00 518076 Ssl
+  67548     167 00:00:00 625684 Ssl
+  67553     167 00:00:01 923328 Ssl
+  67594     167 00:00:00 467972 Ssl
+  67615     167 00:00:00 395236 Ssl
+  67631     167 00:00:00 937492 Ssl
+  67671     167 00:00:01 725832 Ssl
+  67714     167 00:00:00 196148 Ssl
+  67751     167 00:00:01 429184 Ssl
+  67755     167 00:00:00 214228 Ssl
+  67770     167 00:00:00 491776 Ssl
+  67779     167 00:00:00 524484 Ssl
+  67782     167 00:00:00 573688 Ssl
+  67784     167 00:00:01 713868 Ssl
+  67880     167 00:00:00 707056 Ssl
+  67882     167 00:00:00 1143868 Ssl
+  67891     167 00:00:00 540012 Ssl
+  67944     166 00:00:00 338552 Ssl
+  67957     166 00:00:00 771632 Ssl
+  67977     166 00:00:00 882388 Ssl
+  67981     166 00:00:00 606760 Ssl
+  67985     166 00:00:01 1265796 Ssl
+  68057     166 00:00:00 537496 Ssl
+  68071     166 00:00:00 471360 Ssl
+  68076     166 00:00:00 599668 Ssl
+  68106     166 00:00:08 537328 Ssl
+  68146     166 00:00:00 234360 Ssl
+  68149     166 00:00:00 197544 Ssl
+  68158     166 00:00:00 433456 Ssl
+  68162     166 00:00:00 519840 Ssl
+  68196     165 00:00:00 234500 Ssl
+  68228     165 00:00:00 205756 Ssl
+  68249     165 00:00:00 361184 Ssl
+  68271     165 00:00:00 486488 Ssl
+  68306     165 00:00:00 221912 Ssl
+  68347     165 00:00:44 641708 Ssl
+  68371     165 00:00:09 331896 Ssl
+  68395     165 00:00:00 304560 Ssl
+  68537     162 00:00:00 401220 Ssl
+  68549     162 00:00:00 412536 Ssl
+  68555     162 00:00:00 586468 Ssl
+  68631     161 00:00:00 605956 Ssl
+  68649     161 00:00:00 352216 Ssl
+  68783     161 00:00:00 345332 Ssl
+  69633     139 00:00:00 209072 Ssl
+  69641     139 00:00:00 216988 Ssl
+  70064     129 00:00:03 969568 Ssl
+  70120     128 00:00:00 460908 Ssl
+  70142     128 00:00:00 517908 Ssl
+  70144     128 00:00:00 233148 Ssl
+  70211     128 00:00:00 881292 Ssl
+  70221     128 00:00:00 738840 Ssl
+  70265     128 00:00:00 594532 Ssl
+  70270     127 00:00:00 403124 Ssl
+  70297     127 00:00:00 613564 Ssl
+  70322     127 00:00:00 1034868 Ssl
+  70338     127 00:00:00 600836 Ssl
+  70347     127 00:00:00 687504 Ssl
+  70400     127 00:00:00 678580 Ssl
+  70410     127 00:00:00 719880 Ssl
+  70440     127 00:00:00 286152 Ssl
+  70495     126 00:00:00 481052 Ssl
+  70537     126 00:00:01 814920 Ssl
+  70588     126 00:00:01 633876 Ssl
+  70593     126 00:00:00 677676 Ssl
+  70604     126 00:00:00 440320 Ssl
+  70607     126 00:00:00 298040 Ssl
+  70634     126 00:00:00 430432 Ssl
+  70655     126 00:00:00 538248 Ssl
+  70676     126 00:00:01 1069424 Ssl
+  70684     126 00:00:00 437116 Ssl
+  70699     126 00:00:00 243912 Ssl
+  70743     126 00:00:00 612160 Ssl
+  70766     125 00:00:00 765200 Ssl
+  70777     125 00:00:00 440100 Ssl
+  70824     125 00:00:02 688652 Ssl
+  70852     125 00:00:00 590228 Ssl
+  70864     125 00:00:04 897136 Ssl
+  70866     125 00:00:08 591640 Ssl
+  70951     124 00:00:00 434380 Ssl
+  70964     124 00:00:00 386740 Ssl
+  70974     124 00:00:00 776272 Ssl
+  70982     124 00:00:00 472092 Ssl
+  70999     124 00:00:00 600740 Ssl
+  71035     124 00:00:00 507980 Ssl
+  71059     124 00:00:00 529020 Ssl
+  71091     124 00:00:00 183288 Ssl
+  71100     124 00:00:00 728976 Ssl
+  71101     124 00:00:00 367096 Ssl
+  71146     123 00:00:00 420028 Ssl
+  71147     123 00:00:01 883824 Ssl
+  71150     123 00:00:25 865756 Ssl
+  71158     123 00:00:00 554664 Ssl
+  71181     123 00:00:00 884980 Ssl
+  71191     123 00:00:00 708628 Ssl
+  71222     123 00:00:00 825700 Ssl
+  71241     123 00:00:00 613048 Ssl
+  71243     123 00:00:00 431424 Ssl
+  71268     122 00:00:04 733288 Ssl
+  71275     122 00:00:00 806528 Ssl
+  71284     122 00:00:01 728108 Ssl
+  71308     122 00:00:00 777452 Ssl
+  71312     122 00:00:03 798304 Ssl
+  71318     122 00:00:00 829772 Ssl
+  71335     122 00:00:00 894592 Ssl
+  71364     122 00:00:00 580300 Ssl
+  71366     122 00:00:02 1066804 Ssl
+  71385     122 00:00:00 435960 Ssl
+  71406     121 00:00:00 693892 Ssl
+  71409     121 00:00:00 696012 Ssl
+  71433     121 00:00:00 733632 Ssl
+  71466     121 00:00:10 800100 Ssl
+  71470     121 00:00:00 559988 Ssl
+  71473     121 00:00:00 791876 Ssl
+  71505     121 00:00:00 431160 Ssl
+  71521     121 00:00:05 991344 Ssl
+  71532     121 00:00:02 918424 Ssl
+  71550     120 00:00:00 704464 Ssl
+  71561     120 00:00:00 430748 Ssl
+  71569     120 00:00:07 805692 Ssl
+  71583     120 00:00:00 789448 Ssl
+  71601     120 00:00:02 995972 Ssl
+  71604     120 00:00:00 833760 Ssl
+  71607     120 00:00:00 671404 Ssl
+  71639     120 00:00:00 487348 Ssl
+  71641     120 00:00:00 898928 Ssl
+  71660     120 00:00:00 786616 Ssl
+  71676     120 00:00:00 444088 Ssl
+  71693     120 00:00:00 403640 Ssl
+  71720     119 00:00:00 867196 Ssl
+  71742     119 00:00:00 466264 Ssl
+  71746     119 00:00:00 737888 Ssl
+  71748     119 00:00:00 651588 Ssl
+  71772     119 00:00:00 500692 Ssl
+  71777     119 00:00:00 874344 Ssl
+  71786     119 00:00:01 860748 Ssl
+  71807     119 00:00:00 453800 Ssl
+  71832     119 00:00:00 465768 Ssl
+  71891     118 00:00:00 600812 Ssl
+  71924     117 00:00:00 871596 Ssl
+  71935     117 00:00:00 374464 Ssl
+  71991     116 00:00:00 773948 Ssl
+  72025     116 00:00:00 1002980 Ssl
+  72044     116 00:00:00 513704 Ssl
+  72068     116 00:00:00 918052 Ssl
+  72106     115 00:00:00 686372 Ssl
+  72134     115 00:00:00 376588 Ssl
+  72160     114 00:00:00 745172 Ssl
+  72181     114 00:00:00 327400 Ssl
+  72203     114 00:00:00 811516 Ssl
+  72226     114 00:00:00 810140 Ssl
+  72241     114 00:00:00 806020 Ssl
+  72259     113 00:00:00 891240 Ssl
+  72266     113 00:00:00 640712 Ssl
+  72276     113 00:00:00 742568 Ssl
+  72279     113 00:00:00 799744 Ssl
+  72282     113 00:00:00 444156 Ssl
+  72298     113 00:00:00 565424 Ssl
+  72351     113 00:00:00 896000 Ssl
+  72389     113 00:00:00 444688 Ssl
+  72469     112 00:00:00 1028300 Ssl
+  72512     111 00:00:00 851756 Ssl
+  72566     110 00:00:00 920136 Ssl
+  72619     109 00:00:00 603368 Ssl
+  72630     109 00:00:00 624432 Ssl
+  72751     107 00:00:00 858500 Ssl
+  73000     104 00:00:00 853588 Ssl
+  73051     102 00:00:00 353988 Ssl
+  73129     100 00:00:00 703968 Ssl
+  73131     100 00:00:00 616156 Ssl
+  73154     100 00:00:00 922600 Ssl
+  73184     100 00:00:00 721064 Ssl
+  73247      99 00:00:00 470460 Ssl
+  73265      99 00:00:00 927188 Ssl
+  73282      99 00:00:17 1123244 Ssl
+  73317      98 00:00:00 613528 Ssl
+  73660      91 00:00:00 428572 Ssl
+ok: standard mode
