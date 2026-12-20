@@ -1,0 +1,180 @@
+go: downloading github.com/blacktop/go-plist v1.0.2
+go: downloading github.com/blacktop/lzfse-cgo v1.3.0
+go: downloading github.com/klauspost/compress v1.20.2
+go: downloading github.com/ulikunitz/xz v0.5.17
+go: downloading golang.org/x/sys v0.50.0
+go: downloading github.com/apex/log v1.9.0
+go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+go: downloading github.com/dustin/go-humanize v1.1.0
+go: downloading github.com/fatih/color v1.19.0
+go: downloading github.com/vbauerster/mpb/v7 v7.5.3
+go: downloading golang.org/x/crypto v0.60.0
+go: downloading golang.org/x/sync v0.25.0
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading github.com/mattn/go-colorable v0.1.14
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d
+go: downloading github.com/mattn/go-runewidth v0.0.16
+go: downloading github.com/VividCortex/ewma v1.2.0
+go: downloading github.com/rivo/uniseg v0.4.7
+[#776837 301MiB/10GiB(2%) CN:8 DL:332MiB ETA:31s]
+[#776837 639MiB/10GiB(5%) CN:8 DL:337MiB ETA:30s]
+[#776837 0.9GiB/10GiB(8%) CN:8 DL:338MiB ETA:29s]
+[#776837 1.2GiB/10GiB(11%) CN:8 DL:337MiB ETA:28s]
+[#776837 1.6GiB/10GiB(15%) CN:8 DL:337MiB ETA:27s]
+[#776837 1.9GiB/10GiB(18%) CN:8 DL:338MiB ETA:26s]
+[#776837 2.2GiB/10GiB(21%) CN:8 DL:338MiB ETA:25s]
+[#776837 2.5GiB/10GiB(24%) CN:8 DL:338MiB ETA:24s]
+[#776837 2.9GiB/10GiB(27%) CN:8 DL:339MiB ETA:23s]
+[#776837 3.2GiB/10GiB(30%) CN:8 DL:339MiB ETA:22s]
+[#776837 3.5GiB/10GiB(33%) CN:8 DL:340MiB ETA:21s]
+[#776837 3.9GiB/10GiB(36%) CN:8 DL:340MiB ETA:20s]
+[#776837 4.2GiB/10GiB(39%) CN:8 DL:339MiB ETA:19s]
+[#776837 4.5GiB/10GiB(42%) CN:8 DL:339MiB ETA:18s]
+[#776837 4.8GiB/10GiB(45%) CN:8 DL:339MiB ETA:17s]
+[#776837 5.2GiB/10GiB(48%) CN:8 DL:338MiB ETA:16s]
+[#776837 5.5GiB/10GiB(51%) CN:8 DL:337MiB ETA:15s]
+[#776837 5.8GiB/10GiB(54%) CN:8 DL:336MiB ETA:14s]
+[#776837 6.1GiB/10GiB(57%) CN:8 DL:335MiB ETA:13s]
+[#776837 6.4GiB/10GiB(60%) CN:8 DL:334MiB ETA:12s]
+[#776837 6.8GiB/10GiB(64%) CN:8 DL:334MiB ETA:11s]
+[#776837 7.1GiB/10GiB(67%) CN:8 DL:333MiB ETA:10s]
+[#776837 7.4GiB/10GiB(70%) CN:8 DL:333MiB ETA:9s]
+[#776837 7.7GiB/10GiB(73%) CN:8 DL:333MiB ETA:8s]
+[#776837 8.1GiB/10GiB(76%) CN:8 DL:333MiB ETA:7s]
+[#776837 8.4GiB/10GiB(79%) CN:8 DL:333MiB ETA:6s]
+[#776837 8.7GiB/10GiB(82%) CN:8 DL:333MiB ETA:5s]
+[#776837 9.0GiB/10GiB(85%) CN:8 DL:332MiB ETA:4s]
+[#776837 9.3GiB/10GiB(88%) CN:8 DL:332MiB ETA:3s]
+[#776837 9.7GiB/10GiB(91%) CN:8 DL:332MiB ETA:2s]
+[#776837 9.8GiB/10GiB(92%) CN:8 DL:309MiB ETA:2s]
+[#776837 10GiB/10GiB(95%) CN:8 DL:309MiB ETA:1s]
+[#776837 10GiB/10GiB(98%) CN:8 DL:309MiB]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+776837|OK  |   328MiB/s|/home/runner/work/iDroid/iDroid/work/local/fw.ipsw
+
+Status Legend:
+(OK):download completed.
+fwprep: system took 1m14.629s
+step cryptex
+fwprep: cryptex took 26.496s
+step cache
+fwprep: cache took 286ms
+step registry
+fwprep: registry took 1.457s
+step data
+fwprep: data took 813ms
+step done
+policy: limit 24, IDROID_BUDGET=age=6000,idle=3000,pin=2
+no Home Screen within 600 s
+limit 24: at most 24 processes in 2899 looks
+ended for room: 211, refused: 1401
+most often ended:
+     10 /usr/sbin/bluetoothd
+     10 /usr/libexec/profiled
+     10 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod
+     10 /System/Library/Frameworks/HealthKit.framework/healthd
+      9 /usr/libexec/logd_helper
+      8 /usr/libexec/appprotectiond
+      8 /System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/identityservicesd
+      7 /usr/libexec/timed
+      7 /usr/libexec/UserEventAgent
+      7 /usr/libexec/MobileGestaltHelper
+      7 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+      6 /usr/libexec/mobileassetd
+      6 /usr/libexec/locationd
+      6 /usr/libexec/fseventsd
+      6 /usr/libexec/containermanagerd_system
+who held the places, name(seconds lived/idle), the first look and the last two:
+ikernel: budget: 2 of 24: launchd(338/0)
+ikernel: budget: usernotificationsd was ended 2 times lately: it stays
+ikernel: budget: 24 of 24: launchd(928/0) profiled(60/59) runningboardd(589/57) SpringBoard(589/7) configd(589/61) keybagd(589/588) locationd(48/47) timed(38/37) healthd(68/38) identityservicesd(27/27) backboardd(589/2) bluetoothd(87/87) mobileassetd(27/26) containermanagerd(589/289) tccd(48/47) appprotectiond(11/10) logd(589/2) notifyd(589/48) usermanagerd(589/452) cfprefsd(588/47) cfprefsd(588/46) securityd(581/79) chronod(77/77) lsd(582/567)
+running at the end:
+  28367      97 00:00:00 455556 Ssl
+  28856      87 00:00:00 526840 Ssl
+  29253      78 00:00:00 941288 Ssl
+  29710      70 00:00:00 412008 Ssl
+  30284      57 00:00:00 641012 Ssl
+  30317      57 00:00:00 371964 Ssl
+  30785      47 00:00:00 599432 Ssl
+  31267      36 00:00:00 401044 Ssl
+  31295      36 00:00:00 594304 Ssl
+  32003      20 00:00:00 316408 Ssl
+   4486     599 00:00:07 246164 Ssl
+   4601     598 00:00:00 346504 Ssl
+   4602     598 00:00:00 845984 Ssl
+   4604     598 00:00:00 571324 Ssl
+   4606     598 00:00:00 210740 Ssl
+   4616     598 00:00:03 971612 Ssl
+   4622     598 00:00:00 256084 Ssl
+   4630     598 00:00:03 221904 Ssl
+   4632     598 00:00:00 187660 Ssl
+   4634     598 00:00:00 209448 Ssl
+   4756     598 00:00:00 196960 Ssl
+   4777     598 00:00:00 201788 Ssl
+   5183     592 00:00:00 705200 Ssl
+   5312     590 00:00:00 403160 Ssl
+FAILED: standard mode
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: budget: usernotificationsd was ended 2 times lately: it stays
+ikernel: jetsam: pid 258 (/System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd, host 31728) ended for room: 24 of 24 processes, idle 5840 ms
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: budget: 24 of 24: launchd(928/0) profiled(60/59) runningboardd(589/57) SpringBoard(589/7) configd(589/61) keybagd(589/588) locationd(48/47) timed(38/37) healthd(68/38) identityservicesd(27/27) backboardd(589/2) bluetoothd(87/87) mobileassetd(27/26) containermanagerd(589/289) tccd(48/47) appprotectiond(11/10) logd(589/2) notifyd(589/48) usermanagerd(589/452) cfprefsd(588/47) cfprefsd(588/46) securityd(581/79) chronod(77/77) lsd(582/567)
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended
+ikernel: no room for another process: 24 of 24, and none may be ended

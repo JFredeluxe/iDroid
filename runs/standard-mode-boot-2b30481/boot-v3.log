@@ -1,0 +1,184 @@
+go: downloading github.com/blacktop/go-plist v1.0.2
+go: downloading github.com/blacktop/lzfse-cgo v1.3.0
+go: downloading github.com/klauspost/compress v1.20.2
+go: downloading github.com/ulikunitz/xz v0.5.17
+go: downloading golang.org/x/sys v0.50.0
+go: downloading github.com/apex/log v1.9.0
+go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+go: downloading github.com/dustin/go-humanize v1.1.0
+go: downloading github.com/fatih/color v1.19.0
+go: downloading github.com/vbauerster/mpb/v7 v7.5.3
+go: downloading golang.org/x/crypto v0.60.0
+go: downloading golang.org/x/sync v0.25.0
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading github.com/mattn/go-colorable v0.1.14
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d
+go: downloading github.com/mattn/go-runewidth v0.0.16
+go: downloading github.com/VividCortex/ewma v1.2.0
+go: downloading github.com/rivo/uniseg v0.4.7
+[#deeb17 202MiB/10GiB(1%) CN:8 DL:296MiB ETA:36s]
+[#deeb17 568MiB/10GiB(5%) CN:8 DL:339MiB ETA:30s]
+[#deeb17 0.9GiB/10GiB(8%) CN:8 DL:347MiB ETA:28s]
+[#deeb17 1.2GiB/10GiB(11%) CN:8 DL:352MiB ETA:27s]
+[#deeb17 1.6GiB/10GiB(15%) CN:8 DL:356MiB ETA:25s]
+[#deeb17 1.9GiB/10GiB(18%) CN:8 DL:359MiB ETA:24s]
+[#deeb17 2.3GiB/10GiB(21%) CN:8 DL:361MiB ETA:23s]
+[#deeb17 2.7GiB/10GiB(25%) CN:8 DL:363MiB ETA:22s]
+[#deeb17 3.0GiB/10GiB(28%) CN:8 DL:365MiB ETA:21s]
+[#deeb17 3.4GiB/10GiB(32%) CN:8 DL:366MiB ETA:20s]
+[#deeb17 3.7GiB/10GiB(35%) CN:8 DL:371MiB ETA:18s]
+[#deeb17 4.1GiB/10GiB(38%) CN:8 DL:367MiB ETA:18s]
+[#deeb17 4.4GiB/10GiB(41%) CN:8 DL:366MiB ETA:17s]
+[#deeb17 4.7GiB/10GiB(44%) CN:8 DL:363MiB ETA:16s]
+[#deeb17 5.0GiB/10GiB(47%) CN:8 DL:359MiB ETA:15s]
+[#deeb17 5.4GiB/10GiB(50%) CN:8 DL:354MiB ETA:15s]
+[#deeb17 5.7GiB/10GiB(53%) CN:8 DL:350MiB ETA:14s]
+[#deeb17 6.0GiB/10GiB(56%) CN:8 DL:344MiB ETA:13s]
+[#deeb17 6.3GiB/10GiB(59%) CN:8 DL:339MiB ETA:12s]
+[#deeb17 6.6GiB/10GiB(62%) CN:8 DL:333MiB ETA:12s]
+[#deeb17 6.9GiB/10GiB(65%) CN:8 DL:330MiB ETA:11s]
+[#deeb17 7.2GiB/10GiB(68%) CN:8 DL:327MiB ETA:10s]
+[#deeb17 7.5GiB/10GiB(71%) CN:8 DL:325MiB ETA:9s]
+[#deeb17 7.9GiB/10GiB(74%) CN:8 DL:323MiB ETA:8s]
+[#deeb17 8.2GiB/10GiB(77%) CN:8 DL:322MiB ETA:7s]
+[#deeb17 8.5GiB/10GiB(80%) CN:8 DL:322MiB ETA:6s]
+[#deeb17 8.8GiB/10GiB(83%) CN:8 DL:321MiB ETA:5s]
+[#deeb17 9.1GiB/10GiB(85%) CN:8 DL:319MiB ETA:4s]
+[#deeb17 9.4GiB/10GiB(88%) CN:8 DL:317MiB ETA:3s]
+[#deeb17 9.7GiB/10GiB(91%) CN:8 DL:317MiB ETA:2s]
+[#deeb17 9.9GiB/10GiB(93%) CN:8 DL:286MiB ETA:2s]
+[#deeb17 10GiB/10GiB(96%) CN:8 DL:286MiB ETA:1s]
+[#deeb17 10GiB/10GiB(98%) CN:8 DL:285MiB]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+deeb17|OK  |   324MiB/s|/home/runner/work/iDroid/iDroid/work/local/fw.ipsw
+
+Status Legend:
+(OK):download completed.
+fwprep: system took 1m37.674s
+step cryptex
+fwprep: cryptex took 40.579s
+step cache
+fwprep: cache took 21ms
+step registry
+fwprep: registry took 6ms
+step data
+fwprep: data took 570ms
+step done
+policy: limit 28, IDROID_BUDGET=age=10000,idle=5000,pin=1
+no Home Screen within 600 s
+limit 28: at most 28 processes in 2900 looks
+ended for room: 146, refused: 1699
+most often ended:
+      5 /usr/sbin/bluetoothd
+      5 /usr/libexec/deviceaccessd
+      5 /usr/libexec/audiomxd
+      5 /usr/libexec/appprotectiond
+      5 /usr/libexec/UserEventAgent
+      5 /usr/libexec/MobileGestaltHelper
+      5 /System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/identityservicesd
+      5 /System/Library/PrivateFrameworks/CoreAccessories.framework/Support/accessoryd
+      5 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod
+      5 /System/Library/Frameworks/Accounts.framework/accountsd
+      4 /usr/sbin/distnoted
+      4 /usr/libexec/sharingd
+      4 /usr/libexec/rapportd
+      4 /usr/libexec/nehelper
+      4 /usr/libexec/fseventsd
+who held the places, name(seconds lived/idle), the first look and the last two:
+ikernel: budget: 2 of 28: launchd(250/0)
+ikernel: budget: dasd was ended 1 times lately: it stays
+ikernel: budget: 28 of 28: launchd(839/0) profiled(62/59) runningboardd(587/67) SpringBoard(587/164) configd(587/70) keybagd(587/587) cameracaptured(73/0) securityd(555/6) locationd(68/67) backboardd(587/0) distnoted(83/83) UserEventAgent(85/72) containermanagerd(587/44) audiomxd(67/66) tccd(68/54) timed(58/35) logd(587/0) notifyd(587/44) usermanagerd(587/288) cfprefsd(587/58) cfprefsd(587/7) logd_helper(190/2) PerfPowerServices(52/52) sharingd(8/7) nehelper(23/23) chronod(60/58) deviceaccessd(42/41) lsd(577/175)
+running at the end:
+  23435     201 00:00:01 206760 Ssl
+  28169      96 00:00:00 1645904 Ssl
+  28305      94 00:00:00 206276 Ssl
+  28794      84 00:00:00 353104 Ssl
+  29031      79 00:00:00 625128 Ssl
+  29072      79 00:00:00 374300 Ssl
+  29133      78 00:00:01 617136 Ssl
+  29391      73 00:00:00 406408 Ssl
+  29497      71 00:00:00 519876 Ssl
+  29583      70 00:00:00 586136 Ssl
+  29862      63 00:00:00 369588 Ssl
+  30337      53 00:00:00 330516 Ssl
+  31133      34 00:00:00 439592 Ssl
+  31813      19 00:00:00 627468 Ssl
+   4556     599 00:00:08 237676 Ssl
+   4671     599 00:00:00 340360 Ssl
+   4673     599 00:00:00 826308 Ssl
+   4674     599 00:00:00 547512 Ssl
+   4676     599 00:00:00 203012 Ssl
+   4686     599 00:00:01 943088 Ssl
+   4692     599 00:00:00 249472 Ssl
+   4700     599 00:00:03 219720 Ssl
+   4702     599 00:00:00 182720 Ssl
+   4704     599 00:00:00 206032 Ssl
+   4830     598 00:00:00 189576 Ssl
+   4843     598 00:00:00 195212 Ssl
+   5459     589 00:00:01 699884 Ssl
+   6721     567 00:00:00 408560 Ssl
+FAILED: standard mode
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: budget: dasd was ended 1 times lately: it stays
+ikernel: jetsam: pid 166 (/usr/libexec/dasd, host 26271) ended for room: 28 of 28 processes, idle 87951 ms
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: budget: 28 of 28: launchd(839/0) profiled(62/59) runningboardd(587/67) SpringBoard(587/164) configd(587/70) keybagd(587/587) cameracaptured(73/0) securityd(555/6) locationd(68/67) backboardd(587/0) distnoted(83/83) UserEventAgent(85/72) containermanagerd(587/44) audiomxd(67/66) tccd(68/54) timed(58/35) logd(587/0) notifyd(587/44) usermanagerd(587/288) cfprefsd(587/58) cfprefsd(587/7) logd_helper(190/2) PerfPowerServices(52/52) sharingd(8/7) nehelper(23/23) chronod(60/58) deviceaccessd(42/41) lsd(577/175)
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended

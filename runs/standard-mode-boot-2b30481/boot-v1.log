@@ -1,0 +1,184 @@
+go: downloading github.com/blacktop/go-plist v1.0.2
+go: downloading github.com/blacktop/lzfse-cgo v1.3.0
+go: downloading github.com/klauspost/compress v1.20.2
+go: downloading github.com/ulikunitz/xz v0.5.17
+go: downloading golang.org/x/sys v0.50.0
+go: downloading github.com/apex/log v1.9.0
+go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+go: downloading github.com/dustin/go-humanize v1.1.0
+go: downloading github.com/fatih/color v1.19.0
+go: downloading github.com/vbauerster/mpb/v7 v7.5.3
+go: downloading golang.org/x/crypto v0.60.0
+go: downloading golang.org/x/sync v0.25.0
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading github.com/mattn/go-colorable v0.1.14
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d
+go: downloading github.com/mattn/go-runewidth v0.0.16
+go: downloading github.com/VividCortex/ewma v1.2.0
+go: downloading github.com/rivo/uniseg v0.4.7
+[#b2dbe6 255MiB/10GiB(2%) CN:8 DL:286MiB ETA:37s]
+[#b2dbe6 588MiB/10GiB(5%) CN:8 DL:312MiB ETA:33s]
+[#b2dbe6 0.9GiB/10GiB(8%) CN:8 DL:322MiB ETA:30s]
+[#b2dbe6 1.2GiB/10GiB(11%) CN:8 DL:323MiB ETA:29s]
+[#b2dbe6 1.5GiB/10GiB(14%) CN:8 DL:324MiB ETA:28s]
+[#b2dbe6 1.8GiB/10GiB(17%) CN:8 DL:325MiB ETA:27s]
+[#b2dbe6 2.1GiB/10GiB(20%) CN:8 DL:327MiB ETA:26s]
+[#b2dbe6 2.5GiB/10GiB(23%) CN:8 DL:328MiB ETA:25s]
+[#b2dbe6 2.8GiB/10GiB(26%) CN:8 DL:329MiB ETA:24s]
+[#b2dbe6 3.1GiB/10GiB(29%) CN:8 DL:330MiB ETA:23s]
+[#b2dbe6 3.4GiB/10GiB(32%) CN:8 DL:334MiB ETA:21s]
+[#b2dbe6 3.8GiB/10GiB(35%) CN:8 DL:333MiB ETA:21s]
+[#b2dbe6 4.1GiB/10GiB(38%) CN:8 DL:332MiB ETA:20s]
+[#b2dbe6 4.4GiB/10GiB(41%) CN:8 DL:331MiB ETA:19s]
+[#b2dbe6 4.7GiB/10GiB(44%) CN:8 DL:331MiB ETA:18s]
+[#b2dbe6 5.0GiB/10GiB(47%) CN:8 DL:331MiB ETA:17s]
+[#b2dbe6 5.3GiB/10GiB(50%) CN:8 DL:331MiB ETA:16s]
+[#b2dbe6 5.7GiB/10GiB(53%) CN:8 DL:331MiB ETA:15s]
+[#b2dbe6 6.0GiB/10GiB(56%) CN:8 DL:330MiB ETA:14s]
+[#b2dbe6 6.3GiB/10GiB(59%) CN:8 DL:330MiB ETA:13s]
+[#b2dbe6 6.6GiB/10GiB(62%) CN:8 DL:330MiB ETA:12s]
+[#b2dbe6 6.9GiB/10GiB(65%) CN:8 DL:330MiB ETA:11s]
+[#b2dbe6 7.3GiB/10GiB(68%) CN:8 DL:330MiB ETA:10s]
+[#b2dbe6 7.6GiB/10GiB(71%) CN:8 DL:330MiB ETA:9s]
+[#b2dbe6 7.9GiB/10GiB(74%) CN:8 DL:331MiB ETA:8s]
+[#b2dbe6 8.2GiB/10GiB(77%) CN:8 DL:331MiB ETA:7s]
+[#b2dbe6 8.5GiB/10GiB(80%) CN:8 DL:331MiB ETA:6s]
+[#b2dbe6 8.9GiB/10GiB(83%) CN:8 DL:331MiB ETA:5s]
+[#b2dbe6 9.2GiB/10GiB(86%) CN:8 DL:331MiB ETA:4s]
+[#b2dbe6 9.5GiB/10GiB(89%) CN:8 DL:332MiB ETA:3s]
+[#b2dbe6 9.8GiB/10GiB(92%) CN:8 DL:325MiB ETA:2s]
+[#b2dbe6 10GiB/10GiB(95%) CN:8 DL:324MiB ETA:1s]
+[#b2dbe6 10GiB/10GiB(98%) CN:8 DL:325MiB]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+b2dbe6|OK  |   328MiB/s|/home/runner/work/iDroid/iDroid/work/local/fw.ipsw
+
+Status Legend:
+(OK):download completed.
+fwprep: system took 1m38.315s
+step cryptex
+fwprep: cryptex took 38.528s
+step cache
+fwprep: cache took 86ms
+step registry
+fwprep: registry took 103ms
+step data
+fwprep: data took 606ms
+step done
+policy: limit 28, IDROID_BUDGET=age=6000,idle=3000,pin=0
+no Home Screen within 600 s
+limit 28: at most 29 processes in 2897 looks
+ended for room: 1162, refused: 1530
+most often ended:
+     72 /System/Library/Frameworks/HealthKit.framework/healthd
+     67 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod
+     54 /usr/libexec/profiled
+     51 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+     46 /usr/libexec/audiomxd
+     45 /usr/libexec/locationd
+     40 /usr/libexec/appprotectiond
+     38 /usr/libexec/fseventsd
+     37 /usr/sbin/bluetoothd
+     36 /System/Library/CoreServices/powerd.bundle/powerd
+     34 /usr/libexec/timed
+     26 /System/Library/Frameworks/Accounts.framework/accountsd
+     25 /System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd
+     23 /usr/libexec/mobileassetd
+     23 /usr/libexec/findmylocated
+who held the places, name(seconds lived/idle), the first look and the last two:
+ikernel: budget: 2 of 28: launchd(438/0)
+ikernel: budget: apsd was ended 0 times lately: it stays
+ikernel: budget: biomed was ended 0 times lately: it stays
+running at the end:
+  11285     503 00:00:00 430980 Ssl
+   4555     599 00:00:17 268656 Ssl
+  45836       6 00:00:00 456632 Ssl
+  45956       5 00:00:00 384304 Ssl
+  45969       5 00:00:00 474992 Ssl
+  46081       2 00:00:01 656348 Ssl
+  46104       2 00:00:00 421216 Ssl
+  46106       2 00:00:00 635044 Ssl
+  46153       2 00:00:00 325548 Ssl
+  46155       2 00:00:00 446876 Ssl
+  46165       2 00:00:00 402620 Ssl
+  46169       2 00:00:00 594828 Ssl
+  46218       1 00:00:00 539800 Ssl
+  46277       0 00:00:00 318960 Ssl
+  46329       0 00:00:00 865096 Rsl
+   4670     598 00:00:01 389372 Ssl
+   4671     598 00:00:01 1094500 Ssl
+   4673     598 00:00:00 600640 Ssl
+   4675     598 00:00:00 214664 Ssl
+   4685     598 00:00:03 1003680 Ssl
+   4691     598 00:00:07 270460 Ssl
+   4699     598 00:00:08 237364 Ssl
+   4701     598 00:00:01 204192 Ssl
+   4703     598 00:00:00 217384 Ssl
+   4754     598 00:00:09 217508 Ssl
+   4837     598 00:00:01 212516 Ssl
+   4855     598 00:00:01 218296 Ssl
+   5312     592 00:00:24 784008 Ssl
+FAILED: standard mode
+ikernel: budget: tccd was ended 0 times lately: it stays
+ikernel: jetsam: pid 1191 (/System/Library/PrivateFrameworks/TCC.framework/Support/tccd, host 45365) ended for room: 28 of 28 processes, idle 5014 ms
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: budget: appprotectiond was ended 0 times lately: it stays
+ikernel: jetsam: pid 1192 (/usr/libexec/appprotectiond, host 45429) ended for room: 28 of 28 processes, idle 5854 ms
+ikernel: budget: manageddeviced was ended 0 times lately: it stays
+ikernel: jetsam: pid 1193 (/usr/libexec/manageddeviced, host 45437) ended for room: 28 of 28 processes, idle 5840 ms
+ikernel: budget: bluetoothd was ended 0 times lately: it stays
+ikernel: jetsam: pid 1194 (/usr/sbin/bluetoothd, host 45454) ended for room: 28 of 28 processes, idle 5950 ms
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: budget: healthd was ended 0 times lately: it stays
+ikernel: jetsam: pid 1198 (/System/Library/Frameworks/HealthKit.framework/healthd, host 45531) ended for room: 28 of 28 processes, idle 5017 ms
+ikernel: budget: profiled was ended 0 times lately: it stays
+ikernel: jetsam: pid 1199 (/usr/libexec/profiled, host 45542) ended for room: 28 of 28 processes, idle 5955 ms
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: budget: locationd was ended 0 times lately: it stays
+ikernel: jetsam: pid 1201 (/usr/libexec/locationd, host 45656) ended for room: 28 of 28 processes, idle 6110 ms
+ikernel: budget: timed was ended 0 times lately: it stays
+ikernel: jetsam: pid 1200 (/usr/libexec/timed, host 45654) ended for room: 28 of 28 processes, idle 6188 ms
+ikernel: budget: powerd was ended 0 times lately: it stays
+ikernel: jetsam: pid 1196 (/System/Library/CoreServices/powerd.bundle/powerd, host 45518) ended for room: 28 of 28 processes, idle 3324 ms
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: budget: donotdisturbd was ended 0 times lately: it stays
+ikernel: jetsam: pid 1202 (/System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd, host 45739) ended for room: 28 of 28 processes, idle 4886 ms
+ikernel: budget: distnoted was ended 0 times lately: it stays
+ikernel: jetsam: pid 1203 (/usr/sbin/distnoted, host 45741) ended for room: 28 of 28 processes, idle 4914 ms
+ikernel: budget: mDNSResponder was ended 0 times lately: it stays
+ikernel: jetsam: pid 1195 (/usr/sbin/mDNSResponder, host 45516) ended for room: 28 of 28 processes, idle 3013 ms
+ikernel: budget: cameracaptured was ended 0 times lately: it stays
+ikernel: jetsam: pid 1197 (/usr/libexec/cameracaptured, host 45520) ended for room: 28 of 28 processes, idle 3033 ms
+ikernel: budget: chronod was ended 0 times lately: it stays
+ikernel: jetsam: pid 1204 (/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod, host 45761) ended for room: 28 of 28 processes, idle 5153 ms
+ikernel: budget: 28 of 28: launchd(1036/0) mobileassetd(0/0) runningboardd(596/0) SpringBoard(596/7) configd(596/6) keybagd(596/596) securityd(501/4) xpcproxy(0/0) logd_helper(596/0) backboardd(596/0) mediaremoted(3/2) locationd(0/0) containermanagerd(596/208) audiomxd(0/0) profiled(0/0) apsd(4/4) logd(596/0) notifyd(596/5) usermanagerd(596/14) cfprefsd(596/0) appprotectiond(0/0) cfprefsd(596/2) nsurlsessiond(4/4) nehelper(3/2) bluetoothd(0/0) lsd(590/5) biomed(4/4) tccd(0/0)
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: budget: apsd was ended 0 times lately: it stays
+ikernel: jetsam: pid 1205 (/System/Library/PrivateFrameworks/ApplePushService.framework/apsd, host 45834) ended for room: 28 of 28 processes, idle 5133 ms
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: budget: biomed was ended 0 times lately: it stays
+ikernel: jetsam: pid 1207 (/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed, host 45848) ended for room: 28 of 28 processes, idle 5929 ms

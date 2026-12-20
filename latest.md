@@ -1,12 +1,18 @@
-# Standard mode boot, run 50570704787, 672f7f17bcd5ce54f4d4617a1c3d208e3fe692bd
+# Standard mode boot, run 50573474072, 2b3048176c2c52236c3afa5be325b194d03a588b
 
 - ikernel: success
 - boot: failure
 
-Run: https://github.com/JFredeluxe/iDroid/actions/runs/50570704787
+Run: https://github.com/JFredeluxe/iDroid/actions/runs/50573474072
 
-## boot-24.log: first problems
-125:FAILED: standard mode
+## boot-v1.log: first problems
+124:FAILED: standard mode
 
-## boot-28.log: first problems
-130:FAILED: standard mode
+## boot-v2.log: first problems
+129:FAILED: standard mode
+
+## boot-v3.log: first problems
+124:FAILED: standard mode
+
+## boot-v4.log: first problems
+120:FAILED: standard mode

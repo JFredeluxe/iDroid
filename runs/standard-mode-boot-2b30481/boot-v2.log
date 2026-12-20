@@ -1,0 +1,189 @@
+go: downloading github.com/blacktop/go-plist v1.0.2
+go: downloading github.com/blacktop/lzfse-cgo v1.3.0
+go: downloading github.com/klauspost/compress v1.20.2
+go: downloading github.com/ulikunitz/xz v0.5.17
+go: downloading golang.org/x/sys v0.50.0
+go: downloading github.com/apex/log v1.9.0
+go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+go: downloading github.com/dustin/go-humanize v1.1.0
+go: downloading github.com/fatih/color v1.19.0
+go: downloading github.com/vbauerster/mpb/v7 v7.5.3
+go: downloading golang.org/x/crypto v0.60.0
+go: downloading golang.org/x/sync v0.25.0
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading github.com/mattn/go-colorable v0.1.14
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d
+go: downloading github.com/mattn/go-runewidth v0.0.16
+go: downloading github.com/VividCortex/ewma v1.2.0
+go: downloading github.com/rivo/uniseg v0.4.7
+[#cc70fb 290MiB/10GiB(2%) CN:8 DL:376MiB ETA:28s]
+[#cc70fb 722MiB/10GiB(6%) CN:8 DL:409MiB ETA:24s]
+[#cc70fb 1.1GiB/10GiB(10%) CN:8 DL:431MiB ETA:22s]
+[#cc70fb 1.6GiB/10GiB(15%) CN:8 DL:442MiB ETA:20s]
+[#cc70fb 2.0GiB/10GiB(19%) CN:8 DL:449MiB ETA:19s]
+[#cc70fb 2.3GiB/10GiB(22%) CN:8 DL:422MiB ETA:20s]
+[#cc70fb 2.6GiB/10GiB(24%) CN:8 DL:398MiB ETA:20s]
+[#cc70fb 2.8GiB/10GiB(26%) CN:8 DL:380MiB ETA:20s]
+[#cc70fb 3.1GiB/10GiB(29%) CN:8 DL:365MiB ETA:21s]
+[#cc70fb 3.3GiB/10GiB(31%) CN:8 DL:355MiB ETA:20s]
+[#cc70fb 3.6GiB/10GiB(34%) CN:8 DL:344MiB ETA:20s]
+[#cc70fb 3.8GiB/10GiB(36%) CN:8 DL:326MiB ETA:21s]
+[#cc70fb 4.1GiB/10GiB(39%) CN:8 DL:305MiB ETA:21s]
+[#cc70fb 4.4GiB/10GiB(41%) CN:8 DL:284MiB ETA:22s]
+[#cc70fb 4.6GiB/10GiB(43%) CN:8 DL:264MiB ETA:23s]
+[#cc70fb 4.9GiB/10GiB(46%) CN:8 DL:263MiB ETA:22s]
+[#cc70fb 5.1GiB/10GiB(48%) CN:8 DL:265MiB ETA:21s]
+[#cc70fb 5.4GiB/10GiB(51%) CN:8 DL:267MiB ETA:19s]
+[#cc70fb 5.7GiB/10GiB(53%) CN:8 DL:268MiB ETA:18s]
+[#cc70fb 5.9GiB/10GiB(55%) CN:8 DL:267MiB ETA:17s]
+[#cc70fb 6.2GiB/10GiB(58%) CN:8 DL:266MiB ETA:17s]
+[#cc70fb 6.4GiB/10GiB(60%) CN:8 DL:265MiB ETA:16s]
+[#cc70fb 6.7GiB/10GiB(63%) CN:8 DL:264MiB ETA:15s]
+[#cc70fb 6.9GiB/10GiB(65%) CN:8 DL:263MiB ETA:14s]
+[#cc70fb 7.2GiB/10GiB(67%) CN:8 DL:265MiB ETA:13s]
+[#cc70fb 7.4GiB/10GiB(70%) CN:8 DL:265MiB ETA:12s]
+[#cc70fb 7.7GiB/10GiB(72%) CN:8 DL:264MiB ETA:11s]
+[#cc70fb 8.0GiB/10GiB(75%) CN:8 DL:264MiB ETA:10s]
+[#cc70fb 8.2GiB/10GiB(77%) CN:8 DL:263MiB ETA:9s]
+[#cc70fb 8.5GiB/10GiB(79%) CN:8 DL:262MiB ETA:8s]
+[#cc70fb 8.7GiB/10GiB(82%) CN:8 DL:262MiB ETA:7s]
+[#cc70fb 9.0GiB/10GiB(84%) CN:8 DL:261MiB ETA:6s]
+[#cc70fb 9.2GiB/10GiB(86%) CN:8 DL:260MiB ETA:5s]
+[#cc70fb 9.5GiB/10GiB(89%) CN:8 DL:259MiB ETA:4s]
+[#cc70fb 9.7GiB/10GiB(91%) CN:8 DL:258MiB ETA:3s]
+[#cc70fb 10GiB/10GiB(93%) CN:8 DL:257MiB ETA:2s]
+[#cc70fb 10GiB/10GiB(96%) CN:8 DL:256MiB ETA:1s]
+[#cc70fb 10GiB/10GiB(98%) CN:8 DL:255MiB]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+cc70fb|OK  |   285MiB/s|/home/runner/work/iDroid/iDroid/work/local/fw.ipsw
+
+Status Legend:
+(OK):download completed.
+fwprep: system took 1m16.989s
+step cryptex
+fwprep: cryptex took 25.761s
+step cache
+fwprep: cache took 27ms
+step registry
+fwprep: registry took 49ms
+step data
+fwprep: data took 1.087s
+step done
+policy: limit 28, IDROID_BUDGET=age=6000,idle=3000,pin=2
+no Home Screen within 600 s
+limit 28: at most 28 processes in 2928 looks
+ended for room: 303, refused: 1400
+most often ended:
+     13 /usr/sbin/bluetoothd
+     13 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod
+     12 /usr/libexec/audiomxd
+     12 /usr/libexec/UserEventAgent
+     12 /System/Library/Frameworks/Accounts.framework/accountsd
+     11 /usr/libexec/mobileactivationd
+     11 /usr/libexec/fseventsd
+     10 /usr/libexec/timed
+      8 /usr/libexec/rapportd
+      8 /usr/libexec/mobileassetd
+      8 /usr/libexec/logd_helper
+      8 /usr/libexec/appprotectiond
+      8 /usr/libexec/MobileGestaltHelper
+      8 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
+      8 /System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd
+who held the places, name(seconds lived/idle), the first look and the last two:
+ikernel: budget: 2 of 28: launchd(352/0)
+ikernel: budget: 28 of 28: launchd(925/1) sharingd(49/48) runningboardd(572/57) SpringBoard(572/204) configd(572/107) keybagd(572/572) com.apple.MobileInstallationHelperService(46/46) securityd(563/84) mobileassetd(78/47) tccd(19/19) backboardd(572/1) profiled(90/67) chronod(84/84) containermanagerd(572/9) logd_helper(46/1) healthd(8/8) syncdefaultsd(5/4) logd(572/3) notifyd(572/10) usermanagerd(572/67) cfprefsd(572/64) cfprefsd(572/64) PerfPowerServices(80/64) apsd(80/80) UserEventAgent(70/69) audiomxd(58/57) installd(67/9) lsd(565/9)
+ikernel: budget: 28 of 28: launchd(945/0) sharingd(69/68) runningboardd(592/77) SpringBoard(592/224) configd(592/127) keybagd(592/592) com.apple.MobileInstallationHelperService(66/66) securityd(583/104) mobileassetd(98/67) tccd(39/39) backboardd(592/6) profiled(110/87) chronod(104/104) containermanagerd(592/29) logd_helper(66/3) healthd(28/28) syncdefaultsd(25/24) logd(592/2) notifyd(592/30) usermanagerd(592/87) cfprefsd(592/84) cfprefsd(592/84) PerfPowerServices(100/84) apsd(100/100) UserEventAgent(90/89) audiomxd(78/77) installd(87/29) lsd(585/29)
+running at the end:
+  29304     107 00:00:00 443200 Ssl
+  29320     106 00:00:00 536252 Ssl
+  29518     104 00:00:00 589832 Ssl
+  29932      96 00:00:00 1725780 Ssl
+  30094      93 00:00:02 344804 Ssl
+  30551      85 00:00:00 645364 Ssl
+  30992      76 00:00:00 652156 Ssl
+  31144      72 00:00:00 301200 Ssl
+  31155      72 00:00:00 203036 Ssl
+  32387      45 00:00:00 388820 Ssl
+  32873      35 00:00:00 939368 Ssl
+  33039      31 00:00:00 528368 Ssl
+  34190       4 00:00:00 465132 Ssl
+  34330       1 00:00:00 431216 Ssl
+   4379     599 00:00:05 260688 Ssl
+   4484     598 00:00:00 357748 Ssl
+   4486     598 00:00:00 874120 Ssl
+   4488     598 00:00:00 583360 Ssl
+   4490     598 00:00:00 211972 Ssl
+   4501     598 00:00:01 981192 Ssl
+   4507     598 00:00:03 262956 Ssl
+   4515     598 00:00:01 233428 Ssl
+   4517     598 00:00:00 195680 Ssl
+   4519     598 00:00:00 211648 Ssl
+   4622     598 00:00:00 202008 Ssl
+   4656     598 00:00:00 207320 Ssl
+   5152     592 00:00:13 744780 Ssl
+   5351     590 00:00:00 411380 Ssl
+FAILED: standard mode
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: budget: 28 of 28: launchd(925/1) sharingd(49/48) runningboardd(572/57) SpringBoard(572/204) configd(572/107) keybagd(572/572) com.apple.MobileInstallationHelperService(46/46) securityd(563/84) mobileassetd(78/47) tccd(19/19) backboardd(572/1) profiled(90/67) chronod(84/84) containermanagerd(572/9) logd_helper(46/1) healthd(8/8) syncdefaultsd(5/4) logd(572/3) notifyd(572/10) usermanagerd(572/67) cfprefsd(572/64) cfprefsd(572/64) PerfPowerServices(80/64) apsd(80/80) UserEventAgent(70/69) audiomxd(58/57) installd(67/9) lsd(565/9)
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: budget: 28 of 28: launchd(945/0) sharingd(69/68) runningboardd(592/77) SpringBoard(592/224) configd(592/127) keybagd(592/592) com.apple.MobileInstallationHelperService(66/66) securityd(583/104) mobileassetd(98/67) tccd(39/39) backboardd(592/6) profiled(110/87) chronod(104/104) containermanagerd(592/29) logd_helper(66/3) healthd(28/28) syncdefaultsd(25/24) logd(592/2) notifyd(592/30) usermanagerd(592/87) cfprefsd(592/84) cfprefsd(592/84) PerfPowerServices(100/84) apsd(100/100) UserEventAgent(90/89) audiomxd(78/77) installd(87/29) lsd(585/29)
+ikernel: jetsam: pid 308 (/usr/libexec/profiled, host 28781) ended for room: 28 of 28 processes, idle 88673 ms
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: jetsam: pid 315 (/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod, host 29132) ended for room: 28 of 28 processes, idle 109361 ms
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
+ikernel: no room for another process: 28 of 28, and none may be ended
