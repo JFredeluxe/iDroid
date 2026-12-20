@@ -12,6 +12,10 @@
 # The emulator is stock, not rooted, with Developer options off; adb only drives it. It has no
 # arm64 processor for iOS, so what is tested there is the app: that it installs, opens its guide
 # and survives having its permissions taken away.
+#
+# `report` writes each job's console output (tails only, never ikernel's own log, which holds the
+# guest's file names) and a one-screen summary to the branch `ci-results`, so a run on a fork can be
+# read without opening the Actions page. Delete the job if you do not want the branch.
 name: Standard mode
 
 on:
@@ -31,6 +35,10 @@ concurrency:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 env:
   NDK_VERSION: 29.0.14206865
   IPSW_URL: https://updates.cdn-apple.com/2026FallFCS/c88fcdd7-5c0b-4f57-81f3-42fc081327fc/iPhone14,7_27.2.1_24B156_Restore.ipsw
@@ -39,7 +47,10 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    env:
+      CI_LOG: /tmp/ci-logs/build.log
     steps:
+      - run: mkdir -p /tmp/ci-logs
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
@@ -49,23 +60,27 @@ jobs:
           cache-dependency-path: tools/fwprep/go.sum
       - name: Toolchains
         run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          NDK="$ANDROID_HOME/ndk/$NDK_VERSION"
-          [ -d "$NDK" ] || yes | "$SDKMANAGER" "ndk;$NDK_VERSION" >/dev/null
-          echo "ANDROID_NDK=$NDK" >> "$GITHUB_ENV"
-          [ -f "$ANDROID_HOME/platforms/android-37.0/android.jar" ] || yes | "$SDKMANAGER" "platforms;android-37.0" >/dev/null
-          command -v ninja >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ninja-build; }
+          {
+            SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+            NDK="$ANDROID_HOME/ndk/$NDK_VERSION"
+            [ -d "$NDK" ] || yes | "$SDKMANAGER" "ndk;$NDK_VERSION" >/dev/null
+            echo "ANDROID_NDK=$NDK" >> "$GITHUB_ENV"
+            [ -f "$ANDROID_HOME/platforms/android-37.0/android.jar" ] || yes | "$SDKMANAGER" "platforms;android-37.0" >/dev/null
+            command -v ninja >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ninja-build; }
+          } 2>&1 | tee -a "$CI_LOG"
       - name: Firmware preparation's tests
         working-directory: tools/fwprep
         env:
           IDROID_KERNEL_DIR: ${{ github.workspace }}/kernel
-        run: ./with-apfs.sh test ./...
+        run: ./with-apfs.sh test ./... 2>&1 | tee -a "$CI_LOG"
       - name: ikernel and host tests
         run: |
-          scripts/build.sh
-          scripts/test-host.sh build
+          {
+            scripts/build.sh
+            scripts/test-host.sh build
+          } 2>&1 | tee -a "$CI_LOG"
       - name: APK (without Xcode's parts)
-        run: IDROID_RELEASE=1 scripts/build-apk.sh
+        run: IDROID_RELEASE=1 scripts/build-apk.sh 2>&1 | tee -a "$CI_LOG"
       - uses: actions/upload-artifact@v7
         with:
           name: ikernel
@@ -78,6 +93,11 @@ jobs:
           name: apk-without-ios-parts
           path: build/apk/idroid.apk
           if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: logs-build
+          path: /tmp/ci-logs/build.log
 
   boot:
     needs: build
@@ -85,7 +105,9 @@ jobs:
     timeout-minutes: 120
     env:
       IDROID_LOCAL_DIR: ${{ github.workspace }}/work/local
+      CI_LOG: /tmp/ci-logs/boot.log
     steps:
+      - run: mkdir -p /tmp/ci-logs
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
@@ -98,30 +120,36 @@ jobs:
       - name: The ceiling, on real processes
         run: |
           chmod 755 build/android/ikernel build/host/budgettest
-          build/host/budgettest
+          build/host/budgettest 2>&1 | tee -a "$CI_LOG"
       - name: Firmware
         run: |
-          set -o pipefail
-          mkdir -p "$IDROID_LOCAL_DIR"
-          scripts/build-fwprep.sh host
-          command -v aria2c >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q aria2; }
-          aria2c -x 8 -s 8 -k 16M --file-allocation=none --max-tries=5 --retry-wait=3 \
-            --console-log-level=warn --summary-interval=0 -d "$IDROID_LOCAL_DIR" -o fw.ipsw "$IPSW_URL"
-          build/host/fwprep install -local-ipsw -firmware "$IDROID_LOCAL_DIR/firmware" \
-            -root "$IDROID_LOCAL_DIR/root" -ikernel "$PWD/build/android/ikernel" \
-            < "$IDROID_LOCAL_DIR/fw.ipsw" 2>&1 | grep -v '^progress ' | tail -40
-          rm -f "$IDROID_LOCAL_DIR/fw.ipsw"
+          {
+            mkdir -p "$IDROID_LOCAL_DIR"
+            scripts/build-fwprep.sh host
+            command -v aria2c >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q aria2; }
+            aria2c -x 8 -s 8 -k 16M --file-allocation=none --max-tries=5 --retry-wait=3 \
+              --console-log-level=warn --summary-interval=0 -d "$IDROID_LOCAL_DIR" -o fw.ipsw "$IPSW_URL"
+            build/host/fwprep install -local-ipsw -firmware "$IDROID_LOCAL_DIR/firmware" \
+              -root "$IDROID_LOCAL_DIR/root" -ikernel "$PWD/build/android/ikernel" \
+              < "$IDROID_LOCAL_DIR/fw.ipsw" 2>&1 | grep -v '^progress ' | tail -40
+            rm -f "$IDROID_LOCAL_DIR/fw.ipsw"
+          } 2>&1 | tee -a "$CI_LOG"
       - name: Boot in standard mode
         id: standard
-        run: LOG="$RUNNER_TEMP/standard.log" scripts/test-standard-mode.sh "${{ inputs.limit || '24' }}" 1500
+        run: LOG="$RUNNER_TEMP/standard.log" scripts/test-standard-mode.sh "${{ inputs.limit || '24' }}" 1500 2>&1 | tee -a "$CI_LOG"
       - name: Boot without the limit, to compare
         if: always() && steps.standard.outcome != 'skipped'
-        run: LOG="$RUNNER_TEMP/full.log" scripts/test-standard-mode.sh 0 1500
+        run: LOG="$RUNNER_TEMP/full.log" scripts/test-standard-mode.sh 0 1500 2>&1 | tee -a "$CI_LOG"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: boot-logs
           path: ${{ runner.temp }}/*.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: logs-boot
+          path: /tmp/ci-logs/boot.log
 
   app:
     needs: build
@@ -131,7 +159,10 @@ jobs:
       fail-fast: false
       matrix:
         api: [31, 34, 35]
+    env:
+      CI_LOG: /tmp/ci-logs/app-${{ matrix.api }}.log
     steps:
+      - run: mkdir -p /tmp/ci-logs
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
@@ -147,4 +178,73 @@ jobs:
           nohup "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
       - name: Install, open, take permissions away
-        run: PATH="$ANDROID_HOME/platform-tools:$PATH" tests/android/smoke.sh build/apk/idroid.apk
+        id: smoke
+        run: PATH="$ANDROID_HOME/platform-tools:$PATH" tests/android/smoke.sh build/apk/idroid.apk 2>&1 | tee -a "$CI_LOG"
+      - name: What the app logged
+        if: always()
+        run: |
+          {
+            echo "== logcat (app and crashes)"
+            "$ANDROID_HOME/platform-tools/adb" logcat -d -t 3000 2>&1 | grep -aE 'dev\.idroid|AndroidRuntime|FATAL|ActivityManager.*idroid' | tail -150 || true
+          } 2>&1 | tee -a "$CI_LOG"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: logs-app-${{ matrix.api }}
+          path: /tmp/ci-logs/app-${{ matrix.api }}.log
+
+  report:
+    needs: [build, boot, app]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: logs-*
+          path: logs
+      - name: Write the results to the branch ci-results
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          set -eu
+          short="${GITHUB_SHA::7}"
+          out="$RUNNER_TEMP/out/$short"
+          mkdir -p "$out"
+          {
+            echo "# $GITHUB_WORKFLOW, run $GITHUB_RUN_ID, $GITHUB_SHA"
+            echo
+            echo "$NEEDS" | jq -r 'to_entries[] | "- \(.key): \(.value.result)"'
+            echo
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > "$out/summary.md"
+          if [ -d logs ]; then
+            find logs -name '*.log' | sort | while read -r f; do
+              name="$(basename "$f")"
+              tail -n 400 "$f" > "$out/$name"
+              {
+                echo; echo "## $name: first problems"
+                grep -aEn 'error:|Error:|FAIL|FAILED|panic|undefined reference|cannot find symbol|Exception|ok:' "$f" | head -40 || true
+              } >> "$out/summary.md"
+            done
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin ci-results >/dev/null 2>&1; then
+            git fetch -q --depth=1 origin ci-results
+            git checkout -q -B ci-results FETCH_HEAD
+          else
+            git checkout -q --orphan ci-results
+            git rm -rfq .
+          fi
+          mkdir -p runs
+          rm -rf "runs/$short"
+          cp -r "$out" "runs/$short"
+          cp "$out/summary.md" latest.md
+          git add runs latest.md
+          git commit -q -s -m "Results of $GITHUB_WORKFLOW at $short (run $GITHUB_RUN_ID)"
+          git push -q origin ci-results
