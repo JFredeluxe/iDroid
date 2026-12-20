@@ -492,7 +492,10 @@ jobs:
           # Not `gh run view --log-failed`: it refuses while this job, part of the run, is still going.
           for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" \
                       --jq '.jobs[] | select(.conclusion == "failure") | .id'); do
-            { echo "=== job $id"; gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" 2>&1 | tail -n 300; } >> logs/apk/failed.log || true
+            { echo "=== job $id"
+              # --allow-escape-sequences: the log has the colours of the tools in it, and gh refuses without it.
+              gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" 2>&1 \
+                | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | tail -n 300; } >> logs/apk/failed.log || true
           done
           touch logs/apk/failed.log
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
