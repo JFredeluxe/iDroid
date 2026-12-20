@@ -99,7 +99,9 @@ jobs:
             sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
             ls -l /dev/kvm || echo "still no /dev/kvm"
             IMAGE="system-images;android-${{ matrix.api }};google_apis;x86_64"
-            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$IMAGE" emulator platform-tools >/dev/null
+            # `yes` is ended by SIGPIPE when sdkmanager has had its answers, which pipefail takes for a failure
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$IMAGE" emulator platform-tools >/dev/null || true
+            test -x "$ANDROID_HOME/emulator/emulator" && test -d "$ANDROID_HOME/system-images/android-${{ matrix.api }}/google_apis/x86_64"
             echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n t -k "$IMAGE" -d pixel_6
             nohup "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -memory 3072 > "$RUNNER_TEMP/emulator.log" 2>&1 &
             timeout 900 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
@@ -111,12 +113,13 @@ jobs:
         run: PATH="$ANDROID_HOME/platform-tools:$PATH" tests/android/smoke.sh build/apk/idroid.apk 2>&1 | tee -a "$CI_LOG"
       - name: What the app and the emulator logged
         if: always()
+        timeout-minutes: 3
         run: |
           {
             echo "== emulator.log (tail)"
             tail -30 "$RUNNER_TEMP/emulator.log" 2>/dev/null || true
             echo "== logcat (app and crashes)"
-            "$ANDROID_HOME/platform-tools/adb" logcat -d -t 3000 2>&1 | grep -aE 'dev\.idroid|AndroidRuntime|FATAL' | tail -120 || true
+            timeout 60 "$ANDROID_HOME/platform-tools/adb" logcat -d -t 3000 2>&1 | grep -aE 'dev\.idroid|AndroidRuntime|FATAL' | tail -120 || true
           } 2>&1 | tee -a "$CI_LOG"
       - uses: actions/upload-artifact@v7
         if: always()
