@@ -127,7 +127,8 @@ or permission, gives no privilege, and where it fails the app goes on without th
 | iOS booted at 24 and 28 processes, four settings of the policy (`standard-mode-boot.yml`) | CI, arm64 | **Failed**, all four: no Home Screen in 600 s. 14 essential processes and a dozen daemons held the places, SpringBoard waited, 1,400 to 1,700 starts refused |
 | iOS booted at 40 processes | CI, arm64 | **Failed**: no Home Screen in 600 s, 1,575 ended for room |
 | iOS booted at 64, 100 and 160 processes | CI, arm64 | **Passed**: Home Screen after 184, 71 and 50 s. 1,204 ended for room at 64, 840 at 100, 159 at 160 |
-| App on stock emulators, Android 12, 14 and 15 (`tests/android/smoke.sh`) | CI (`standard-mode-app.yml`) | No result yet |
+| App on stock emulators, Android 12, 14 and 15 (`tests/android/smoke.sh`) | CI (`standard-mode-app.yml`) | **Passed**, all three: installs, is not debuggable, a fresh install opens to the setup guide, nothing in it asks for developer tools, opens with every permission and with every one taken away, and after an update. The APK was the one without Xcode's parts, on x86_64 images that also run arm64; iOS itself was not started |
+| The whole APK (`apk.yml` on branch `standard-mode-apk`, Xcode 27.2 on GitHub's `xcode-27` runner) | CI | **Built**: every part in it, 36.7 MB as the artifact; the repo's HID and GPU-driver tests passed. Not run on a phone |
 | A phone with Developer options off | | **Not yet** |
 
 The [Standard mode workflow](../.github/workflows/standard-mode.yml) runs every "not yet" above
