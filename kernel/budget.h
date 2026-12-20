@@ -35,7 +35,7 @@ enum Band : int {
 // A process younger than this is left alone: it has not answered whoever asked for it yet.
 inline constexpr int64_t kMinAgeNs = 2'000'000'000;
 // xpcproxy becomes the daemon it was started for; one that never does is stuck.
-inline constexpr int64_t kStuckNs = 15'000'000'000;
+inline constexpr int64_t kStuckNs = 8'000'000'000;
 
 inline std::string_view basename(std::string_view path) {
   const size_t slash = path.rfind('/');

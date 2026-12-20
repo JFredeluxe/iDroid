@@ -8,7 +8,9 @@
 set -eu
 
 short="${GITHUB_SHA::7}"
-out="$RUNNER_TEMP/out/$short"
+slug="$(printf '%s' "$GITHUB_WORKFLOW" | tr 'A-Z ' 'a-z-' | tr -cd 'a-z0-9-')"
+dir="$slug-$short"
+out="$RUNNER_TEMP/out/$dir"
 mkdir -p "$out"
 {
   echo "# $GITHUB_WORKFLOW, run $GITHUB_RUN_ID, $GITHUB_SHA"
@@ -39,10 +41,11 @@ for attempt in 1 2 3 4; do
     git rm -rfq . || true
   fi
   mkdir -p runs
-  rm -rf "runs/$short"
-  cp -r "$out" "runs/$short"
+  rm -rf "runs/$dir"
+  cp -r "$out" "runs/$dir"
   cp "$out/summary.md" latest.md
-  git add runs latest.md
+  cp "$out/summary.md" "latest-$slug.md"
+  git add runs latest.md "latest-$slug.md"
   git commit -q -s -m "Results of $GITHUB_WORKFLOW at $short (run $GITHUB_RUN_ID)"
   if git push -q origin ci-results; then exit 0; fi
   echo "push refused (attempt $attempt), trying again"

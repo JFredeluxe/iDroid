@@ -93,7 +93,7 @@ void policy() {
 // ---- the ceiling ----
 
 struct Shared {
-  std::atomic<int> started, refused, peak, samples, stop;
+  std::atomic<int> started, refused, told_later, peak, samples, stop;
 };
 
 // The processes of session `sid` that run, as Android counts a package's: not zombies.
@@ -168,11 +168,20 @@ void ceiling(int limit, int starters, int each) {
         for (;;) pause();
       }
     }
-    for (int i = 0; i < each; ++i) {
+    // launchd waits hardly at all for a place (kLaunchdWaitNs): what it is told it tries again,
+    // as it does for the jobs it could not start.
+    for (int i = 0, tries = 0; i < each;) {
       const auto c = p::fork();
-      if (c.err) { ++sh->refused; continue; }
+      if (c.err) {
+        if (++tries > 600) { ++sh->refused; ++i; continue; }
+        ++sh->told_later;
+        usleep(100'000);
+        continue;
+      }
       if (c.v1 == 1) daemon_main("/usr/libexec/homed");
       ++sh->started;
+      ++i;
+      tries = 0;
     }
     const int want = each * (starters + 1);
     for (int i = 0; i < 1200 && sh->started + sh->refused < want; ++i) usleep(100'000);
@@ -187,8 +196,9 @@ void ceiling(int limit, int starters, int each) {
   int status = 0;
   waitpid(init, &status, 0);
   const int want = each * (starters + 1);
-  printf("limit %d: started %d of %d, refused %d, most at once %d (%d looks)\n", limit, sh->started.load(), want,
-         sh->refused.load(), sh->peak.load(), sh->samples.load());
+  printf("limit %d: started %d of %d, refused %d, launchd told to try again %d times, most at once %d (%d looks)\n",
+         limit, sh->started.load(), want, sh->refused.load(), sh->told_later.load(), sh->peak.load(),
+         sh->samples.load());
   expect(WIFEXITED(status) && WEXITSTATUS(status) == 0, "the first process lived to the end");
   expect(sh->samples > 10 && sh->peak <= limit, "never more processes than the limit");
   expect(sh->started == want && sh->refused == 0, "every start found a place");

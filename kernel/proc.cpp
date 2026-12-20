@@ -1881,9 +1881,13 @@ bool end_for_room(const Chosen& v, int taken) {
   return true;
 }
 
-// How long a start waits for a place. launchd's own thread is in here: what it cannot start
-// now it is told so (EAGAIN, as XNU says at its own limit of processes).
+// How long a start waits for a place, and then it is told so (EAGAIN, as XNU says at its own
+// limit of processes). launchd waits hardly at all: its one thread starts the jobs and also answers
+// the xpcproxy it has just started, which cannot become their daemons until it does. Held up
+// here for seconds with every place taken by such xpcproxy, it ended them by the dozen (a boot
+// that never got to the Home Screen), and what it is told it tries again.
 constexpr int64_t kRoomWaitNs = 5'000'000'000;
+constexpr int64_t kLaunchdWaitNs = 150'000'000;
 
 // Takes g->lock with room for one more host process, ending idle ones until there is. The
 // caller reserves its slot before it lets go of the lock, so two starts never take the same
@@ -1894,7 +1898,7 @@ int lock_with_room() {
     g->lock.lock();
     return 0;
   }
-  const int64_t deadline = steady_ns() + kRoomWaitNs;
+  const int64_t deadline = steady_ns() + (self().pid == 1 ? kLaunchdWaitNs : kRoomWaitNs);
   bool sampled = false;
   for (;;) {
     g->lock.lock();
@@ -1925,6 +1929,30 @@ struct Admitted {
   Admitted& operator=(const Admitted&) = delete;
 };
 
+// Every 20 seconds, who holds the places, for the log: names and, in seconds, how long each has
+// lived and how long it has been idle. What the limit costs shows in who is there.
+void log_census(int64_t now, int taken) {
+  static std::atomic<int64_t> last_ns{0};
+  int64_t last = last_ns.load();
+  if (now - last < 20'000'000'000 || !last_ns.compare_exchange_strong(last, now)) return;
+  char line[1900];
+  int off = snprintf(line, sizeof line, "ikernel: budget: %d of %d:", taken, g_process_limit);
+  {
+    shm::Hold h(g->lock);
+    for (const auto& p : g->procs) {
+      if (!p.used || p.host_gone || p.host_pid <= 0) continue;
+      const std::string_view name = budget::basename(p.path);
+      const int64_t since = std::max(p.active_ns, p.born_ns);
+      const int n = snprintf(line + off, sizeof line - off, " %.*s(%lld/%lld)", static_cast<int>(name.size()),
+                             name.data(), static_cast<long long>((now - p.born_ns) / 1'000'000'000),
+                             static_cast<long long>((now - since) / 1'000'000'000));
+      if (n < 0 || n >= static_cast<int>(sizeof line) - off) break;
+      off += n;
+    }
+  }
+  logf("%s", line);
+}
+
 // pid 1's look once a second: idle times kept current, and a place or two kept free, so that
 // the next start need not wait for a process to end.
 void keep_room() {
@@ -1945,6 +1973,7 @@ void keep_room() {
     found = taken > g_process_limit - kSpare && choose_victim(now, kIdleEnoughNs, &victim, &dying);
   }
   if (found && taken - dying > g_process_limit - kSpare) end_for_room(victim, taken);
+  log_census(now, taken);
 }
 
 }  // namespace

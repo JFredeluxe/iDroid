@@ -62,6 +62,9 @@ echo "limit $LIMIT: at most $peak processes in $looks looks"
 echo "ended for room: $(grep -ac 'ended for room' "$LOG"), refused: $(grep -ac 'no room for another process' "$LOG")"
 echo "most often ended:"
 grep -a 'ended for room' "$LOG" | sed -E 's/.*\(([^,]*), host.*/\1/' | sort | uniq -c | sort -rn | head -15
+echo "who held the places, name(seconds lived/idle), the first look and the last two:"
+grep -a 'ikernel: budget:' "$LOG" | sed -n '1p'
+grep -a 'ikernel: budget:' "$LOG" | tail -2
 echo "running at the end:"
 for p in $(guests); do ps -o pid=,etimes=,time=,rss=,stat= -p "$p"; done
 fail=0

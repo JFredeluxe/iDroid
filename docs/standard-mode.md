@@ -110,12 +110,12 @@ or permission, gives no privilege, and where it fails the app goes on without th
 | `proclifecycle` | arm64 under QEMU | Fails in the same place without the change: not judged here |
 | `ikernel` builds | GCC 13, arm64 | Passed |
 | Job profile (`tools/fwprep/standard_test.go`) | Go 1.24, on its own | Passed |
-| All of `fwprep`'s tests | | Not run yet |
+| All of `fwprep`'s tests | CI, Go 1.26 | Passed |
 | App's Java | Type-checked against API 23 | No error that `main` does not have too |
 | Translations | `check-translations.py` | Passed. Not read by native speakers |
-| APK built | | Not yet |
-| iOS booted under the ceiling (`scripts/test-standard-mode.sh`) | | **Not yet** |
-| App on stock emulators, Android 12, 14 and 15 (`tests/android/smoke.sh`) | | Not yet |
+| `ikernel` built with the NDK, host tests built, APK built | CI | Passed: 10.6 MB, without Xcode's parts (below) |
+| iOS booted at 24 processes, first design (`scripts/test-standard-mode.sh`) | CI, arm64 | **Failed**: no Home Screen in 1500 s. Never more than 25 processes, but see below. The same boot without a limit: Home Screen after 49 s, 246 processes at the most |
+| App on stock emulators, Android 12, 14 and 15 (`tests/android/smoke.sh`) | CI | Cancelled before it ran: no result |
 | A phone with Developer options off | | **Not yet** |
 
 The [Standard mode workflow](../.github/workflows/standard-mode.yml) runs every "not yet" above
@@ -125,6 +125,22 @@ but the last. On an arm64 Linux machine with the firmware in `work/local/root`:
 scripts/test-standard-mode.sh 24    # Home Screen, and never more than the limit
 scripts/test-standard-mode.sh 0     # without the limit, to compare
 ```
+
+### What the first boot showed
+
+At 24 processes the boot never reached the Home Screen, though the limit held. The log has 1,045
+processes ended for room, 985 of them `xpcproxy`, and 198 starts refused. The cause is in the first
+design, not in the budget: launchd starts a job by starting `xpcproxy`, which has to ask launchd
+for the job before it becomes the daemon. A burst of jobs filled the free places with `xpcproxy`,
+the next start found none that might be ended (an `xpcproxy` was spared for 15 seconds) and
+waited five seconds *inside launchd's only thread*, so none of the `xpcproxy` could be answered:
+a dozen of them were ended together after 15 seconds, and it began again.
+
+Changes made for it, not yet confirmed by a boot: launchd waits 150 ms for a place at most and is
+told EAGAIN, which it already retried in that boot; an `xpcproxy` is stuck after 8 seconds, not 15;
+ikernel logs who holds the places every 20 seconds (`ikernel: budget:`), so the next failure can
+be read. [standard-mode-boot.yml](../.github/workflows/standard-mode-boot.yml) boots at 24 and
+28 on every push and writes the result to the branch `ci-results`.
 
 ### The APK
 

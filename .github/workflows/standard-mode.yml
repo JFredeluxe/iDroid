@@ -2,6 +2,9 @@
 
 # Standard mode (docs/standard-mode.md): iOS within the child processes Android allows an app.
 #
+# It runs on pushes to branches named standard-mode-full*, and by hand: standard-mode-boot.yml is the
+# quick one that runs on every push to standard-mode.
+#
 # `boot` starts the whole system under ikernel --process-limit on an arm64 runner and asks for
 # the Home Screen, then once more without the limit, which tells a fault of the mode from one of
 # the runner. It makes the firmware itself, from Apple's servers, as test.yml's guest job does,
@@ -22,7 +25,7 @@ name: Standard mode
 
 on:
   push:
-    branches: ['standard-mode**']
+    branches: ['standard-mode-full**']
     paths-ignore: ['site/**', '**/*.md']
   workflow_dispatch:
     inputs:
