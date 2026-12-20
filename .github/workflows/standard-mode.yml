@@ -13,9 +13,11 @@
 # arm64 processor for iOS, so what is tested there is the app: that it installs, opens its guide
 # and survives having its permissions taken away.
 #
-# `report` writes each job's console output (tails only, never ikernel's own log, which holds the
-# guest's file names) and a one-screen summary to the branch `ci-results`, so a run on a fork can be
-# read without opening the Actions page. Delete the job if you do not want the branch.
+# `report-early` (once the build and the emulators are done) and `report` (once the boot is too)
+# write each job's console output (tails only, never ikernel's own log, which holds the guest's file
+# names) and a one-screen summary to the branch `ci-results`, so a run on a fork can be read
+# without opening the Actions page (scripts/ci-report.sh). Delete them if you do not want the branch.
+# The boot without the limit, to compare, runs only where the one with it failed.
 name: Standard mode
 
 on:
@@ -138,7 +140,7 @@ jobs:
         id: standard
         run: LOG="$RUNNER_TEMP/standard.log" scripts/test-standard-mode.sh "${{ inputs.limit || '24' }}" 1500 2>&1 | tee -a "$CI_LOG"
       - name: Boot without the limit, to compare
-        if: always() && steps.standard.outcome != 'skipped'
+        if: always() && steps.standard.outcome == 'failure'
         run: LOG="$RUNNER_TEMP/full.log" scripts/test-standard-mode.sh 0 1500 2>&1 | tee -a "$CI_LOG"
       - uses: actions/upload-artifact@v7
         if: always()
@@ -193,6 +195,25 @@ jobs:
           name: logs-app-${{ matrix.api }}
           path: /tmp/ci-logs/app-${{ matrix.api }}.log
 
+  report-early:
+    needs: [build, app]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: logs-*
+          path: logs
+      - name: Write the results to the branch ci-results
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: scripts/ci-report.sh
+
   report:
     needs: [build, boot, app]
     if: always() && !cancelled()
@@ -210,41 +231,4 @@ jobs:
       - name: Write the results to the branch ci-results
         env:
           NEEDS: ${{ toJSON(needs) }}
-        run: |
-          set -eu
-          short="${GITHUB_SHA::7}"
-          out="$RUNNER_TEMP/out/$short"
-          mkdir -p "$out"
-          {
-            echo "# $GITHUB_WORKFLOW, run $GITHUB_RUN_ID, $GITHUB_SHA"
-            echo
-            echo "$NEEDS" | jq -r 'to_entries[] | "- \(.key): \(.value.result)"'
-            echo
-            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          } > "$out/summary.md"
-          if [ -d logs ]; then
-            find logs -name '*.log' | sort | while read -r f; do
-              name="$(basename "$f")"
-              tail -n 400 "$f" > "$out/$name"
-              {
-                echo; echo "## $name: first problems"
-                grep -aEn 'error:|Error:|FAIL|FAILED|panic|undefined reference|cannot find symbol|Exception|ok:' "$f" | head -40 || true
-              } >> "$out/summary.md"
-            done
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if git ls-remote --exit-code --heads origin ci-results >/dev/null 2>&1; then
-            git fetch -q --depth=1 origin ci-results
-            git checkout -q -B ci-results FETCH_HEAD
-          else
-            git checkout -q --orphan ci-results
-            git rm -rfq .
-          fi
-          mkdir -p runs
-          rm -rf "runs/$short"
-          cp -r "$out" "runs/$short"
-          cp "$out/summary.md" latest.md
-          git add runs latest.md
-          git commit -q -s -m "Results of $GITHUB_WORKFLOW at $short (run $GITHUB_RUN_ID)"
-          git push -q origin ci-results
+        run: scripts/ci-report.sh
