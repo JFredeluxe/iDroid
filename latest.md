@@ -1,8 +1,11 @@
-# Standard mode app, run 50577665898, a21a8eb5edcca53ac4382a5b9de3840617dae0ea
+# APK, run 50583162143, 9d622ea82f9c85f0853d931273a9de617ad0a66c
 
-- apk: success
-- app: cancelled
+- ios-kept: success
+- ios: skipped
+- build: success
 
-Run: https://github.com/JFredeluxe/iDroid/actions/runs/50577665898
+Run: https://github.com/JFredeluxe/iDroid/actions/runs/50583162143
 
-## apk.log: first problems
+## artifacts.log: first problems
+
+## failed.log: first problems

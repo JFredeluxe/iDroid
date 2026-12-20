@@ -1,13 +1,11 @@
-# APK, run 50583131956, b5d14aad5bcb9614161fddd7673bf27cd1c7dd2c
+# APK, run 50583162143, 9d622ea82f9c85f0853d931273a9de617ad0a66c
 
 - ios-kept: success
 - ios: skipped
-- build: failure
+- build: success
 
-Run: https://github.com/JFredeluxe/iDroid/actions/runs/50583131956
+Run: https://github.com/JFredeluxe/iDroid/actions/runs/50583162143
 
 ## artifacts.log: first problems
 
 ## failed.log: first problems
-193:2026-12-20T04:55:42.8199979Z   echo "::error::a release needs the project's key (secret ANDROID_KEYSTORE)"; exit 1
-214:2026-12-20T04:55:42.8336114Z     { echo "::error::APK has no lib/arm64-v8a/$lib"; exit 1; }
