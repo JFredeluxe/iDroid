@@ -1,0 +1,32 @@
+[52/54] Building CXX object CMakeFiles/ikernel.dir/kernel/kevent.cpp.o
+[53/54] Building CXX object CMakeFiles/ikernel.dir/kernel/iokit.cpp.o
+[54/54] Linking CXX executable ikernel
+build-apk.sh: no git tag: version 0.0-unknown
+warning: unknown enum constant AnnotationRetention.BINARY
+  reason: class file for kotlin.annotation.AnnotationRetention not found
+warning: unknown enum constant AnnotationTarget.ANNOTATION_CLASS
+  reason: class file for kotlin.annotation.AnnotationTarget not found
+warning: unknown enum constant AnnotationTarget.CLASS
+warning: unknown enum constant AnnotationTarget.FUNCTION
+warning: unknown enum constant AnnotationTarget.PROPERTY_GETTER
+warning: unknown enum constant AnnotationTarget.PROPERTY_SETTER
+warning: unknown enum constant AnnotationTarget.CONSTRUCTOR
+warning: unknown enum constant AnnotationTarget.FIELD
+warning: unknown enum constant AnnotationTarget.FILE
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+9 warnings
+build-apk.sh: no build/gpu: the app will draw on the CPU, where that is chosen
+build-apk.sh: no build/camera/ISP.mediacapture: guest camera unavailable
+build-apk.sh: no build/guest-audio: iOS will have no sound device
+build-apk.sh: no build/guest-audio-mac: macOS will have no sound device
+build-apk.sh: no build/guest-installer/idroid-installd
+build-apk.sh: no build/guest-installer/idroid-pkgclient
+build-apk.sh: no build/guest-installer/idroid-map-snapshot.dylib
+build-apk.sh: no build/guest-installer/idroid-sensors.dylib
+build-apk.sh: no build/guest-dns/idroid-dns
+build-apk.sh: no build/guest-location/idroid-location
+build-apk.sh: no build/guest-dns/idroid-dns-mac
+build-apk.sh: no build/guest-installer/idroid-mac-input
+-rw-r--r-- 1 runner runner 10662224 Dec 20 04:01 build/apk/idroid.apk
+build-apk.sh: version 0.0-unknown (1301)
