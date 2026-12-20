@@ -102,8 +102,15 @@ jobs:
             # `yes` is ended by SIGPIPE when sdkmanager has had its answers, which pipefail takes for a failure
             yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$IMAGE" emulator platform-tools >/dev/null || true
             test -x "$ANDROID_HOME/emulator/emulator" && test -d "$ANDROID_HOME/system-images/android-${{ matrix.api }}/google_apis/x86_64"
-            echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n t -k "$IMAGE" -d pixel_6
+            # One place for the AVD, for avdmanager and the emulator alike: the first run failed with
+            # "Unknown AVD name", the two having looked in different homes.
+            export ANDROID_AVD_HOME="$HOME/.android/avd"
+            mkdir -p "$ANDROID_AVD_HOME"
+            echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force -n t -k "$IMAGE" -d pixel_6
+            "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" list avd
             nohup "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -memory 3072 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+            sleep 10
+            pgrep -f 'emulator.*-avd t' >/dev/null || { echo "the emulator ended at once"; tail -20 "$RUNNER_TEMP/emulator.log"; exit 1; }
             timeout 900 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
             "$ANDROID_HOME/platform-tools/adb" shell getprop ro.product.cpu.abilist
           } 2>&1 | tee -a "$CI_LOG"
