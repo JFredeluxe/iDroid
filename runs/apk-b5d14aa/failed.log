@@ -1,0 +1,301 @@
+=== job 156080529403
+2026-12-20T04:54:58.2120982Z ##[endgroup]
+2026-12-20T04:54:58.3397689Z ##[group]Run actions/cache/restore@v6
+2026-12-20T04:54:58.3397916Z with:
+2026-12-20T04:54:58.3398064Z   path: build/gpu/dist
+2026-12-20T04:54:58.3398371Z   key: gpu-dist-29.0.14206865-7441111645a619d4aee4f7f6b324387d712ee9b86a1efbdb2f9082877c1b045c
+2026-12-20T04:54:58.3398831Z   enableCrossOsArchive: false
+2026-12-20T04:54:58.3399020Z   fail-on-cache-miss: false
+2026-12-20T04:54:58.3399202Z   lookup-only: false
+2026-12-20T04:54:58.3399355Z env:
+2026-12-20T04:54:58.3399504Z   RVG_COMMITTED_METALLIBS: 1
+2026-12-20T04:54:58.3399674Z   NDK_VERSION: 29.0.14206865
+2026-12-20T04:54:58.3399841Z   XCODE_VERSION: 27.2
+2026-12-20T04:54:58.3400052Z   ANDROID_NDK: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-20T04:54:58.3400285Z   GOTOOLCHAIN: local
+2026-12-20T04:54:58.3400438Z ##[endgroup]
+2026-12-20T04:54:58.7099620Z Cache hit for: gpu-dist-29.0.14206865-7441111645a619d4aee4f7f6b324387d712ee9b86a1efbdb2f9082877c1b045c
+2026-12-20T04:55:00.0559046Z Received 0 of 12514059 (0.0%), 0.0 MBs/sec
+2026-12-20T04:55:00.8807727Z Received 12514059 of 12514059 (100.0%), 6.5 MBs/sec
+2026-12-20T04:55:00.8808130Z Cache Size: ~12 MB (12514059 B)
+2026-12-20T04:55:00.8824971Z [command]/usr/bin/tar -xf /home/runner/work/_temp/0301ab0f-3a13-44ec-adbf-d01ad88b44d7/cache.tzst -P -C /home/runner/work/iDroid/iDroid --use-compress-program unzstd
+2026-12-20T04:55:00.9289787Z Cache restored successfully
+2026-12-20T04:55:01.2081443Z Cache restored from key: gpu-dist-29.0.14206865-7441111645a619d4aee4f7f6b324387d712ee9b86a1efbdb2f9082877c1b045c
+2026-12-20T04:55:01.2717715Z ##[group]Run actions/cache/restore@v6
+2026-12-20T04:55:01.2717939Z with:
+2026-12-20T04:55:01.2718107Z   path: build/gpu/driver
+2026-12-20T04:55:01.2718467Z   key: driver-29.0.14206865-ccdbde806849dbc2dacf3c8d9116d3d96107076a4a5d63bf5698dcf917e3ac1f
+2026-12-20T04:55:01.2718801Z   enableCrossOsArchive: false
+2026-12-20T04:55:01.2718992Z   fail-on-cache-miss: false
+2026-12-20T04:55:01.2719176Z   lookup-only: false
+2026-12-20T04:55:01.2719335Z env:
+2026-12-20T04:55:01.2719483Z   RVG_COMMITTED_METALLIBS: 1
+2026-12-20T04:55:01.2719657Z   NDK_VERSION: 29.0.14206865
+2026-12-20T04:55:01.2719830Z   XCODE_VERSION: 27.2
+2026-12-20T04:55:01.2720031Z   ANDROID_NDK: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-20T04:55:01.2720268Z   GOTOOLCHAIN: local
+2026-12-20T04:55:01.2720423Z ##[endgroup]
+2026-12-20T04:55:01.6433095Z Cache hit for: driver-29.0.14206865-ccdbde806849dbc2dacf3c8d9116d3d96107076a4a5d63bf5698dcf917e3ac1f
+2026-12-20T04:55:02.9887432Z Received 0 of 5910622 (0.0%), 0.0 MBs/sec
+2026-12-20T04:55:03.5269697Z Received 5910622 of 5910622 (100.0%), 3.7 MBs/sec
+2026-12-20T04:55:03.5270089Z Cache Size: ~6 MB (5910622 B)
+2026-12-20T04:55:03.5287511Z [command]/usr/bin/tar -xf /home/runner/work/_temp/106c521d-55ed-4d6e-8b4e-bd2b96ac6643/cache.tzst -P -C /home/runner/work/iDroid/iDroid --use-compress-program unzstd
+2026-12-20T04:55:03.5568541Z Cache restored successfully
+2026-12-20T04:55:03.5622794Z Cache restored from key: driver-29.0.14206865-ccdbde806849dbc2dacf3c8d9116d3d96107076a4a5d63bf5698dcf917e3ac1f
+2026-12-20T04:55:03.5693097Z ##[group]Run scripts/build.sh
+2026-12-20T04:55:03.5693352Z scripts/build.sh
+2026-12-20T04:55:03.5722239Z shell: /usr/bin/bash -e {0}
+2026-12-20T04:55:03.5722490Z env:
+2026-12-20T04:55:03.5722677Z   RVG_COMMITTED_METALLIBS: 1
+2026-12-20T04:55:03.5722865Z   NDK_VERSION: 29.0.14206865
+2026-12-20T04:55:03.5723124Z   XCODE_VERSION: 27.2
+2026-12-20T04:55:03.5723342Z   ANDROID_NDK: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-20T04:55:03.5723604Z   GOTOOLCHAIN: local
+2026-12-20T04:55:03.5723773Z ##[endgroup]
+2026-12-20T04:55:15.4300692Z [1/54] Building CXX object CMakeFiles/ikernel.dir/kernel/cred.cpp.o
+2026-12-20T04:55:15.4466529Z [2/54] Building CXX object CMakeFiles/ikernel.dir/kernel/log.cpp.o
+2026-12-20T04:55:15.6607053Z [3/54] Building CXX object CMakeFiles/ikernel.dir/kernel/darwin.cpp.o
+2026-12-20T04:55:15.8556425Z [4/54] Building CXX object CMakeFiles/ikernel.dir/kernel/pacga.cpp.o
+2026-12-20T04:55:16.2156919Z [5/54] Building CXX object CMakeFiles/ikernel.dir/kernel/commpage.cpp.o
+2026-12-20T04:55:16.2716692Z [6/54] Building CXX object CMakeFiles/ikernel.dir/kernel/avc.cpp.o
+2026-12-20T04:55:16.2986626Z [7/54] Building CXX object CMakeFiles/ikernel.dir/kernel/counter.cpp.o
+2026-12-20T04:55:16.9317222Z [8/54] Building CXX object CMakeFiles/ikernel.dir/kernel/vm.cpp.o
+2026-12-20T04:55:16.9740770Z [9/54] Building CXX object CMakeFiles/ikernel.dir/kernel/path.cpp.o
+2026-12-20T04:55:16.9896414Z [10/54] Building CXX object CMakeFiles/ikernel.dir/kernel/rlimit.cpp.o
+2026-12-20T04:55:17.0016988Z [11/54] Building CXX object CMakeFiles/ikernel.dir/kernel/device_id.cpp.o
+2026-12-20T04:55:17.0959732Z [12/54] Building CXX object CMakeFiles/ikernel.dir/kernel/identity.cpp.o
+2026-12-20T04:55:17.1340469Z [13/54] Building ASM object CMakeFiles/ikernel.dir/kernel/entry.S.o
+2026-12-20T04:55:17.2436402Z [14/54] Building CXX object CMakeFiles/ikernel.dir/kernel/diskimage.cpp.o
+2026-12-20T04:55:17.5342489Z [15/54] Building CXX object CMakeFiles/ikernel.dir/kernel/isa_compat.cpp.o
+2026-12-20T04:55:17.9708360Z [16/54] Building CXX object CMakeFiles/ikernel.dir/kernel/main.cpp.o
+2026-12-20T04:55:17.9958334Z [17/54] Building CXX object CMakeFiles/ikernel.dir/kernel/trap.cpp.o
+2026-12-20T04:55:18.0386615Z [18/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_fd.cpp.o
+2026-12-20T04:55:18.1726868Z [19/54] Building CXX object CMakeFiles/ikernel.dir/kernel/loader.cpp.o
+2026-12-20T04:55:18.9474133Z [20/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_aio.cpp.o
+2026-12-20T04:55:19.0226792Z [21/54] Building CXX object CMakeFiles/ikernel.dir/kernel/signals.cpp.o
+2026-12-20T04:55:19.0846487Z [22/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_sysctl.cpp.o
+2026-12-20T04:55:19.1446724Z [23/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_lock.cpp.o
+2026-12-20T04:55:19.9454803Z [24/54] Building CXX object CMakeFiles/ikernel.dir/kernel/sysv_sem.cpp.o
+2026-12-20T04:55:19.9486567Z [25/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_proc.cpp.o
+2026-12-20T04:55:20.9513911Z [26/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_if.cpp.o
+2026-12-20T04:55:21.3223981Z [27/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_misc.cpp.o
+2026-12-20T04:55:21.3706640Z [28/54] Building CXX object CMakeFiles/ikernel.dir/kernel/fileport.cpp.o
+2026-12-20T04:55:21.6506580Z [29/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd.cpp.o
+2026-12-20T04:55:21.8976579Z [30/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_fs.cpp.o
+2026-12-20T04:55:22.0625863Z [31/54] Building CXX object CMakeFiles/ikernel.dir/kernel/codesign.cpp.o
+2026-12-20T04:55:22.2306555Z [32/54] Building CXX object CMakeFiles/ikernel.dir/kernel/mach.cpp.o
+2026-12-20T04:55:22.9636552Z [33/54] Building CXX object CMakeFiles/ikernel.dir/kernel/mig.cpp.o
+2026-12-20T04:55:23.4118001Z [34/54] Building CXX object CMakeFiles/ikernel.dir/kernel/shm.cpp.o
+2026-12-20T04:55:24.0402870Z [35/54] Building CXX object CMakeFiles/ikernel.dir/kernel/ipc.cpp.o
+2026-12-20T04:55:24.1883056Z [36/54] Building CXX object CMakeFiles/ikernel.dir/kernel/sem.cpp.o
+2026-12-20T04:55:24.2316496Z [37/54] Building CXX object CMakeFiles/ikernel.dir/kernel/scaler.cpp.o
+2026-12-20T04:55:24.4776490Z [38/54] Building CXX object CMakeFiles/ikernel.dir/kernel/iosurface.cpp.o
+2026-12-20T04:55:24.6946728Z [39/54] Building CXX object CMakeFiles/ikernel.dir/kernel/sandbox.cpp.o
+2026-12-20T04:55:25.1526808Z [40/54] Building CXX object CMakeFiles/ikernel.dir/kernel/gpu.cpp.o
+2026-12-20T04:55:25.3605102Z [41/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bsd_net.cpp.o
+2026-12-20T04:55:25.9858952Z [42/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bluetooth_audio.cpp.o
+2026-12-20T04:55:26.0376826Z [43/54] Building CXX object CMakeFiles/ikernel.dir/kernel/battery.cpp.o
+2026-12-20T04:55:26.2976799Z [44/54] Building CXX object CMakeFiles/ikernel.dir/kernel/sensors.cpp.o
+2026-12-20T04:55:27.3776890Z [45/54] Building CXX object CMakeFiles/ikernel.dir/kernel/bluetooth.cpp.o
+2026-12-20T04:55:27.4916313Z [46/54] Building CXX object CMakeFiles/ikernel.dir/kernel/torch.cpp.o
+2026-12-20T04:55:27.5076872Z [47/54] Building CXX object CMakeFiles/ikernel.dir/kernel/memobj.cpp.o
+2026-12-20T04:55:28.0187065Z [48/54] Building CXX object CMakeFiles/ikernel.dir/kernel/proc.cpp.o
+2026-12-20T04:55:28.1382075Z [49/54] Building CXX object CMakeFiles/ikernel.dir/kernel/wifi.cpp.o
+2026-12-20T04:55:28.3831933Z [50/54] Building CXX object CMakeFiles/ikernel.dir/kernel/threads.cpp.o
+2026-12-20T04:55:29.3675054Z [51/54] Building CXX object CMakeFiles/ikernel.dir/kernel/hostlink.cpp.o
+2026-12-20T04:55:29.3974488Z [52/54] Building CXX object CMakeFiles/ikernel.dir/kernel/kevent.cpp.o
+2026-12-20T04:55:32.9144653Z [53/54] Building CXX object CMakeFiles/ikernel.dir/kernel/iokit.cpp.o
+2026-12-20T04:55:33.6959531Z [54/54] Linking CXX executable ikernel
+2026-12-20T04:55:33.7020162Z ##[group]Run actions/cache/restore@v6
+2026-12-20T04:55:33.7020567Z with:
+2026-12-20T04:55:33.7020785Z   path: build/ios
+2026-12-20T04:55:33.7021192Z   key: ios-xcode-27.2-6a9e92da5677298f2816283310a27b7a27cb249cbb6883ccba4af232cc63aa0d
+2026-12-20T04:55:33.7021666Z   enableCrossOsArchive: false
+2026-12-20T04:55:33.7021942Z   fail-on-cache-miss: false
+2026-12-20T04:55:33.7022214Z   lookup-only: false
+2026-12-20T04:55:33.7022458Z env:
+2026-12-20T04:55:33.7022669Z   RVG_COMMITTED_METALLIBS: 1
+2026-12-20T04:55:33.7022946Z   NDK_VERSION: 29.0.14206865
+2026-12-20T04:55:33.7023227Z   XCODE_VERSION: 27.2
+2026-12-20T04:55:33.7023525Z   ANDROID_NDK: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-20T04:55:33.7023862Z   GOTOOLCHAIN: local
+2026-12-20T04:55:33.7024096Z ##[endgroup]
+2026-12-20T04:55:34.0638239Z Cache hit for: ios-xcode-27.2-6a9e92da5677298f2816283310a27b7a27cb249cbb6883ccba4af232cc63aa0d
+2026-12-20T04:55:35.4009034Z Received 0 of 5579711 (0.0%), 0.0 MBs/sec
+2026-12-20T04:55:35.9725690Z Received 5579711 of 5579711 (100.0%), 3.4 MBs/sec
+2026-12-20T04:55:35.9726120Z Cache Size: ~5 MB (5579711 B)
+2026-12-20T04:55:35.9743713Z [command]/usr/bin/tar -xf /home/runner/work/_temp/0e6e70ce-708f-43d8-9d68-b95a3ac5a647/cache.tzst -P -C /home/runner/work/iDroid/iDroid --use-compress-program unzstd
+2026-12-20T04:55:35.9933777Z Cache restored successfully
+2026-12-20T04:55:35.9996016Z Cache restored from key: ios-xcode-27.2-6a9e92da5677298f2816283310a27b7a27cb249cbb6883ccba4af232cc63aa0d
+2026-12-20T04:55:36.0072302Z ##[group]Run tar -xf build/ios/ios.tar -C build
+2026-12-20T04:55:36.0072600Z tar -xf build/ios/ios.tar -C build
+2026-12-20T04:55:36.0072874Z tar -tf build/ios/ios.tar | cut -d/ -f1-3 | sort -u
+2026-12-20T04:55:36.0100728Z shell: /usr/bin/bash -e {0}
+2026-12-20T04:55:36.0100949Z env:
+2026-12-20T04:55:36.0101140Z   RVG_COMMITTED_METALLIBS: 1
+2026-12-20T04:55:36.0101348Z   NDK_VERSION: 29.0.14206865
+2026-12-20T04:55:36.0101546Z   XCODE_VERSION: 27.2
+2026-12-20T04:55:36.0101773Z   ANDROID_NDK: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-20T04:55:36.0102041Z   GOTOOLCHAIN: local
+2026-12-20T04:55:36.0102220Z ##[endgroup]
+2026-12-20T04:55:36.0244779Z camera/
+2026-12-20T04:55:36.0246113Z camera/ISP.mediacapture
+2026-12-20T04:55:36.0246524Z gpu/bundle-mac/reims-graphics.bundle
+2026-12-20T04:55:36.0246873Z gpu/bundle-watch/reims-graphics.bundle
+2026-12-20T04:55:36.0247206Z gpu/bundle/reims-graphics.bundle
+2026-12-20T04:55:36.0247521Z guest-audio-mac/
+2026-12-20T04:55:36.0247842Z guest-audio-mac/iDroidAudio.driver/
+2026-12-20T04:55:36.0248189Z guest-audio-mac/iDroidAudio.driver/Contents
+2026-12-20T04:55:36.0248523Z guest-audio/
+2026-12-20T04:55:36.0248778Z guest-audio/iDroidAudio.driver/
+2026-12-20T04:55:36.0249123Z guest-audio/iDroidAudio.driver/Info.plist
+2026-12-20T04:55:36.0249499Z guest-audio/iDroidAudio.driver/iDroidAudio
+2026-12-20T04:55:36.0249835Z guest-dns/
+2026-12-20T04:55:36.0250152Z guest-dns/idroid-dns
+2026-12-20T04:55:36.0250488Z guest-dns/idroid-dns-mac
+2026-12-20T04:55:36.0250751Z guest-gamepad/
+2026-12-20T04:55:36.0251040Z guest-gamepad/GamepadOutput.plugin/
+2026-12-20T04:55:36.0251426Z guest-gamepad/GamepadOutput.plugin/GamepadOutput
+2026-12-20T04:55:36.0251844Z guest-gamepad/GamepadOutput.plugin/Info.plist
+2026-12-20T04:55:36.0252270Z guest-gamepad/GamepadOutput.plugin/_CodeSignature
+2026-12-20T04:55:36.0252639Z guest-installer/
+2026-12-20T04:55:36.0252898Z guest-installer/AppIcon.icon/
+2026-12-20T04:55:36.0253522Z guest-installer/AppIcon.icon/Assets
+2026-12-20T04:55:36.0253867Z guest-installer/AppIcon.icon/icon.json
+2026-12-20T04:55:36.0254201Z guest-installer/Logo.svg
+2026-12-20T04:55:36.0254486Z guest-installer/icons.plist
+2026-12-20T04:55:36.0254790Z guest-installer/idroid-installd
+2026-12-20T04:55:36.0255101Z guest-installer/idroid-mac-input
+2026-12-20T04:55:36.0255639Z guest-installer/idroid-map-snapshot.dylib
+2026-12-20T04:55:36.0256007Z guest-installer/idroid-pkgclient
+2026-12-20T04:55:36.0256370Z guest-installer/idroid-sensors.dylib
+2026-12-20T04:55:36.0256691Z guest-installer/share/
+2026-12-20T04:55:36.0256971Z guest-installer/share/Payload
+2026-12-20T04:55:36.0257268Z guest-location/
+2026-12-20T04:55:36.0257528Z guest-location/idroid-location
+2026-12-20T04:55:36.0292235Z ##[group]Run scripts/build-gpu.sh host
+2026-12-20T04:55:36.0292493Z scripts/build-gpu.sh host
+2026-12-20T04:55:36.0315247Z shell: /usr/bin/bash -e {0}
+2026-12-20T04:55:36.0315626Z env:
+2026-12-20T04:55:36.0315818Z   RVG_COMMITTED_METALLIBS: 1
+2026-12-20T04:55:36.0316020Z   NDK_VERSION: 29.0.14206865
+2026-12-20T04:55:36.0316203Z   XCODE_VERSION: 27.2
+2026-12-20T04:55:36.0316429Z   ANDROID_NDK: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-20T04:55:36.0316680Z   GOTOOLCHAIN: local
+2026-12-20T04:55:36.0316860Z ##[endgroup]
+2026-12-20T04:55:42.8153855Z built /home/runner/work/iDroid/iDroid/build/gpu/host/bin/gpu-host
+2026-12-20T04:55:42.8197823Z ##[group]Run mkdir -p build
+2026-12-20T04:55:42.8198181Z mkdir -p build
+2026-12-20T04:55:42.8198481Z if [ -n "$KEYSTORE" ]; then
+2026-12-20T04:55:42.8198846Z   echo "$KEYSTORE" | base64 --decode > build/debug.keystore
+2026-12-20T04:55:42.8199192Z   echo "signed=true" >> "$GITHUB_OUTPUT"
+2026-12-20T04:55:42.8199535Z elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
+2026-12-20T04:55:42.8199979Z   echo "::error::a release needs the project's key (secret ANDROID_KEYSTORE)"; exit 1
+2026-12-20T04:55:42.8200349Z else
+2026-12-20T04:55:42.8200719Z   echo "::warning::no ANDROID_KEYSTORE secret: signed with a key made for this run"
+2026-12-20T04:55:42.8201084Z fi
+2026-12-20T04:55:42.8230326Z shell: /usr/bin/bash -e {0}
+2026-12-20T04:55:42.8230707Z env:
+2026-12-20T04:55:42.8230976Z   RVG_COMMITTED_METALLIBS: 1
+2026-12-20T04:55:42.8231276Z   NDK_VERSION: 29.0.14206865
+2026-12-20T04:55:42.8231594Z   XCODE_VERSION: 27.2
+2026-12-20T04:55:42.8231929Z   ANDROID_NDK: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-20T04:55:42.8232259Z   GOTOOLCHAIN: local
+2026-12-20T04:55:42.8232518Z   KEYSTORE: 
+2026-12-20T04:55:42.8232733Z ##[endgroup]
+2026-12-20T04:55:42.8300509Z ##[warning]no ANDROID_KEYSTORE secret: signed with a key made for this run
+2026-12-20T04:55:42.8332992Z ##[group]Run scripts/build-apk.sh | tee build/apk.log
+2026-12-20T04:55:42.8333402Z scripts/build-apk.sh | tee build/apk.log
+2026-12-20T04:55:42.8333762Z # Every part is in it: build-apk.sh only warns about a missing one.
+2026-12-20T04:55:42.8334199Z if grep '^build-apk.sh: no' build/apk.log; then exit 1; fi
+2026-12-20T04:55:42.8334606Z unzip -l build/apk/idroid.apk > build/apk-contents.txt
+2026-12-20T04:55:42.8335090Z for lib in libidroid_vulkan.so libvulkan_freedreno.so libvulkan_panfrost.so; do
+2026-12-20T04:55:42.8335756Z   grep -q "lib/arm64-v8a/$lib\$" build/apk-contents.txt ||
+2026-12-20T04:55:42.8336114Z     { echo "::error::APK has no lib/arm64-v8a/$lib"; exit 1; }
+2026-12-20T04:55:42.8336487Z done
+2026-12-20T04:55:42.8336847Z echo "version=$(sed -n 's/^build-apk.sh: version \([^ ]*\) .*/\1/p' build/apk.log)" >> "$GITHUB_OUTPUT"
+2026-12-20T04:55:42.8337376Z NAME=iDroid-${GITHUB_REF_NAME//\//-}
+2026-12-20T04:55:42.8337735Z [[ "$GITHUB_REF" == refs/tags/* ]] || NAME=iDroid-$(git rev-parse --short HEAD)
+2026-12-20T04:55:42.8338198Z mkdir -p out && cp build/apk/idroid.apk "out/$NAME.apk"
+2026-12-20T04:55:42.8338681Z (cd out && sha256sum "$NAME.apk" | tee "$NAME.apk.sha256")
+2026-12-20T04:55:42.8339057Z echo "NAME=$NAME" >> "$GITHUB_ENV"
+2026-12-20T04:55:42.8364052Z shell: /usr/bin/bash -e {0}
+2026-12-20T04:55:42.8364373Z env:
+2026-12-20T04:55:42.8364620Z   RVG_COMMITTED_METALLIBS: 1
+2026-12-20T04:55:42.8364900Z   NDK_VERSION: 29.0.14206865
+2026-12-20T04:55:42.8365148Z   XCODE_VERSION: 27.2
+2026-12-20T04:55:42.8365600Z   ANDROID_NDK: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-20T04:55:42.8365919Z   GOTOOLCHAIN: local
+2026-12-20T04:55:42.8366193Z ##[endgroup]
+2026-12-20T04:55:42.8708902Z build-apk.sh: no git tag: version 0.0-unknown
+2026-12-20T04:55:48.8819952Z warning: unknown enum constant AnnotationRetention.BINARY
+2026-12-20T04:55:48.8845907Z   reason: class file for kotlin.annotation.AnnotationRetention not found
+2026-12-20T04:55:48.8846602Z warning: unknown enum constant AnnotationTarget.ANNOTATION_CLASS
+2026-12-20T04:55:48.8847239Z   reason: class file for kotlin.annotation.AnnotationTarget not found
+2026-12-20T04:55:48.8847780Z warning: unknown enum constant AnnotationTarget.CLASS
+2026-12-20T04:55:48.8848127Z warning: unknown enum constant AnnotationTarget.FUNCTION
+2026-12-20T04:55:48.8848563Z warning: unknown enum constant AnnotationTarget.PROPERTY_GETTER
+2026-12-20T04:55:48.8848961Z warning: unknown enum constant AnnotationTarget.PROPERTY_SETTER
+2026-12-20T04:55:48.8849404Z warning: unknown enum constant AnnotationTarget.CONSTRUCTOR
+2026-12-20T04:55:48.8849792Z warning: unknown enum constant AnnotationTarget.FIELD
+2026-12-20T04:55:48.8850224Z warning: unknown enum constant AnnotationTarget.FILE
+2026-12-20T04:55:51.0607721Z Note: Some input files use or override a deprecated API.
+2026-12-20T04:55:51.0608907Z Note: Recompile with -Xlint:deprecation for details.
+2026-12-20T04:55:51.0609802Z 9 warnings
+2026-12-20T04:56:12.2748977Z go: downloading github.com/blacktop/lzfse-cgo v1.3.0
+2026-12-20T04:56:12.2749408Z go: downloading github.com/blacktop/go-plist v1.0.2
+2026-12-20T04:56:12.2749968Z go: downloading github.com/klauspost/compress v1.20.2
+2026-12-20T04:56:12.2750397Z go: downloading github.com/ulikunitz/xz v0.5.17
+2026-12-20T04:56:12.2750807Z go: downloading golang.org/x/sys v0.50.0
+2026-12-20T04:56:12.2751134Z go: downloading github.com/apex/log v1.9.0
+2026-12-20T04:56:12.2751561Z go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+2026-12-20T04:56:12.2752005Z go: downloading github.com/dustin/go-humanize v1.1.0
+2026-12-20T04:56:12.2752326Z go: downloading github.com/fatih/color v1.19.0
+2026-12-20T04:56:12.2752696Z go: downloading github.com/vbauerster/mpb/v7 v7.5.3
+2026-12-20T04:56:12.2753004Z go: downloading golang.org/x/crypto v0.60.0
+2026-12-20T04:56:12.2753332Z go: downloading golang.org/x/sync v0.25.0
+2026-12-20T04:56:12.2754808Z go: downloading github.com/pkg/errors v0.9.1
+2026-12-20T04:56:12.2755247Z go: downloading github.com/mattn/go-colorable v0.1.14
+2026-12-20T04:56:12.2755878Z go: downloading github.com/mattn/go-isatty v0.0.20
+2026-12-20T04:56:12.2756382Z go: downloading github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d
+2026-12-20T04:56:12.2756927Z go: downloading github.com/mattn/go-runewidth v0.0.16
+2026-12-20T04:56:12.2757306Z go: downloading github.com/VividCortex/ewma v1.2.0
+2026-12-20T04:56:12.2757735Z go: downloading github.com/rivo/uniseg v0.4.7
+2026-12-20T04:56:14.7112866Z -rw-r--r-- 1 runner runner 37325000 Dec 20 04:56 build/apk/idroid.apk
+2026-12-20T04:56:14.7113956Z build-apk.sh: version 0.0-unknown (1306)
+2026-12-20T04:56:14.7125993Z build-apk.sh: no git tag: version 0.0-unknown
+2026-12-20T04:56:14.7132890Z ##[error]Process completed with exit code 1.
+2026-12-20T04:56:14.7226709Z Post job cleanup.
+2026-12-20T04:56:14.7872942Z [command]/usr/bin/git version
+2026-12-20T04:56:14.7906732Z git version 2.56.1
+2026-12-20T04:56:14.7934731Z Temporarily overriding HOME='/home/runner/work/_temp/ea0832df-8d78-41a4-9445-8d1cec3f61f6' before making global git config changes
+2026-12-20T04:56:14.7935749Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-20T04:56:14.7939495Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/iDroid/iDroid
+2026-12-20T04:56:14.7963669Z Removing SSH command configuration
+2026-12-20T04:56:14.7969174Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-20T04:56:14.7995152Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-20T04:56:14.8148980Z Removing HTTP extra header
+2026-12-20T04:56:14.8152447Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-20T04:56:14.8178830Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-20T04:56:14.8340863Z Removing includeIf entries pointing to credentials config files
+2026-12-20T04:56:14.8344704Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-20T04:56:14.8397284Z includeif.gitdir:/home/runner/work/iDroid/iDroid/.git.path
+2026-12-20T04:56:14.8398356Z includeif.gitdir:/home/runner/work/iDroid/iDroid/.git/worktrees/*.path
+2026-12-20T04:56:14.8399217Z includeif.gitdir:/github/workspace/.git.path
+2026-12-20T04:56:14.8400080Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-20T04:56:14.8402380Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/iDroid/iDroid/.git.path
+2026-12-20T04:56:14.8417748Z /home/runner/work/_temp/git-credentials-2783623b-1799-4ffb-b208-a987eb7c3f20.config
+2026-12-20T04:56:14.8424728Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/iDroid/iDroid/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2783623b\-1799\-4ffb\-b208\-a987eb7c3f20\.config
+2026-12-20T04:56:14.8457345Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/iDroid/iDroid/.git/worktrees/*.path
+2026-12-20T04:56:14.8473212Z /home/runner/work/_temp/git-credentials-2783623b-1799-4ffb-b208-a987eb7c3f20.config
+2026-12-20T04:56:14.8478456Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/iDroid/iDroid/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2783623b\-1799\-4ffb\-b208\-a987eb7c3f20\.config
+2026-12-20T04:56:14.8501215Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-20T04:56:14.8518897Z /github/runner_temp/git-credentials-2783623b-1799-4ffb-b208-a987eb7c3f20.config
+2026-12-20T04:56:14.8525609Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2783623b\-1799\-4ffb\-b208\-a987eb7c3f20\.config
+2026-12-20T04:56:14.8550408Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-20T04:56:14.8567856Z /github/runner_temp/git-credentials-2783623b-1799-4ffb-b208-a987eb7c3f20.config
+2026-12-20T04:56:14.8573337Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2783623b\-1799\-4ffb\-b208\-a987eb7c3f20\.config
+2026-12-20T04:56:14.8603127Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-20T04:56:14.8753680Z Removing credentials config '/home/runner/work/_temp/git-credentials-2783623b-1799-4ffb-b208-a987eb7c3f20.config'
+2026-12-20T04:56:14.8864446Z Evaluate and set job outputs
+2026-12-20T04:56:14.8870512Z Cleaning up orphan processes
