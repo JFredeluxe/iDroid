@@ -20,18 +20,27 @@ options on Android 13 or 14 and later, turns it off. There is no permission for 
 
 ## What standard mode does
 
+**Status: not proven, and as it stands it does not work.** In CI, iOS reached its Home Screen with
+64 processes or more (184 s at 64, 71 s at 100, 50 s at 160) and did not with 40 or fewer (24, 28 and
+40 all gave no Home Screen in 600 s). Android allows an app 32. So a limit that Android would
+accept does not boot iOS in these tests, and the design below stays within the limit only on paper.
+No phone has run it. The rest of this page says what was built and what the tests showed.
+
 It stays within the limit instead of lifting it.
 
 1. **A ceiling in the kernel.** `ikernel --process-limit 24`. Every start of a guest process,
    `posix_spawn` or `fork`, first needs a place (`lock_with_room`, `kernel/proc.cpp`). With none
    free, an idle process is ended, the start waits until it is gone, and takes the place under
-   the same lock. The guest never has more, not for a moment. If nothing may be ended within
-   five seconds the start fails with `EAGAIN`, as it does on XNU at its own limit.
+   the same lock. The guest never has more, not for a moment. If nothing may be ended in time
+   the start fails with `EAGAIN`, as it does on XNU at its own limit (launchd waits 150 ms at
+   most, everyone else as long as a process is spared, up to 20 s).
 2. **A choice like jetsam's** (`kernel/budget.h`). iOS ends idle processes itself when memory
    is short, and its daemons are made for it: `launchd` keeps their Mach services and starts
    them again when somebody asks. The longest idle goes, weighed by what it costs: widgets, then
    extensions, on-demand daemons, background apps, shared services. The essential processes
-   (`is_essential`) and the app in front never go. Nor does anything younger than two seconds.
+   (`is_essential`) and the app in front never go. Nor does anything younger than six seconds
+   or idle for less than three, or a daemon that was ended twice in two minutes (its client
+   needs it). `IDROID_BUDGET` changes these for one run.
 3. **Jobs that stay ended** (`fwprep job -processes standard`). `launchd` restarts a `KeepAlive`
    job at once, whether or not anybody asked, which would take the next place, and so on without
    end. Only the essential jobs keep `KeepAlive`. A test holds the two lists together.
@@ -72,9 +81,9 @@ or permission, gives no privilege, and where it fails the app goes on without th
 
 "Expected" is what the design should give; none of that column has been seen on a phone yet.
 
-| Feature | Full mode | Standard mode, expected |
+| Feature | Full mode | Standard mode, as designed (iOS did not boot in it in CI) |
 | --- | --- | --- |
-| Boot, Home Screen, touch, sound, GPU | Yes | Yes. Slower boot: more starts than places |
+| Boot, Home Screen, touch, sound, GPU | Yes | **Not reached** at 40 processes or fewer. At 64: Home Screen after 184 s instead of 49 s |
 | The app in front | Yes | Yes, never ended for room |
 | Apps in the background | Kept while memory lasts | Often ended; they start afresh |
 | Widgets, Live Activities, posters | Yes | Come and go, may show old content |
@@ -115,7 +124,10 @@ or permission, gives no privilege, and where it fails the app goes on without th
 | Translations | `check-translations.py` | Passed. Not read by native speakers |
 | `ikernel` built with the NDK, host tests built, APK built | CI | Passed: 10.6 MB, without Xcode's parts (below) |
 | iOS booted at 24 processes, first design (`scripts/test-standard-mode.sh`) | CI, arm64 | **Failed**: no Home Screen in 1500 s. Never more than 25 processes, but see below. The same boot without a limit: Home Screen after 49 s, 246 processes at the most |
-| App on stock emulators, Android 12, 14 and 15 (`tests/android/smoke.sh`) | CI | Cancelled before it ran: no result |
+| iOS booted at 24 and 28 processes, four settings of the policy (`standard-mode-boot.yml`) | CI, arm64 | **Failed**, all four: no Home Screen in 600 s. 14 essential processes and a dozen daemons held the places, SpringBoard waited, 1,400 to 1,700 starts refused |
+| iOS booted at 40 processes | CI, arm64 | **Failed**: no Home Screen in 600 s, 1,575 ended for room |
+| iOS booted at 64, 100 and 160 processes | CI, arm64 | **Passed**: Home Screen after 184, 71 and 50 s. 1,204 ended for room at 64, 840 at 100, 159 at 160 |
+| App on stock emulators, Android 12, 14 and 15 (`tests/android/smoke.sh`) | CI (`standard-mode-app.yml`) | No result yet |
 | A phone with Developer options off | | **Not yet** |
 
 The [Standard mode workflow](../.github/workflows/standard-mode.yml) runs every "not yet" above
@@ -155,19 +167,32 @@ long as that takes before it is refused. `IDROID_BUDGET="age=6000,idle=3000,stuc
 none of them gets to the Home Screen, a hard limit of this kind does not suit iOS's start, and what is
 left is fewer jobs in standard mode, or Android's own way of lifting the limit.
 
+None of the four got there at 24 or 28 places (the same 14 essential processes and a dozen daemons
+held the places, SpringBoard waited for more, 1,400 to 1,700 starts were refused, 150 to 300 ended).
+Boots at 40, 64, 100 and 160 then found where it flips: 40 failed, 64 passed (184 s, 1,204 ended
+for room), 100 and 160 passed faster. iOS's start needs more than 40 processes at once and
+fewer than 64, and an app is allowed 32. This is the answer to "can a limit stay inside Android's"
+for the design above: no. What is left, none tried:
+
+- Fewer processes for the same start: fewer launchd jobs, or jobs that share a process. A
+  change to what iOS runs, so a long one.
+- Each iOS process in an Android service process of its own (above), which Android counts as
+  apps, not as child processes.
+- Android's own way of lifting the limit (Developer options, or ADB from a computer), as before.
+
 ### The APK
 
-The workflow above builds the app, `ikernel` and `fwprep`, which is all a Linux runner does without
-a Mac. It leaves out what only Xcode's SDKs build: the speaker's driver, the IPA installer, the DNS
-bridge, the location daemon and the Metal bundles (`apk.yml`, job `ios`, on a runner labelled
-`xcode-27`). Such an APK installs and opens, and is what the emulator test uses, but iOS in it has
-no sound, no network bridge and no hardware rendering. A fork has no `xcode-27` runner, so the
-complete APK is built one of two ways:
+`standard-mode.yml` and `standard-mode-app.yml` build the app, `ikernel` and `fwprep` on Linux, which
+leaves out what only Xcode's SDKs build: the speaker's driver, the IPA installer, the DNS bridge,
+the location daemon and the Metal bundles. Such an APK installs and opens, but iOS in it has no
+sound, no network bridge and no hardware rendering.
 
-- On a Mac with Xcode 27.2, run the `scripts/build-*.sh` scripts of
-  [building.md](building.md), then `IDROID_RELEASE=1 scripts/build-apk.sh`.
-- Or register that Mac as a self-hosted runner with the label `xcode-27` and run `apk.yml` from the
-  Actions page, choosing the branch `standard-mode`.
+The complete one is built by `apk.yml`, whose job `ios` runs on GitHub's own Apple silicon runner
+`xcode-27` (macOS 27, Xcode 27). A fork needs no Mac for it: push the branch `standard-mode-apk` (or
+run the workflow from the Actions page), and the APK is the run's artifact `iDroid-<commit>`.
+Nothing is published for it: the release and beta jobs are for tags and `main`. The job `report`
+writes the result to the branch `ci-results`. Xcode 27 runs only on Apple silicon, so a Mac
+simulator on a PC (an Intel macOS in QEMU, say) cannot build it.
 
 A build you hand on carries a name, icon and package ID of its own ([TRADEMARKS.md](../TRADEMARKS.md)).
 
