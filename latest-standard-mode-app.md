@@ -1,8 +1,14 @@
-# Standard mode app, run 50577665898, a21a8eb5edcca53ac4382a5b9de3840617dae0ea
+# Standard mode app, run 50584122727, 2521b60dd0be423f673aa3f46922bb45f9b1553a
 
 - apk: success
-- app: cancelled
+- app: failure
 
-Run: https://github.com/JFredeluxe/iDroid/actions/runs/50577665898
+Run: https://github.com/JFredeluxe/iDroid/actions/runs/50584122727
 
 ## apk.log: first problems
+
+## app-31.log: first problems
+
+## app-34.log: first problems
+
+## app-35.log: first problems

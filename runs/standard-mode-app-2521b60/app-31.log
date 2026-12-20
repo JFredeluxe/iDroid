@@ -1,0 +1,14 @@
+crw-rw---- 1 root kvm 10, 232 Dec 20 05:05 /dev/kvm
+crw-rw-rw- 1 root kvm 10, 232 Dec 20 05:07 /dev/kvm
+yes: standard output: Broken pipe
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
+Auto-selecting single ABI x86_64
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+== emulator.log (tail)
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+ERROR        | Unknown AVD name [t], use -list-avds to see valid list.
+ERROR        | HOME is defined but there is no file t.ini in $HOME/.android/avd
+ERROR        | (Note: Directories are searched in the order $ANDROID_AVD_HOME, $ANDROID_SDK_HOME/avd and $HOME/.android/avd)
+== logcat (app and crashes)
