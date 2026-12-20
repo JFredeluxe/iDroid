@@ -252,6 +252,12 @@ struct Table {
     char name[48];  // the executable's name, as a tweak's filter gives it
     std::atomic<uint32_t> crashes;
   } tweak_daemons[kMaxTweakDaemons];
+  // The daemons ended for room, and how often lately (budget::Policy::pin_after), under lock.
+  struct Ended {
+    char name[48];
+    int32_t count;
+    int64_t first_ns;
+  } ended[32];
   Proc procs[kMaxProcs];  // a slot stays taken until the process is reaped
   // Host children of pid 1 with no slot: real children whose reservation pid 1 retired
   // after their parent died before publishing them. pid 1 collects each by exact pid and
@@ -1841,6 +1847,46 @@ void sample_processes() {
   }
 }
 
+const budget::Policy& budget_policy() {
+  static const budget::Policy p = budget::parse_policy(getenv("IDROID_BUDGET"));
+  return p;
+}
+
+// Under g->lock. Whether `name` was ended often enough lately that it stays.
+bool pinned(std::string_view name, int64_t now) {
+  const budget::Policy& pol = budget_policy();
+  if (pol.pin_after <= 0) return false;
+  for (const auto& e : g->ended)
+    if (e.count >= pol.pin_after && now - e.first_ns <= pol.pin_window_ns && name == e.name) return true;
+  return false;
+}
+
+// Under g->lock. Counts one ending of `name` within the window (or the first of a new one), and says
+// how many that makes.
+int note_ended(std::string_view name, int64_t now) {
+  const budget::Policy& pol = budget_policy();
+  if (pol.pin_after <= 0 || name.empty()) return 0;
+  Table::Ended *match = nullptr, *empty = nullptr, *oldest = nullptr;
+  for (auto& e : g->ended) {
+    if (!e.name[0]) {
+      if (!empty) empty = &e;
+      continue;
+    }
+    if (name == e.name) {
+      match = &e;
+      break;
+    }
+    if (!oldest || e.first_ns < oldest->first_ns) oldest = &e;
+  }
+  Table::Ended* slot = match ? match : empty ? empty : oldest;
+  if (!match || now - slot->first_ns > pol.pin_window_ns) {
+    snprintf(slot->name, sizeof slot->name, "%.*s", static_cast<int>(name.size()), name.data());
+    slot->count = 0;
+    slot->first_ns = now;
+  }
+  return ++slot->count;
+}
+
 struct Chosen {
   int32_t pid = 0, host = 0;
   int64_t idle_ns = 0;
@@ -1861,10 +1907,11 @@ bool choose_victim(int64_t now, int64_t min_idle_ns, Chosen* out, int* dying) {
     if (p.host_pid <= 0 || p.spawn_pending) continue;  // not a process yet, or its parent's to commit
     c[n] = {p.path, budget::band_of(p.path, p.task_role == 1 /*TASK_FOREGROUND_APPLICATION*/,
                                     is_early_shed_appex(p.path)),
-            p.born_ns, p.active_ns, ending};
+            p.born_ns, p.active_ns, ending, pinned(budget::basename(p.path), now)};
     slots[n++] = i;
   }
-  const int v = budget::pick_victim(c, n, now, min_idle_ns);
+  const budget::Policy& pol = budget_policy();
+  const int v = budget::pick_victim(c, n, now, std::max(min_idle_ns, pol.min_idle_ns), pol);
   if (v < 0) return false;
   const Proc& p = g->procs[slots[v]];
   out->pid = p.pid;
@@ -1876,6 +1923,14 @@ bool choose_victim(int64_t now, int64_t min_idle_ns, Chosen* out, int* dying) {
 
 bool end_for_room(const Chosen& v, int taken) {
   if (sigkill_from(v.pid, v.host, kKilledByJetsam) != 0) return false;
+  int times;
+  {
+    shm::Hold h(g->lock);
+    times = note_ended(budget::basename(v.path), steady_ns());
+  }
+  if (times == budget_policy().pin_after)
+    logf("ikernel: budget: %.*s was ended %d times lately: it stays", static_cast<int>(budget::basename(v.path).size()),
+         budget::basename(v.path).data(), times);
   logf("ikernel: jetsam: pid %d (%s, host %d) ended for room: %d of %d processes, idle %lld ms", v.pid,
        v.path, v.host, taken, g_process_limit, static_cast<long long>(v.idle_ns / 1000000));
   return true;
@@ -1898,7 +1953,12 @@ int lock_with_room() {
     g->lock.lock();
     return 0;
   }
-  const int64_t deadline = steady_ns() + (self().pid == 1 ? kLaunchdWaitNs : kRoomWaitNs);
+  // Long enough that a process spared for being young, then for being busy, has stopped being
+  // either: a start that waited less would be refused while a place was about to be free.
+  const budget::Policy& pol = budget_policy();
+  const int64_t patience =
+      std::max(kRoomWaitNs, std::min<int64_t>(pol.min_age_ns + pol.min_idle_ns + 1'000'000'000, 20'000'000'000));
+  const int64_t deadline = steady_ns() + (self().pid == 1 ? kLaunchdWaitNs : patience);
   bool sampled = false;
   for (;;) {
     g->lock.lock();
@@ -1915,7 +1975,7 @@ int lock_with_room() {
       logf("ikernel: no room for another process: %d of %d, and none may be ended", taken, g_process_limit);
       return d::EAGAIN_;
     }
-    if (sampled) usleep(2000);
+    if (sampled) usleep(found ? 2000 : 20000);
     sample_processes();
     sampled = true;
   }

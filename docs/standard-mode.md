@@ -142,6 +142,19 @@ ikernel logs who holds the places every 20 seconds (`ikernel: budget:`), so the 
 be read. [standard-mode-boot.yml](../.github/workflows/standard-mode-boot.yml) boots at 24 and
 28 on every push and writes the result to the branch `ci-results`.
 
+The second boot (launchd no longer held up) failed too, at 24 and at 28 places: no Home Screen in 600
+seconds, 2,300 to 2,900 processes ended for room. The processes ended were no longer `xpcproxy` but the
+daemons clients ask for again as soon as they are gone (`healthd`, `profiled`, `chronod`, `audiomxd`,
+`tccd`, `cameracaptured`, each 60 to 210 times), two seconds after they began, some of them busy. The
+resident part is 14 processes (launchd, SpringBoard, backboardd and the essential daemons), and what
+SpringBoard asks for at start does not fit in what is left. Three changes were made for it, none yet
+confirmed by a boot: a process is spared for 6 seconds and ended only when it has been idle for 3; a
+daemon ended twice within two minutes is not ended again (its client needs it); a start waits for as
+long as that takes before it is refused. `IDROID_BUDGET="age=6000,idle=3000,stuck=8000,pin=2,window=120000"`
+(milliseconds) sets them for one run of `ikernel`, and the quick workflow tries four settings at once. If
+none of them gets to the Home Screen, a hard limit of this kind does not suit iOS's start, and what is
+left is fewer jobs in standard mode, or Android's own way of lifting the limit.
+
 ### The APK
 
 The workflow above builds the app, `ikernel` and `fwprep`, which is all a Linux runner does without

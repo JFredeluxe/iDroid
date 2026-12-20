@@ -88,6 +88,29 @@ void policy() {
     c[0].dying = true;
     expect(b::pick_victim(c, 1, now) == -1, "a process already ending is not chosen again");
   }
+  {
+    // A daemon whose client starts it again each time it is ended is kept: ending it makes room for nothing.
+    b::Candidate c[] = {at(daemon, 0, now - 60 * kS), at("/usr/libexec/homed", 0, now - 20 * kS)};
+    c[0].pinned = true;
+    expect(b::pick_victim(c, 2, now) == 1, "a daemon that keeps coming back is not ended again");
+    c[1].pinned = true;
+    expect(b::pick_victim(c, 2, now) == -1, "and where all keep coming back, none is ended");
+  }
+  {
+    const b::Policy def;
+    const b::Policy q = b::parse_policy("age=1000,idle=500,pin=3,window=60000,stuck=2000");
+    expect(q.min_age_ns == kS && q.min_idle_ns == kS / 2 && q.pin_after == 3 && q.pin_window_ns == 60 * kS &&
+               q.stuck_ns == 2 * kS,
+           "a policy is read from a string, in milliseconds");
+    const b::Policy r = b::parse_policy("junk,age=-5,=7,pin=x,idle=250");
+    expect(r.min_age_ns == def.min_age_ns && r.pin_after == def.pin_after && r.min_idle_ns == kS / 4 &&
+               b::parse_policy(nullptr).stuck_ns == def.stuck_ns,
+           "what is not named, or not a number of milliseconds, keeps its default");
+    // A process 5 seconds old is young under the default and not under a policy that says 2.
+    b::Candidate c[] = {at(daemon, now - 5 * kS, now - 5 * kS)};
+    expect(b::pick_victim(c, 1, now) == -1 && b::pick_victim(c, 1, now, 0, b::parse_policy("age=2000")) == 0,
+           "the policy sets how young a process is spared");
+  }
 }
 
 // ---- the ceiling ----
@@ -239,6 +262,9 @@ void refusal() {
 
 int main() {
   policy();
+  // The policy of a test that ends fifty processes in a minute: young is under half a second, busy
+  // under a fifth, and names are not kept (every fake daemon is called the same).
+  setenv("IDROID_BUDGET", "age=400,idle=150,stuck=400,pin=0", 1);
   shm::init();
   ceiling(24, 3, 20);
   refusal();

@@ -15,6 +15,7 @@ D="${IDROID_LOCAL_DIR:-$PWD/work/local}"
 IKERNEL="${IKERNEL:-$PWD/build/android/ikernel}"
 FWPREP="${FWPREP:-$PWD/build/host/fwprep}"
 LOG="${LOG:-$D/standard-mode.log}"
+echo "policy: limit $LIMIT, IDROID_BUDGET=${IDROID_BUDGET:-(the defaults)}"
 ICONS="$D/root/private/var/mobile/Library/SpringBoard/IconState.plist"
 [ -x "$D/root/sbin/launchd" ] || [ -f "$D/root/sbin/launchd" ] || { echo "no firmware in $D/root" >&2; exit 2; }
 MODE=standard
