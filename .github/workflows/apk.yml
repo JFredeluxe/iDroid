@@ -331,7 +331,8 @@ jobs:
         run: |
           scripts/build-apk.sh | tee build/apk.log
           # Every part is in it: build-apk.sh only warns about a missing one.
-          if grep '^build-apk.sh: no' build/apk.log; then exit 1; fi
+          # Not "no git tag" and "no git history", which only name the version: a fork has no tags.
+          if grep '^build-apk.sh: no' build/apk.log | grep -v '^build-apk.sh: no git '; then exit 1; fi
           unzip -l build/apk/idroid.apk > build/apk-contents.txt
           for lib in libidroid_vulkan.so libvulkan_freedreno.so libvulkan_panfrost.so; do
             grep -q "lib/arm64-v8a/$lib\$" build/apk-contents.txt ||
