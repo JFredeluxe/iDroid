@@ -110,7 +110,7 @@ The in-app setup guide checks your device automatically. See
 2. Follow the first-run setup guide:
    - **Check device:** checks processor, kernel, memory, storage, and GPU.
    - **Keep it running:** allows background running. No Developer options, ADB, Shizuku or
-     root: see [Standard mode](#standard-mode-experimental).
+     root, once Standard mode works: see [Standard mode](#standard-mode-experimental).
    - **Get firmware:** downloads the required firmware (~11 GB, resumable) from Apple's
      servers, or lets you pick a local IPSW file already on your phone.
    - **Prepare:** unpacks and prepares the firmware on the phone (about two minutes).
@@ -124,9 +124,10 @@ Android 12 and later end an app's child processes beyond 32, and iOS is about 21
 limit is on, iDroid runs at most 24 iOS processes at once: it closes idle services and iOS
 starts them again when they are needed. Nothing has to be turned on for it.
 
-This is new and **has not been confirmed on a phone yet**. Expect a slower boot, and widgets,
-background apps and background tasks that come and go. Full mode, with every service running,
-still needs Android's limit lifted in Developer options or with ADB; macOS always does. See
+This is new and **does not work yet**. It has not run on a phone, and in CI iOS did not reach
+its Home Screen with 40 processes or fewer; it did with 64 or more, and Android allows an app 32.
+Until that is solved, a phone with Android's limit on still needs it lifted (Developer options or
+ADB) to run iOS, and macOS always does. See
 [docs/standard-mode.md](docs/standard-mode.md) for how it works, what is tested and what Android
 does not allow.
 
