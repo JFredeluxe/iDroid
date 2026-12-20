@@ -1,0 +1,251 @@
+go: downloading github.com/blacktop/go-plist v1.0.2
+go: downloading github.com/blacktop/lzfse-cgo v1.3.0
+go: downloading github.com/klauspost/compress v1.20.2
+go: downloading github.com/ulikunitz/xz v0.5.17
+go: downloading golang.org/x/sys v0.50.0
+go: downloading github.com/apex/log v1.9.0
+go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+go: downloading github.com/dustin/go-humanize v1.1.0
+go: downloading github.com/fatih/color v1.19.0
+go: downloading github.com/vbauerster/mpb/v7 v7.5.3
+go: downloading golang.org/x/crypto v0.60.0
+go: downloading golang.org/x/sync v0.25.0
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading github.com/mattn/go-colorable v0.1.14
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d
+go: downloading github.com/mattn/go-runewidth v0.0.16
+go: downloading github.com/VividCortex/ewma v1.2.0
+go: downloading github.com/rivo/uniseg v0.4.7
+[#703b80 244MiB/10GiB(2%) CN:8 DL:284MiB ETA:37s]
+[#703b80 584MiB/10GiB(5%) CN:8 DL:315MiB ETA:32s]
+[#703b80 0.9GiB/10GiB(8%) CN:8 DL:326MiB ETA:30s]
+[#703b80 1.2GiB/10GiB(11%) CN:8 DL:331MiB ETA:29s]
+[#703b80 1.5GiB/10GiB(14%) CN:8 DL:334MiB ETA:27s]
+[#703b80 1.9GiB/10GiB(17%) CN:8 DL:336MiB ETA:26s]
+[#703b80 2.2GiB/10GiB(21%) CN:8 DL:337MiB ETA:25s]
+[#703b80 2.5GiB/10GiB(24%) CN:8 DL:338MiB ETA:24s]
+[#703b80 2.9GiB/10GiB(27%) CN:8 DL:339MiB ETA:23s]
+[#703b80 3.2GiB/10GiB(30%) CN:8 DL:339MiB ETA:22s]
+[#703b80 3.5GiB/10GiB(33%) CN:8 DL:345MiB ETA:20s]
+[#703b80 3.9GiB/10GiB(36%) CN:8 DL:346MiB ETA:19s]
+[#703b80 4.2GiB/10GiB(39%) CN:8 DL:346MiB ETA:18s]
+[#703b80 4.5GiB/10GiB(43%) CN:8 DL:346MiB ETA:17s]
+[#703b80 4.9GiB/10GiB(46%) CN:8 DL:346MiB ETA:16s]
+[#703b80 5.2GiB/10GiB(49%) CN:8 DL:346MiB ETA:15s]
+[#703b80 5.5GiB/10GiB(52%) CN:8 DL:346MiB ETA:14s]
+[#703b80 5.9GiB/10GiB(55%) CN:8 DL:345MiB ETA:14s]
+[#703b80 6.2GiB/10GiB(58%) CN:8 DL:345MiB ETA:13s]
+[#703b80 6.5GiB/10GiB(61%) CN:8 DL:345MiB ETA:12s]
+[#703b80 6.9GiB/10GiB(64%) CN:8 DL:344MiB ETA:11s]
+[#703b80 7.2GiB/10GiB(68%) CN:8 DL:343MiB ETA:10s]
+[#703b80 7.5GiB/10GiB(71%) CN:8 DL:343MiB ETA:9s]
+[#703b80 7.9GiB/10GiB(74%) CN:8 DL:343MiB ETA:8s]
+[#703b80 8.2GiB/10GiB(77%) CN:8 DL:343MiB ETA:7s]
+[#703b80 8.5GiB/10GiB(80%) CN:8 DL:343MiB ETA:6s]
+[#703b80 8.9GiB/10GiB(83%) CN:8 DL:344MiB ETA:5s]
+[#703b80 9.2GiB/10GiB(86%) CN:8 DL:345MiB ETA:4s]
+[#703b80 9.5GiB/10GiB(90%) CN:8 DL:345MiB ETA:3s]
+[#703b80 9.9GiB/10GiB(93%) CN:8 DL:345MiB ETA:2s]
+[#703b80 10GiB/10GiB(94%) CN:8 DL:321MiB ETA:1s]
+[#703b80 10GiB/10GiB(97%) CN:8 DL:320MiB]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+703b80|OK  |   335MiB/s|/home/runner/work/iDroid/iDroid/work/local/fw.ipsw
+
+Status Legend:
+(OK):download completed.
+fwprep: system took 1m14.236s
+step cryptex
+fwprep: cryptex took 27.151s
+step cache
+fwprep: cache took 592ms
+step registry
+fwprep: registry took 1.895s
+step data
+fwprep: data took 193ms
+step done
+policy: limit 160, IDROID_BUDGET=age=6000,idle=3000,pin=2
+Home Screen after 50 s
+limit 160: at most 160 processes in 756 looks
+ended for room: 159, refused: 0
+most often ended:
+      7 /System/Library/PrivateFrameworks/CascadeSets.framework/XPCServices/SetStoreUpdateService.xpc/SetStoreUpdateService
+      3 /private/var/containers/Bundle/Application/E03B9B72-7E37-4B13-BE05-41173A1C9D91/Tips.app/PlugIns/TipsWidget.appex/TipsWidget
+      3 /System/Library/ExtensionKit/Extensions/MercuryPosterExtension.appex/MercuryPosterExtension
+      2 /usr/libexec/manageddeviced
+      2 /usr/libexec/fseventsd
+      2 /private/var/containers/Bundle/Application/E438ADF0-1346-4045-B72A-408D4233D525/FindMy.app/PlugIns/FindMyWidgetPeople.appex/FindMyWidgetPeople
+      2 /private/var/containers/Bundle/Application/C9B490DA-CDFC-46E3-9752-24A7D2C5F922/Journal.app/PlugIns/JournalWidgetsSecure.appex/JournalWidgetsSecure
+      2 /private/var/containers/Bundle/Application/97F0CC40-E2FB-4C75-83B0-4B542C51A5B8/Weather.app/PlugIns/WeatherWidget.appex/WeatherWidget
+      2 /private/var/containers/Bundle/Application/7D45541F-00EA-4AB1-A813-ED150E865E4E/Health.app/PlugIns/HealthMentalHealthWidgetExtension.appex/HealthMentalHealthWidgetExtension
+      2 /private/var/containers/Bundle/Application/7D45541F-00EA-4AB1-A813-ED150E865E4E/Health.app/PlugIns/HealthMedicationsWidgetExtension.appex/HealthMedicationsWidgetExtension
+      2 /private/var/containers/Bundle/Application/7D45541F-00EA-4AB1-A813-ED150E865E4E/Health.app/PlugIns/HealthCycleTrackingWidgetExtension.appex/HealthCycleTrackingWidgetExtension
+      2 /private/var/containers/Bundle/Application/7816A33E-B0EB-4E8C-96E9-74AE1E67847E/MobileCal.app/PlugIns/CalendarWidgetExtension.appex/CalendarWidgetExtension
+      2 /private/var/containers/Bundle/Application/706BA9B8-1209-4DBB-9651-0E5A35E985A7/Books.app/PlugIns/BooksWidgetExtension.appex/BooksWidgetExtension
+      2 /private/var/containers/Bundle/Application/65F8F709-77C7-4E97-BAC1-B78E4E7C3D8F/Fitness.app/PlugIns/FitnessWidget.appex/FitnessWidget
+      2 /private/var/containers/Bundle/Application/039DA02B-3EE0-4D11-9803-072F88DECC51/Home.app/PlugIns/HomeWidgetLockScreen.appex/HomeWidgetLockScreen
+who held the places, name(seconds lived/idle), the first look and the last two:
+ikernel: budget: 2 of 160: launchd(258/0)
+ikernel: budget: 156 of 160: launchd(402/1) UserEventAgent(143/8) runningboardd(143/14) configd(143/63) SpringBoard(143/0) keybagd(143/141) adid(69/68) medialibraryd(70/39) manageddeviced(34/33) logd_helper(143/14) backboardd(143/30) aonsensed(83/82) AppIntentsLiveEntityService(72/72) containermanagerd(143/29) remindd(143/63) bluetoothd(143/20) fseventsd(35/30) logd(143/11) notifyd(143/26) usermanagerd(143/35) cfprefsd(142/24) cfprefsd(142/22) callhistoryd(88/88) rapportd(94/65) MobileGestaltHelper(142/71) containermanagerd_system(142/61) distnoted(142/72) accountsd(142/31) chronod(142/14) FitnessWidget(28/27) appprotectiond(142/83) powerd(142/21) cameracaptured(93/52) dasd(142/3) nehelper(142/85) lsd(142/22) powerexceptionsd(67/65) nsurlsessiond(142/63) audiomxd(142/19) sleepd(142/42) securityd(142/18) searchd(142/64) MailWidgetExtension(30/27) mobileassetd(142/63) GCWidgets(39/20) PodcastsWidget(69/17) biomed(142/20) identityservicesd(142/63) syncdefaultsd(142/65) PerfPowerServices(142/0) tccd(142/53) WorldClockWidget(65/20) donotdisturbd(142/42) cloudd(142/37) MercuryPosterExtension(32/30) sharingd(142/14) apsd(142/63) SleepWidgetExtension(43/19) mobileactivationd(87/72) PassbookWidgetsExtension-iPhone(71/21) profiled(86/65) findmylocated(141/59) WirelessRadioManagerd(141/19) mDNSResponder(141/12) assetsd(141/50) HomeWidget(72/39) amsaccountsd(64/63) PerfPowerTelemetryClientRegistrationService(141/80) itunesstored(93/68) healthd(141/25) locationd(141/9) dmd(92/86) pkd(141/57) SetStoreUpdateService(68/68) calaccessd(141/83) geod(141/10) maild(141/38) SetStoreUpdateService(80/80) homed(141/27) HealthBalanceWidgetExtension(46/40) linkd(140/25) SafariWidgetExtension(25/22) GeneralMapsWidget(82/9) HomeEnergyWidgetsExtension(71/27) cdpd(69/9) NewsToday2(93/19) SBRendererService(79/30) FindMyWidgetPeople(32/32) iconservicesagent(139/17) weatherd(86/83) destinationd(85/39
+ikernel: budget: 156 of 160: launchd(422/3) UserEventAgent(163/28) runningboardd(163/19) configd(163/83) SpringBoard(163/0) keybagd(163/162) adid(89/88) medialibraryd(90/59) manageddeviced(54/53) logd_helper(163/4) backboardd(163/50) aonsensed(103/102) AppIntentsLiveEntityService(92/92) containermanagerd(163/49) remindd(163/83) bluetoothd(163/40) fseventsd(55/50) logd(163/9) notifyd(163/46) usermanagerd(163/55) cfprefsd(163/44) cfprefsd(163/42) callhistoryd(108/108) rapportd(114/86) MobileGestaltHelper(162/91) containermanagerd_system(162/81) distnoted(162/92) accountsd(162/51) chronod(162/34) FitnessWidget(48/47) appprotectiond(162/103) powerd(162/41) cameracaptured(113/9) dasd(162/23) nehelper(162/105) lsd(162/42) powerexceptionsd(87/86) nsurlsessiond(162/83) audiomxd(162/19) sleepd(162/63) securityd(162/38) searchd(162/84) MailWidgetExtension(50/47) mobileassetd(162/83) GCWidgets(59/40) PodcastsWidget(89/37) biomed(162/40) identityservicesd(162/83) syncdefaultsd(162/86) PerfPowerServices(162/5) tccd(162/73) WorldClockWidget(85/40) donotdisturbd(162/12) cloudd(162/1) MercuryPosterExtension(52/50) sharingd(162/13) apsd(162/83) SleepWidgetExtension(64/39) mobileactivationd(107/92) PassbookWidgetsExtension-iPhone(91/41) profiled(106/86) findmylocated(161/80) WirelessRadioManagerd(161/39) mDNSResponder(161/3) assetsd(161/70) HomeWidget(92/59) amsaccountsd(85/83) PerfPowerTelemetryClientRegistrationService(161/100) itunesstored(113/88) healthd(161/45) locationd(161/9) dmd(112/106) pkd(161/77) SetStoreUpdateService(88/88) calaccessd(161/3) geod(161/10) maild(161/58) SetStoreUpdateService(100/100) homed(161/47) HealthBalanceWidgetExtension(66/60) linkd(160/45) SafariWidgetExtension(45/42) GeneralMapsWidget(102/29) HomeEnergyWidgetsExtension(91/47) cdpd(89/29) NewsToday2(113/39) SBRendererService(99/50) FindMyWidgetPeople(52/52) iconservicesagent(159/37) weatherd(106/103) 
+running at the end:
+  10086     114 00:00:00 386020 Ssl
+  10143     113 00:00:00 766972 Ssl
+  10146     113 00:00:00 248636 Ssl
+  10243     112 00:00:00 951796 Ssl
+  10276     112 00:00:00 573584 Ssl
+  10318     112 00:00:00 332416 Ssl
+  10371     111 00:00:00 200288 Ssl
+  10445     110 00:00:00 654812 Ssl
+  10450     110 00:00:00 454484 Ssl
+  10459     110 00:00:00 775780 Ssl
+  10476     110 00:00:00 454124 Ssl
+  10480     110 00:00:00 612720 Ssl
+  10520     110 00:00:00 1060492 Ssl
+  10593     109 00:00:00 1020240 Ssl
+  10640     108 00:00:00 407536 Ssl
+  10702     108 00:00:00 873080 Ssl
+  10789     107 00:00:00 209988 Ssl
+  10837     106 00:00:00 631912 Ssl
+  10841     106 00:00:00 366024 Ssl
+  10903     105 00:00:00 646208 Ssl
+  11085     102 00:00:00 349124 Ssl
+  11244      99 00:00:00 646392 Ssl
+  11278      99 00:00:00 373688 Ssl
+  11334      98 00:00:00 363796 Ssl
+  11353      98 00:00:00 905928 Ssl
+  11392      97 00:00:03 1026748 Ssl
+  11394      97 00:00:00 747184 Ssl
+  11409      97 00:00:00 729440 Ssl
+  11421      97 00:00:00 963192 Ssl
+  11478      96 00:00:05 1016672 Ssl
+  11541      96 00:00:00 480796 Ssl
+  11544      95 00:00:02 817088 Ssl
+  11546      95 00:00:00 407348 Ssl
+  11576      95 00:00:00 390212 Ssl
+  11594      95 00:00:01 847040 Ssl
+  11633      95 00:00:00 244364 Ssl
+  11637      95 00:00:00 796644 Ssl
+  11648      95 00:00:00 606644 Ssl
+  11663      95 00:00:00 188036 Ssl
+  11710      94 00:00:00 643524 Ssl
+  11738      94 00:00:12 814568 Ssl
+  11755      94 00:00:16 1165396 Ssl
+  11772      94 00:00:23 881712 Ssl
+  11834      93 00:00:00 419012 Ssl
+  11903      91 00:00:06 799696 Ssl
+  11938      91 00:00:00 698340 Ssl
+  12109      88 00:00:01 1082584 Ssl
+  12187      86 00:00:01 733796 Ssl
+  12216      86 00:00:03 941432 Ssl
+  12233      85 00:00:01 905580 Ssl
+  12560      77 00:00:00 440536 Ssl
+  12800      72 00:00:03 735632 Ssl
+  12906      70 00:00:02 893264 Ssl
+  13061      65 00:00:01 885992 Ssl
+  13086      65 00:00:00 906236 Ssl
+  13161      63 00:00:01 695188 Ssl
+  13241      61 00:00:00 851940 Ssl
+  13247      61 00:00:00 195760 Ssl
+  13293      61 00:00:01 651752 Ssl
+  13328      60 00:00:00 391264 Ssl
+  13403      58 00:00:00 781456 Ssl
+  13405      58 00:00:00 953744 Ssl
+  13450      58 00:00:00 782884 Ssl
+  13475      57 00:00:00 718912 Ssl
+  13517      56 00:00:00 931268 Ssl
+  13592      55 00:00:00 792536 Ssl
+  13706      52 00:00:00 815420 Ssl
+  13779      50 00:00:00 703848 Ssl
+   4510     170 00:00:06 280572 Ssl
+   4614     169 00:00:01 1741328 Ssl
+   4625     169 00:00:06 439756 Ssl
+   4627     169 00:00:00 588636 Ssl
+   4628     169 00:00:12 2104944 Ssl
+   4630     169 00:00:00 209972 Ssl
+   4640     169 00:00:06 1056236 Ssl
+   4646     169 00:00:08 266872 Ssl
+   4648     169 00:00:00 849916 Ssl
+   4650     169 00:00:00 639120 Ssl
+   4654     169 00:00:03 237216 Ssl
+   4656     169 00:00:01 200420 Ssl
+   4658     169 00:00:00 211644 Ssl
+   4692     169 00:00:02 211240 Ssl
+   4791     169 00:00:00 209896 Ssl
+   4795     169 00:00:01 216832 Ssl
+   4874     169 00:00:00 502856 Ssl
+   4876     169 00:00:00 254344 Ssl
+   4879     169 00:00:00 210056 Ssl
+   4891     169 00:00:00 1266936 Ssl
+   4896     169 00:00:10 1217868 Ssl
+   4917     169 00:00:00 413568 Ssl
+   4922     169 00:00:00 467288 Ssl
+   4949     169 00:00:02 584348 Ssl
+   4965     169 00:00:00 480600 Ssl
+   4970     169 00:00:28 773252 Ssl
+   4975     169 00:00:00 451100 Ssl
+   5034     169 00:00:02 1107504 Ssl
+   5040     169 00:00:00 555308 Ssl
+   5046     169 00:00:00 414124 Ssl
+   5053     169 00:00:03 853712 Ssl
+   5065     169 00:00:00 671284 Ssl
+   5099     169 00:00:02 608056 Ssl
+   5110     169 00:00:00 886064 Ssl
+   5112     169 00:00:00 669296 Ssl
+   5163     168 00:00:02 775480 Ssl
+   5185     168 00:00:00 425940 Ssl
+   5210     168 00:00:00 838376 Ssl
+   5212     168 00:00:00 534860 Ssl
+   5255     168 00:00:01 961556 Ssl
+   5268     168 00:00:00 531848 Ssl
+   5447     168 00:00:00 581308 Ssl
+   5449     168 00:00:00 488076 Ssl
+   5452     168 00:00:01 439380 Ssl
+   5477     168 00:00:01 732748 Ssl
+   5505     168 00:00:00 214256 Ssl
+   5573     168 00:00:00 1195252 Ssl
+   5576     168 00:00:03 962492 Ssl
+   5622     167 00:00:00 563436 Ssl
+   5641     167 00:00:00 797912 Ssl
+   5657     167 00:00:02 751048 Ssl
+   5666     167 00:00:00 918172 Ssl
+   5694     167 00:00:01 1324900 Ssl
+   5813     167 00:00:09 550888 Ssl
+   6006     166 00:00:46 662748 Ssl
+   6100     166 00:00:00 495624 Ssl
+   6329     163 00:00:00 420928 Ssl
+   6332     163 00:00:00 595856 Ssl
+   7836     130 00:00:03 996224 Ssl
+   8019     128 00:00:00 750340 Ssl
+   8077     128 00:00:00 616916 Ssl
+   8105     128 00:00:00 703156 Ssl
+   8117     128 00:00:00 1069204 Ssl
+   8119     128 00:00:00 693152 Ssl
+   8189     127 00:00:00 738108 Ssl
+   8249     127 00:00:00 494172 Ssl
+   8302     127 00:00:01 845200 Ssl
+   8409     126 00:00:00 558832 Ssl
+   8700     125 00:00:08 607096 Ssl
+   8887     124 00:00:00 769148 Ssl
+   9289     121 00:00:00 503920 Ssl
+   9314     120 00:00:00 739852 Ssl
+   9378     120 00:00:00 520800 Ssl
+   9388     120 00:00:00 413864 Ssl
+   9396     120 00:00:00 732360 Ssl
+   9399     120 00:00:00 512516 Ssl
+   9444     120 00:00:02 1104948 Ssl
+   9523     119 00:00:00 802512 Ssl
+   9546     119 00:00:00 474748 Ssl
+   9626     118 00:00:00 483908 Ssl
+   9671     118 00:00:00 893684 Ssl
+   9768     118 00:00:00 384280 Ssl
+   9871     117 00:00:00 231668 Ssl
+   9893     117 00:00:00 801180 Ssl
+   9923     116 00:00:00 236544 Ssl
+   9932     116 00:00:00 1046980 Ssl
+   9965     116 00:00:00 518696 Ssl
+   9992     116 00:00:00 945272 Ssl
+ok: standard mode

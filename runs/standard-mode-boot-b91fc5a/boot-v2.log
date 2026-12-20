@@ -1,0 +1,169 @@
+go: downloading github.com/blacktop/go-plist v1.0.2
+go: downloading github.com/blacktop/lzfse-cgo v1.3.0
+go: downloading github.com/klauspost/compress v1.20.2
+go: downloading github.com/ulikunitz/xz v0.5.17
+go: downloading golang.org/x/sys v0.50.0
+go: downloading github.com/apex/log v1.9.0
+go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+go: downloading github.com/dustin/go-humanize v1.1.0
+go: downloading github.com/fatih/color v1.19.0
+go: downloading github.com/vbauerster/mpb/v7 v7.5.3
+go: downloading golang.org/x/crypto v0.60.0
+go: downloading golang.org/x/sync v0.25.0
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading github.com/mattn/go-colorable v0.1.14
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d
+go: downloading github.com/mattn/go-runewidth v0.0.16
+go: downloading github.com/VividCortex/ewma v1.2.0
+go: downloading github.com/rivo/uniseg v0.4.7
+[#cfaacd 293MiB/10GiB(2%) CN:8 DL:345MiB ETA:30s]
+[#cfaacd 736MiB/10GiB(6%) CN:8 DL:399MiB ETA:25s]
+[#cfaacd 1.1GiB/10GiB(10%) CN:8 DL:415MiB ETA:23s]
+[#cfaacd 1.5GiB/10GiB(14%) CN:8 DL:423MiB ETA:21s]
+[#cfaacd 1.9GiB/10GiB(18%) CN:8 DL:417MiB ETA:21s]
+[#cfaacd 2.2GiB/10GiB(20%) CN:8 DL:389MiB ETA:22s]
+[#cfaacd 2.4GiB/10GiB(23%) CN:8 DL:370MiB ETA:22s]
+[#cfaacd 2.7GiB/10GiB(25%) CN:8 DL:357MiB ETA:22s]
+[#cfaacd 2.9GiB/10GiB(28%) CN:8 DL:347MiB ETA:22s]
+[#cfaacd 3.2GiB/10GiB(30%) CN:8 DL:339MiB ETA:22s]
+[#cfaacd 3.4GiB/10GiB(32%) CN:8 DL:329MiB ETA:22s]
+[#cfaacd 3.7GiB/10GiB(35%) CN:8 DL:311MiB ETA:22s]
+[#cfaacd 4.0GiB/10GiB(37%) CN:8 DL:293MiB ETA:23s]
+[#cfaacd 4.2GiB/10GiB(39%) CN:8 DL:273MiB ETA:23s]
+[#cfaacd 4.5GiB/10GiB(42%) CN:8 DL:263MiB ETA:23s]
+[#cfaacd 4.7GiB/10GiB(44%) CN:8 DL:264MiB ETA:22s]
+[#cfaacd 5.0GiB/10GiB(47%) CN:8 DL:264MiB ETA:21s]
+[#cfaacd 5.2GiB/10GiB(49%) CN:8 DL:262MiB ETA:21s]
+[#cfaacd 5.5GiB/10GiB(51%) CN:8 DL:259MiB ETA:20s]
+[#cfaacd 5.7GiB/10GiB(53%) CN:8 DL:258MiB ETA:19s]
+[#cfaacd 5.9GiB/10GiB(56%) CN:8 DL:257MiB ETA:18s]
+[#cfaacd 6.2GiB/10GiB(58%) CN:8 DL:255MiB ETA:17s]
+[#cfaacd 6.4GiB/10GiB(60%) CN:8 DL:255MiB ETA:16s]
+[#cfaacd 6.7GiB/10GiB(63%) CN:8 DL:255MiB ETA:15s]
+[#cfaacd 6.9GiB/10GiB(65%) CN:8 DL:255MiB ETA:14s]
+[#cfaacd 7.2GiB/10GiB(68%) CN:8 DL:255MiB ETA:13s]
+[#cfaacd 7.4GiB/10GiB(70%) CN:8 DL:254MiB ETA:12s]
+[#cfaacd 7.7GiB/10GiB(72%) CN:8 DL:253MiB ETA:11s]
+[#cfaacd 7.9GiB/10GiB(74%) CN:8 DL:253MiB ETA:10s]
+[#cfaacd 8.1GiB/10GiB(76%) CN:8 DL:253MiB ETA:9s]
+[#cfaacd 8.4GiB/10GiB(79%) CN:8 DL:250MiB ETA:9s]
+[#cfaacd 8.6GiB/10GiB(81%) CN:8 DL:250MiB ETA:8s]
+[#cfaacd 8.8GiB/10GiB(83%) CN:8 DL:248MiB ETA:7s]
+[#cfaacd 9.1GiB/10GiB(85%) CN:8 DL:248MiB ETA:6s]
+[#cfaacd 9.3GiB/10GiB(88%) CN:8 DL:246MiB ETA:5s]
+[#cfaacd 9.6GiB/10GiB(90%) CN:8 DL:246MiB ETA:4s]
+[#cfaacd 9.8GiB/10GiB(92%) CN:8 DL:247MiB ETA:3s]
+[#cfaacd 10GiB/10GiB(95%) CN:8 DL:247MiB ETA:2s]
+[#cfaacd 10GiB/10GiB(97%) CN:8 DL:247MiB ETA:1s]
+[#cfaacd 10GiB/10GiB(99%) CN:6 DL:249MiB]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+cfaacd|OK  |   273MiB/s|/home/runner/work/iDroid/iDroid/work/local/fw.ipsw
+
+Status Legend:
+(OK):download completed.
+fwprep: system took 1m19.493s
+step cryptex
+fwprep: cryptex took 23.694s
+step cache
+fwprep: cache took 29ms
+step registry
+fwprep: registry took 40ms
+step data
+fwprep: data took 2.145s
+step done
+policy: limit 64, IDROID_BUDGET=age=6000,idle=3000,pin=2
+Home Screen after 184 s
+limit 64: at most 64 processes in 1472 looks
+ended for room: 1204, refused: 370
+most often ended:
+     29 /System/Library/Frameworks/HealthKit.framework/healthd
+     25 /System/Library/Frameworks/Accounts.framework/accountsd
+     23 /usr/sbin/bluetoothd
+     23 /usr/libexec/timed
+     23 /usr/libexec/fseventsd
+     23 /System/Library/PrivateFrameworks/DataMigration.framework/XPCServices/com.apple.datamigrator.xpc/com.apple.datamigrator
+     22 /usr/sbin/WirelessRadioManagerd
+     21 /usr/libexec/nehelper
+     21 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod
+     21 /System/Library/CoreServices/powerd.bundle/powerd
+     20 /usr/libexec/sharingd
+     20 /usr/libexec/rapportd
+     20 /usr/libexec/nsurlsessiond
+     20 /usr/libexec/aonsensed
+     20 /usr/libexec/MobileGestaltHelper
+sort: write failed: 'standard output': Broken pipe
+sort: write error
+who held the places, name(seconds lived/idle), the first look and the last two:
+ikernel: budget: 2 of 64: launchd(348/0)
+ikernel: budget: 2 starts refused, the last one of /usr/libexec/xpcproxy, by launchd
+ikernel: budget: 5 starts refused, the last one of /usr/libexec/xpcproxy, by launchd
+running at the end:
+  30327      61 00:00:00 211972 Ssl
+  31239      56 00:00:00 738068 Ssl
+  32259      45 00:00:01 1117940 Ssl
+  33829      34 00:00:00 577592 Ssl
+  33928      34 00:00:00 411488 Ssl
+  36516      13 00:00:00 653216 Ssl
+  36634      12 00:00:00 514172 Ssl
+  37207       8 00:00:00 376232 Ssl
+  37260       7 00:00:00 410580 Ssl
+  37321       6 00:00:00 615492 Ssl
+  37353       6 00:00:00 590140 Ssl
+  37410       6 00:00:00 605464 Ssl
+  37414       6 00:00:00 647220 Ssl
+  37493       5 00:00:00 461076 Ssl
+  37519       5 00:00:00 627804 Ssl
+  37521       5 00:00:00 614096 Ssl
+  37531       5 00:00:00 458200 Ssl
+  37548       5 00:00:00 442056 Ssl
+  37550       5 00:00:00 389788 Ssl
+  37581       5 00:00:00 203948 Ssl
+  37666       3 00:00:00 226152 Ssl
+  37682       3 00:00:00 526544 Ssl
+  37699       3 00:00:00 664252 Ssl
+  37729       3 00:00:00 645496 Ssl
+  37762       2 00:00:00 971484 Ssl
+  37764       2 00:00:00 495480 Ssl
+  37790       2 00:00:00 452056 Ssl
+  37793       2 00:00:00 632996 Ssl
+  37822       2 00:00:00 708024 Ssl
+  37864       2 00:00:00 472132 Ssl
+  37870       2 00:00:00 938828 Ssl
+  37874       2 00:00:00 711612 Ssl
+  37877       2 00:00:00 405396 Ssl
+  37883       2 00:00:00 1069212 Ssl
+  37887       2 00:00:00 898988 Ssl
+  37929       2 00:00:00 746712 Ssl
+  37948       2 00:00:00 557556 Ssl
+  37960       2 00:00:00 594488 Ssl
+  37971       2 00:00:00 241192 Ssl
+  38044       2 00:00:00 600716 Ssl
+  38051       2 00:00:00 395304 Ssl
+  38058       2 00:00:00 316792 Ssl
+  38064       2 00:00:00 201944 Ssl
+  38076       2 00:00:00 558544 Ssl
+  38078       2 00:00:00 377176 Ssl
+  38208       1 00:00:00 200040 Ssl
+  38349       0 00:00:00 362688 Ssl
+  38384       0 00:00:00 481944 Ssl
+  38393       0 00:00:00 698668 Ssl
+  38414       0 00:00:00 340876 Ssl
+   4365     304 00:00:11 257540 Ssl
+   4464     303 00:00:02 413016 Ssl
+   4466     303 00:00:00 573800 Ssl
+   4467     303 00:00:06 2042256 Ssl
+   4469     303 00:00:00 187100 Ssl
+   4479     303 00:00:01 959500 Ssl
+   4485     303 00:00:03 242356 Ssl
+   4493     303 00:00:04 209876 Ssl
+   4495     303 00:00:01 178032 Ssl
+   4497     303 00:00:00 193232 Ssl
+   4539     303 00:00:04 190044 Ssl
+   4610     303 00:00:01 189736 Ssl
+   4808     303 00:00:14 734588 Ssl
+   4958     303 00:00:01 401808 Ssl
+ok: standard mode

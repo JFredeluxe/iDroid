@@ -1,0 +1,204 @@
+go: downloading github.com/blacktop/go-plist v1.0.2
+go: downloading github.com/blacktop/lzfse-cgo v1.3.0
+go: downloading github.com/klauspost/compress v1.20.2
+go: downloading github.com/ulikunitz/xz v0.5.17
+go: downloading golang.org/x/sys v0.50.0
+go: downloading github.com/apex/log v1.9.0
+go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+go: downloading github.com/dustin/go-humanize v1.1.0
+go: downloading github.com/fatih/color v1.19.0
+go: downloading github.com/vbauerster/mpb/v7 v7.5.3
+go: downloading golang.org/x/crypto v0.60.0
+go: downloading golang.org/x/sync v0.25.0
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading github.com/mattn/go-colorable v0.1.14
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d
+go: downloading github.com/mattn/go-runewidth v0.0.16
+go: downloading github.com/VividCortex/ewma v1.2.0
+go: downloading github.com/rivo/uniseg v0.4.7
+[#a0eb07 283MiB/10GiB(2%) CN:8 DL:359MiB ETA:29s]
+[#a0eb07 747MiB/10GiB(6%) CN:8 DL:420MiB ETA:24s]
+[#a0eb07 1.1GiB/10GiB(11%) CN:8 DL:437MiB ETA:22s]
+[#a0eb07 1.6GiB/10GiB(15%) CN:8 DL:439MiB ETA:21s]
+[#a0eb07 1.9GiB/10GiB(18%) CN:8 DL:429MiB ETA:20s]
+[#a0eb07 2.2GiB/10GiB(20%) CN:8 DL:396MiB ETA:21s]
+[#a0eb07 2.4GiB/10GiB(23%) CN:8 DL:375MiB ETA:22s]
+[#a0eb07 2.7GiB/10GiB(25%) CN:8 DL:360MiB ETA:22s]
+[#a0eb07 2.9GiB/10GiB(27%) CN:8 DL:349MiB ETA:22s]
+[#a0eb07 3.2GiB/10GiB(30%) CN:8 DL:341MiB ETA:22s]
+[#a0eb07 3.4GiB/10GiB(32%) CN:8 DL:328MiB ETA:22s]
+[#a0eb07 3.7GiB/10GiB(35%) CN:8 DL:307MiB ETA:23s]
+[#a0eb07 3.9GiB/10GiB(37%) CN:8 DL:286MiB ETA:23s]
+[#a0eb07 4.2GiB/10GiB(39%) CN:8 DL:263MiB ETA:24s]
+[#a0eb07 4.4GiB/10GiB(41%) CN:8 DL:255MiB ETA:24s]
+[#a0eb07 4.6GiB/10GiB(44%) CN:8 DL:256MiB ETA:23s]
+[#a0eb07 4.9GiB/10GiB(46%) CN:8 DL:254MiB ETA:23s]
+[#a0eb07 5.1GiB/10GiB(48%) CN:8 DL:251MiB ETA:22s]
+[#a0eb07 5.3GiB/10GiB(50%) CN:8 DL:248MiB ETA:21s]
+[#a0eb07 5.6GiB/10GiB(52%) CN:8 DL:245MiB ETA:20s]
+[#a0eb07 5.8GiB/10GiB(55%) CN:8 DL:244MiB ETA:20s]
+[#a0eb07 6.0GiB/10GiB(57%) CN:8 DL:242MiB ETA:19s]
+[#a0eb07 6.3GiB/10GiB(59%) CN:8 DL:242MiB ETA:18s]
+[#a0eb07 6.5GiB/10GiB(61%) CN:8 DL:243MiB ETA:17s]
+[#a0eb07 6.8GiB/10GiB(63%) CN:8 DL:242MiB ETA:16s]
+[#a0eb07 7.0GiB/10GiB(66%) CN:8 DL:240MiB ETA:15s]
+[#a0eb07 7.2GiB/10GiB(68%) CN:8 DL:239MiB ETA:14s]
+[#a0eb07 7.4GiB/10GiB(70%) CN:8 DL:240MiB ETA:13s]
+[#a0eb07 7.7GiB/10GiB(72%) CN:8 DL:240MiB ETA:12s]
+[#a0eb07 7.9GiB/10GiB(74%) CN:8 DL:240MiB ETA:11s]
+[#a0eb07 8.1GiB/10GiB(76%) CN:8 DL:240MiB ETA:10s]
+[#a0eb07 8.4GiB/10GiB(78%) CN:8 DL:237MiB ETA:9s]
+[#a0eb07 8.6GiB/10GiB(81%) CN:8 DL:236MiB ETA:8s]
+[#a0eb07 8.8GiB/10GiB(83%) CN:8 DL:234MiB ETA:7s]
+[#a0eb07 9.0GiB/10GiB(85%) CN:8 DL:233MiB ETA:6s]
+[#a0eb07 9.2GiB/10GiB(87%) CN:8 DL:232MiB ETA:6s]
+[#a0eb07 9.5GiB/10GiB(89%) CN:8 DL:232MiB ETA:4s]
+[#a0eb07 9.7GiB/10GiB(91%) CN:8 DL:232MiB ETA:3s]
+[#a0eb07 9.9GiB/10GiB(93%) CN:8 DL:232MiB ETA:2s]
+[#a0eb07 10GiB/10GiB(95%) CN:8 DL:237MiB ETA:1s]
+[#a0eb07 10GiB/10GiB(98%) CN:8 DL:233MiB]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+a0eb07|OK  |   262MiB/s|/home/runner/work/iDroid/iDroid/work/local/fw.ipsw
+
+Status Legend:
+(OK):download completed.
+fwprep: system took 1m16.655s
+step cryptex
+fwprep: cryptex took 25.619s
+step cache
+fwprep: cache took 173ms
+step registry
+fwprep: registry took 410ms
+step data
+fwprep: data took 1.699s
+step done
+policy: limit 40, IDROID_BUDGET=age=6000,idle=3000,pin=2
+no Home Screen within 600 s
+limit 40: at most 40 processes in 2920 looks
+ended for room: 1575, refused: 1050
+most often ended:
+     55 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod
+     52 /System/Library/Frameworks/HealthKit.framework/healthd
+     48 /System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd
+     47 /usr/libexec/nsurlsessiond
+     45 /System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd
+     44 /System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd
+     44 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+     43 /System/Library/PrivateFrameworks/SessionCore.framework/Support/liveactivitiesd
+     42 /usr/libexec/rapportd
+     42 /usr/libexec/fseventsd
+     42 /usr/libexec/findmylocated
+     42 /System/Library/Frameworks/Accounts.framework/accountsd
+     41 /usr/libexec/timed
+     41 /usr/libexec/sharingd
+     41 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
+who held the places, name(seconds lived/idle), the first look and the last two:
+ikernel: budget: 2 of 40: launchd(192/0)
+ikernel: budget: aonsensed was ended 2 times lately: it stays
+ikernel: budget: fseventsd was ended 2 times lately: it stays
+running at the end:
+  42724     109 00:00:01 205432 Ssl
+   4333     599 00:00:14 270500 Ssl
+   4432     599 00:00:00 373616 Ssl
+   4435     599 00:00:00 587640 Ssl
+   4437     599 00:00:00 214696 Ssl
+   4440     599 00:00:00 883292 Ssl
+   4448     599 00:00:02 1005508 Ssl
+   4454     599 00:00:00 269816 Ssl
+   4462     599 00:00:04 235128 Ssl
+   4464     599 00:00:01 204252 Ssl
+   4466     599 00:00:00 221832 Ssl
+   4606     598 00:00:01 213180 Ssl
+   4608     598 00:00:01 218668 Ssl
+   4794     598 00:00:01 764264 Ssl
+  50885      13 00:00:00 880540 Ssl
+  50892      13 00:00:00 950348 Ssl
+  51143      10 00:00:00 445304 Ssl
+  51145      10 00:00:00 532356 Ssl
+  51173      10 00:00:00 467836 Ssl
+  51215       9 00:00:00 650644 Ssl
+  51217       9 00:00:00 421452 Ssl
+  51221       9 00:00:00 513804 Ssl
+  51223       9 00:00:00 456216 Ssl
+  51226       9 00:00:00 539508 Ssl
+  51229       9 00:00:00 516612 Ssl
+  51242       9 00:00:00 579352 Ssl
+  51245       9 00:00:00 367232 Ssl
+  51252       9 00:00:00 443476 Ssl
+  51255       9 00:00:00 580200 Ssl
+  51355       9 00:00:00 373516 Ssl
+  51357       9 00:00:00 224432 Ssl
+  51359       9 00:00:00 394536 Ssl
+  51361       9 00:00:00 524072 Ssl
+  51478       7 00:00:00 509524 Ssl
+  51510       7 00:00:00 524160 Ssl
+  51520       7 00:00:00 513344 Ssl
+  51625       5 00:00:00 458104 Ssl
+  51785       1 00:00:00 322840 Ssl
+  51827       0 00:00:00 608124 Ssl
+   7428     567 00:00:00 416136 Ssl
+FAILED: standard mode
+ikernel: budget: PerfPowerServices was ended 2 times lately: it stays
+ikernel: jetsam: pid 1613 (/usr/libexec/PerfPowerServices, host 50454) ended for room: 40 of 40 processes, idle 9225 ms
+ikernel: jetsam: pid 1612 (/usr/libexec/appprotectiond, host 50452) ended for room: 40 of 40 processes, idle 9319 ms
+ikernel: jetsam: pid 1597 (/usr/libexec/aonsensed, host 50154) ended for room: 40 of 40 processes, idle 12928 ms
+ikernel: jetsam: pid 1598 (/System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd, host 50172) ended for room: 40 of 40 processes, idle 12295 ms
+ikernel: jetsam: pid 1596 (/usr/libexec/profiled, host 50057) ended for room: 40 of 40 processes, idle 14255 ms
+ikernel: jetsam: pid 1606 (/System/Library/PrivateFrameworks/SessionCore.framework/Support/liveactivitiesd, host 50342) ended for room: 40 of 40 processes, idle 10579 ms
+ikernel: jetsam: pid 1602 (/System/Library/PrivateFrameworks/ApplePushService.framework/apsd, host 50287) ended for room: 40 of 40 processes, idle 10945 ms
+ikernel: jetsam: pid 1614 (/usr/libexec/mobileassetd, host 50474) ended for room: 40 of 40 processes, idle 10140 ms
+ikernel: budget: cloudd was ended 2 times lately: it stays
+ikernel: jetsam: pid 1616 (/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd, host 50517) ended for room: 40 of 40 processes, idle 10146 ms
+ikernel: budget: bluetoothd was ended 2 times lately: it stays
+ikernel: jetsam: pid 1600 (/usr/sbin/bluetoothd, host 50266) ended for room: 40 of 40 processes, idle 8135 ms
+ikernel: jetsam: pid 1618 (/usr/sbin/WirelessRadioManagerd, host 50565) ended for room: 40 of 40 processes, idle 8147 ms
+ikernel: jetsam: pid 1619 (/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed, host 50631) ended for room: 40 of 40 processes, idle 8161 ms
+ikernel: jetsam: pid 1615 (/usr/libexec/fseventsd, host 50486) ended for room: 40 of 40 processes, idle 10306 ms
+ikernel: jetsam: pid 1620 (/System/Library/Frameworks/Contacts.framework/Support/contactsd, host 50708) ended for room: 40 of 40 processes, idle 6790 ms
+ikernel: jetsam: pid 1617 (/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/identityservicesd, host 50527) ended for room: 40 of 40 processes, idle 8173 ms
+ikernel: jetsam: pid 1608 (/usr/libexec/audiomxd, host 50373) ended for room: 40 of 40 processes, idle 9907 ms
+ikernel: jetsam: pid 1621 (/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod, host 50768) ended for room: 40 of 40 processes, idle 6202 ms
+ikernel: jetsam: pid 1607 (/usr/sbin/mDNSResponder, host 50371) ended for room: 40 of 40 processes, idle 4543 ms
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: budget: 2 starts refused, the last one of /usr/libexec/xpcproxy, by launchd
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: budget: 7 starts refused, the last one of /usr/libexec/xpcproxy, by launchd
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: jetsam: pid 1622 (/System/Library/PrivateFrameworks/TCC.framework/Support/tccd, host 50854) ended for room: 40 of 40 processes, idle 4532 ms
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: budget: accountsd was ended 2 times lately: it stays
+ikernel: jetsam: pid 1626 (/System/Library/Frameworks/Accounts.framework/accountsd, host 50944) ended for room: 40 of 40 processes, idle 4986 ms
+ikernel: budget: timed was ended 2 times lately: it stays
+ikernel: jetsam: pid 1627 (/usr/libexec/timed, host 50965) ended for room: 40 of 40 processes, idle 5012 ms
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: budget: 5 starts refused, the last one of /usr/libexec/xpcproxy, by launchd
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: budget: 6 starts refused, the last one of /usr/libexec/xpcproxy, by launchd
+ikernel: budget: geod was ended 2 times lately: it stays
+ikernel: jetsam: pid 1625 (/System/Library/PrivateFrameworks/GeoServices.framework/geod, host 50927) ended for room: 40 of 40 processes, idle 3015 ms
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: budget: 40 of 40: launchd(788/0) healthd(8/7) runningboardd(594/11) configd(594/21) keybagd(594/594) dasd(3/1) SpringBoard(594/31) identityservicesd(4/2) logd_helper(104/1) bluetoothd(4/4) backboardd(594/3) donotdisturbd(4/4) chronod(4/4) containermanagerd(594/58) findmylocated(5/4) nehelper(1/0) biomed(2/1) logd(594/2) notifyd(594/1) usermanagerd(594/56) cfprefsd(594/2) cfprefsd(594/4) fseventsd(4/4) mobileassetd(4/4) liveactivitiesd(4/4) rapportd(5/5) securityd(562/12) appprotectiond(4/4) aonsensed(4/4) syncdefaultsd(4/4) locationd(8/1) containermanagerd_system(4/4) profiled(4/4) usernotificationsd(2/1) searchpartyd(5/5) lsd(594/33) sharingd(4/4) cloudd(4/4) PerfPowerServices(4/3) apsd(4/4)
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: budget: 2 starts refused, the last one of /usr/libexec/xpcproxy, by launchd
+ikernel: no room for another process: 40 of 40, and none may be ended
+ikernel: budget: aonsensed was ended 2 times lately: it stays
+ikernel: jetsam: pid 1633 (/usr/libexec/aonsensed, host 51219) ended for room: 40 of 40 processes, idle 7541 ms
+ikernel: budget: fseventsd was ended 2 times lately: it stays
+ikernel: jetsam: pid 1642 (/usr/libexec/fseventsd, host 51277) ended for room: 40 of 40 processes, idle 8354 ms
