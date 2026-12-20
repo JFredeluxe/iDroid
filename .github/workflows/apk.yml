@@ -28,6 +28,7 @@ name: APK
 
 on:
   push:
+    # standard-mode-apk: a fork's way to build the whole APK, with nothing published for it (see report).
     branches: [main, 'standard-mode-apk']
     tags: ['v*']
     paths-ignore: ['site/**', '**/*.md', '.github/workflows/site.yml', '.github/workflows/issues.yml', '.github/workflows/pr-review.yml', '.github/workflows/docker.yml', '.github/workflows/cache-prune.yml', '.github/ISSUE_TEMPLATE/**', '.github/scripts/**', '.github/prompts/**']
