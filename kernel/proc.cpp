@@ -6,6 +6,7 @@
 #include "bluetooth.h"
 #include "bluetooth_audio.h"
 #include "bsd_aio.h"
+#include "budget.h"
 #include "fileport.h"
 #include "gpu.h"
 #include "home_cores.h"
@@ -73,6 +74,7 @@ bool g_guest_env_all[16];
 int g_nguest_env = 0;
 bool g_sileo_enabled = false;
 bool g_tweaks_enabled = false;
+int g_process_limit = 0;
 const char* g_panel_env = nullptr;
 namespace {
 
@@ -152,6 +154,11 @@ struct Proc {
   bool defer_release;            // teardown began before host death was confirmed
   bool exit_ready;               // on_exit can hand off to a surviving process
   bool exit_reported;             // on_exit ran; host death is confirmed separately by the parent
+  // The process budget (make_room), kept only under --process-limit.
+  int64_t born_ns;                // steady_clock at the reservation of this slot
+  int64_t active_ns;              // when its processor time was last seen to have grown
+  uint64_t cpu_ticks;             // that time, as /proc/PID/stat gives it
+  bool host_gone;                 // its host process is a zombie or collected: it takes no place
   int32_t killed_by;              // who sent the SIGKILL ending it: a guest pid, kKilledByJetsam, 0 none
   int32_t pid;
   int32_t ppid;
@@ -1759,6 +1766,189 @@ int shed_budget(long total_kb, long avail_kb, long swap_total_kb, long swap_free
   return std::clamp(early_appex - limit, 0, 8);
 }
 
+// ---- the process budget (--process-limit, budget.h) ----
+
+namespace {
+
+int64_t steady_ns() {
+  return std::chrono::duration_cast<std::chrono::nanoseconds>(
+             std::chrono::steady_clock::now().time_since_epoch())
+      .count();
+}
+
+struct HostStat {
+  bool running;    // neither collected nor a zombie
+  uint64_t ticks;  // user and system time of all its threads
+};
+
+HostStat host_stat(pid_t host) {
+  char name[48], line[512];
+  snprintf(name, sizeof name, "/proc/%d/stat", host);
+  const int fd = open(name, O_RDONLY | O_CLOEXEC);
+  if (fd < 0) return {errno != ENOENT && errno != ESRCH, 0};  // out of descriptors is not an end
+  const ssize_t n = read(fd, line, sizeof line - 1);
+  const int err = errno;
+  close(fd);
+  if (n <= 0) return {n < 0 && err != ESRCH, 0};
+  line[n] = 0;
+  const char* p = strrchr(line, ')');  // the name before it may hold anything
+  char state = 0;
+  unsigned long long user = 0, system = 0;
+  if (!p || sscanf(p + 1, " %c %*d %*d %*d %*d %*d %*u %*u %*u %*u %*u %llu %llu", &state, &user, &system) != 3)
+    return {true, 0};
+  return {state != 'Z' && state != 'X', user + system};
+}
+
+// The host processes the guest has, under g->lock: one for each slot whose host process was
+// not seen to be gone (a reservation counts from the start) and the open() helpers.
+int places_taken() {
+  int n = 0;
+  for (const auto& p : g->procs)
+    if (p.used && !p.host_gone && !(p.exited && p.host_pid <= 0)) ++n;
+  for (const Helper* h = g->helpers; h; h = h->next)
+    if (h->host > 0) ++n;
+  return n;
+}
+
+// Looks at each process's host process: which are gone, and which have worked since the last
+// look. The files are read without the lock.
+void sample_processes() {
+  struct Look {
+    int slot;
+    int32_t pid, host;
+    HostStat stat;
+  };
+  static thread_local Look looks[kMaxProcs];  // 12 KB: a trap's stack is small
+  int n = 0;
+  {
+    shm::Hold h(g->lock);
+    for (int i = 0; i < kMaxProcs; ++i) {
+      const Proc& p = g->procs[i];
+      if (p.used && !p.host_gone && p.host_pid > 0) looks[n++] = {i, p.pid, p.host_pid, {}};
+    }
+  }
+  for (int i = 0; i < n; ++i) looks[i].stat = host_stat(looks[i].host);
+  const int64_t now = steady_ns();
+  shm::Hold h(g->lock);
+  for (int i = 0; i < n; ++i) {
+    Proc& p = g->procs[looks[i].slot];
+    if (!p.used || p.pid != looks[i].pid || p.host_pid != looks[i].host) continue;
+    if (!looks[i].stat.running) p.host_gone = true;
+    else if (looks[i].stat.ticks > p.cpu_ticks) {
+      p.cpu_ticks = looks[i].stat.ticks;
+      p.active_ns = now;
+    }
+  }
+}
+
+struct Chosen {
+  int32_t pid = 0, host = 0;
+  int64_t idle_ns = 0;
+  char path[256] = {};
+};
+
+// Under g->lock. `dying`: how many places are coming free by themselves.
+bool choose_victim(int64_t now, int64_t min_idle_ns, Chosen* out, int* dying) {
+  static thread_local budget::Candidate c[kMaxProcs];
+  static thread_local int slots[kMaxProcs];
+  int n = 0;
+  *dying = 0;
+  for (int i = 0; i < kMaxProcs; ++i) {
+    const Proc& p = g->procs[i];
+    if (!p.used || p.host_gone || p.pid == 1 || i == g_self) continue;
+    const bool ending = p.exited || p.killed_by != 0;
+    if (ending && p.host_pid > 0) ++*dying;
+    if (p.host_pid <= 0 || p.spawn_pending) continue;  // not a process yet, or its parent's to commit
+    c[n] = {p.path, budget::band_of(p.path, p.task_role == 1 /*TASK_FOREGROUND_APPLICATION*/,
+                                    is_early_shed_appex(p.path)),
+            p.born_ns, p.active_ns, ending};
+    slots[n++] = i;
+  }
+  const int v = budget::pick_victim(c, n, now, min_idle_ns);
+  if (v < 0) return false;
+  const Proc& p = g->procs[slots[v]];
+  out->pid = p.pid;
+  out->host = p.host_pid;
+  out->idle_ns = now - std::max(p.active_ns, p.born_ns);
+  snprintf(out->path, sizeof out->path, "%s", p.path);
+  return true;
+}
+
+bool end_for_room(const Chosen& v, int taken) {
+  if (sigkill_from(v.pid, v.host, kKilledByJetsam) != 0) return false;
+  logf("ikernel: jetsam: pid %d (%s, host %d) ended for room: %d of %d processes, idle %lld ms", v.pid,
+       v.path, v.host, taken, g_process_limit, static_cast<long long>(v.idle_ns / 1000000));
+  return true;
+}
+
+// How long a start waits for a place. launchd's own thread is in here: what it cannot start
+// now it is told so (EAGAIN, as XNU says at its own limit of processes).
+constexpr int64_t kRoomWaitNs = 5'000'000'000;
+
+// Takes g->lock with room for one more host process, ending idle ones until there is. The
+// caller reserves its slot before it lets go of the lock, so two starts never take the same
+// place and the guest never has more than g_process_limit processes. Returns a Darwin errno,
+// and then the lock is not held.
+int lock_with_room() {
+  if (g_process_limit <= 0) {
+    g->lock.lock();
+    return 0;
+  }
+  const int64_t deadline = steady_ns() + kRoomWaitNs;
+  bool sampled = false;
+  for (;;) {
+    g->lock.lock();
+    const int taken = places_taken();
+    if (taken < g_process_limit) return 0;
+    int dying = 0;
+    Chosen victim;
+    const int64_t now = steady_ns();
+    // A look first: one of them may have ended, and idle times are up to a second old.
+    const bool found = sampled && choose_victim(now, 0, &victim, &dying);
+    g->lock.unlock();
+    if (sampled && found && taken - dying >= g_process_limit) end_for_room(victim, taken);
+    if (now >= deadline) {
+      logf("ikernel: no room for another process: %d of %d, and none may be ended", taken, g_process_limit);
+      return d::EAGAIN_;
+    }
+    if (sampled) usleep(2000);
+    sample_processes();
+    sampled = true;
+  }
+}
+
+// Releases the lock lock_with_room took.
+struct Admitted {
+  Admitted() = default;
+  ~Admitted() { g->lock.unlock(); }
+  Admitted(const Admitted&) = delete;
+  Admitted& operator=(const Admitted&) = delete;
+};
+
+// pid 1's look once a second: idle times kept current, and a place or two kept free, so that
+// the next start need not wait for a process to end.
+void keep_room() {
+  if (g_process_limit <= 0) return;
+  constexpr int kSpare = 2;
+  constexpr int64_t kIdleEnoughNs = 15'000'000'000;
+  static std::atomic<int64_t> last_ns{0};
+  const int64_t now = steady_ns();
+  int64_t last = last_ns.load();
+  if (now - last < 1'000'000'000 || !last_ns.compare_exchange_strong(last, now)) return;
+  sample_processes();
+  Chosen victim;
+  int taken, dying = 0;
+  bool found;
+  {
+    shm::Hold h(g->lock);
+    taken = places_taken();
+    found = taken > g_process_limit - kSpare && choose_victim(now, kIdleEnoughNs, &victim, &dying);
+  }
+  if (found && taken - dying > g_process_limit - kSpare) end_for_room(victim, taken);
+}
+
+}  // namespace
+
 namespace {
 
 void shed_under_pressure() {
@@ -2203,7 +2393,10 @@ static bool poll_children(bool* exiting = nullptr) {
       w.send();
     }
   }
-  if (self().pid == 1) shed_under_pressure();
+  if (self().pid == 1) {
+    keep_room();
+    shed_under_pressure();
+  }
   return running;
 }
 
@@ -2485,7 +2678,15 @@ trap::Sys posix_spawn(trap::Ctx& c, const uint64_t* a) {
     }
   } else {
     if (guest_sigchld_autoreap()) reap_auto_reaped_children();
-    shm::Hold h(g->lock);
+    if (int err = lock_with_room()) {
+      for (char** v : {argv, envp}) {
+        if (!v) continue;
+        for (char** s = v; *s; ++s) free(*s);
+        free(v);
+      }
+      return trap::Sys::fail(err);
+    }
+    Admitted admitted;
     pslot = -1;
     for (int k = 0; k < kMaxProcs; ++k)
       if (!g->procs[k].used && !g->procs[k].cleanup_pending) { pslot = k; break; }
@@ -2496,6 +2697,7 @@ trap::Sys posix_spawn(trap::Ctx& c, const uint64_t* a) {
     Proc& p = g->procs[pslot];
     memset(static_cast<void*>(&p), 0, sizeof p);
     p.used = true;
+    p.born_ns = steady_ns();
     p.pid = pid;
     p.ppid = self().pid;
     p.parent_slot = g_self;
@@ -2749,8 +2951,9 @@ trap::Sys fork() {
   int32_t pid;
   int slot, pslot = -1;
   Wakes fork_wakes;
+  if (int err = lock_with_room()) return trap::Sys::fail(err);
   {
-    shm::Hold h(g->lock);
+    Admitted admitted;
     for (int k = 0; k < kMaxProcs; ++k)
       if (!g->procs[k].used && !g->procs[k].cleanup_pending) { pslot = k; break; }
     if (pslot < 0) return trap::Sys::fail(d::EAGAIN_);
@@ -2760,6 +2963,7 @@ trap::Sys fork() {
     Proc& p = g->procs[pslot];
     memset(static_cast<void*>(&p), 0, sizeof p);
     p.used = true;
+    p.born_ns = steady_ns();
     p.pid = pid;
     p.ppid = self().pid;
     p.parent_slot = g_self;

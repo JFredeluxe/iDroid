@@ -17,6 +17,7 @@
 #include "aks.h"
 #include "avc.h"
 #include "battery.h"
+#include "budget.h"
 #include "bluetooth.h"
 #include "bluetooth_audio.h"
 #include "cpu_topo.h"
@@ -65,7 +66,7 @@ void usage() {
           "[--bluetooth-socket PATH] "
           "[--scratch DIR] [--pacga-trap] [--battery-socket PATH] [--torch-socket PATH] [--wifi-socket PATH] "
           "[--gamepad SLOT VID PID FLAGS UUID NAME]... [--keyboard SLOT VID PID FLAGS UUID NAME]... [--mouse SLOT VID PID FLAGS UUID NAME]... "
-          "[--avc-decoder] [--hevc-decoder] [--vp9-decoder] [--av1-decoder] "
+          "[--process-limit N] [--avc-decoder] [--hevc-decoder] [--vp9-decoder] [--av1-decoder] "
           "/guest/program [args...]\n");
   exit(2);
 }
@@ -225,6 +226,12 @@ int main(int argc, char** argv) {
     else if (!strcmp(argv[i], "--gpu-only") && i + 1 < argc) gpu::allow_only(argv[++i]);
     else if (!strcmp(argv[i], "--gpu-not") && i + 1 < argc) gpu::keep_from(argv[++i]);
     else if (!strcmp(argv[i], "--scratch") && i + 1 < argc) scratch = argv[++i];
+    else if (!strcmp(argv[i], "--process-limit") && i + 1 < argc) {
+      // 0 takes back one given before it (ikernel.args comes after the app's own options).
+      const int n = atoi(argv[++i]);
+      if (n != 0 && (n < budget::kMinLimit || n > proc::kMaxProcs)) usage();
+      proc::g_process_limit = n;
+    }
     else if (!strcmp(argv[i], "--sileo")) sileo_enabled = true;
     else if (!strcmp(argv[i], "--tweaks")) proc::g_tweaks_enabled = true;
     else if (!strcmp(argv[i], "--no-qos-nice")) threads::g_qos_nice = false;

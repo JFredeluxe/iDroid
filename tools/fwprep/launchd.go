@@ -570,10 +570,14 @@ func hasAppCryptex(root string) bool {
 }
 
 func launchdPruneStamp(root string) string {
+	stamp := strings.TrimSuffix(launchdPruneVersion, "\n")
 	if !isWatch(root) && !hasAppCryptex(root) {
-		return strings.TrimSuffix(launchdPruneVersion, "\n") + "-noapp\n"
+		stamp += "-noapp"
 	}
-	return launchdPruneVersion
+	if standardMode(root) {
+		stamp += "-standard"
+	}
+	return stamp + "\n"
 }
 
 func jobProgram(job map[string]any) string {
@@ -668,6 +672,9 @@ func pruneLaunchdCache(root string) error {
 	}
 
 	pruneLaunchdDocWith(doc, watch, appCryptex)
+	if standardMode(root) {
+		standardLaunchdDoc(doc)
+	}
 	if jobs, ok := doc["LaunchDaemons"].(map[string]any); origErr == nil && !watch && (!ok || !hasNativeJobs(jobs)) {
 		return fmt.Errorf("launchd.plist.orig has no usable LaunchDaemons after pruning; restore the matching firmware's original and retry")
 	}
@@ -836,8 +843,12 @@ func ownJobsStamp(root string, st os.FileInfo) string {
 	if sys, ok := st.Sys().(*syscall.Stat_t); ok {
 		ino = sys.Ino
 	}
-	return fmt.Sprintf("%s dns=%t loc=%t size=%d mtime=%d ino=%d\n",
+	stamp := fmt.Sprintf("%s dns=%t loc=%t size=%d mtime=%d ino=%d",
 		ownJobsStampVersion, dnsErr == nil, locErr == nil, st.Size(), st.ModTime().UnixNano(), ino)
+	if standardMode(root) {
+		stamp += " standard"
+	}
+	return stamp + "\n"
 }
 
 // ensureOwnJobs puts iDroid's daemons into /System/Library/xpc/launchd.plist where they are
@@ -926,6 +937,9 @@ func ownJobs(root string, lds map[string]any) bool {
 	_, err = os.Stat(filepath.Join(root, "usr/libexec/idroid-location"))
 	if err == nil {
 		job := locationJob()
+		if standardMode(root) {
+			delete(job, "KeepAlive") // it may be ended for room: launchd would start it again at once
+		}
 		changed = changed || !reflect.DeepEqual(lds[locationJobKey], job)
 		lds[locationJobKey] = job
 	} else if os.IsNotExist(err) && lds[locationJobKey] != nil {
@@ -940,8 +954,12 @@ func jobCmd(args []string) (result error) {
 	root := fl.String("root", "", "the root")
 	packages := fl.Bool("packages", false, "register the launch daemons of the rootless bootstrap's packages")
 	islandFill := fl.String("island-fill", "", "yes or no: draw the idle Dynamic Island pill in SpringBoard; empty: leave it")
+	processes := fl.String("processes", "", "standard: the job cache for a boot under ikernel --process-limit; full: without one; empty: leave it")
 	fl.Parse(args)
 	if *root == "" || fl.NArg() != 0 {
+		usage()
+	}
+	if *processes != "" && *processes != "standard" && *processes != "full" {
 		usage()
 	}
 	if *islandFill != "" && *islandFill != "yes" && *islandFill != "no" {
@@ -984,6 +1002,11 @@ func jobCmd(args []string) (result error) {
 			return err
 		}
 		return refreshMacDefaultWallpaper(*root)
+	}
+	if *processes != "" {
+		if err := setStandardMode(*root, *processes == "standard"); err != nil {
+			return err
+		}
 	}
 	// A root prepared by an older fwprep gets this one's daemon lists without a firmware
 	// install. The disabled overrides first, then the cache, which is made again from .orig

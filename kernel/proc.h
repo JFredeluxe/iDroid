@@ -183,6 +183,9 @@ struct MemoryPressure {
 MemoryPressure memory_pressure();
 inline int32_t memorystatus_level() { return memory_pressure().level; }
 bool host_mem_available_bytes(uint64_t* out);
+// The most host processes the guest may have at once (--process-limit), 0 for no limit. Set
+// before the first fork. See budget.h for who makes room for whom.
+extern int g_process_limit;
 // True for core iOS/macOS system daemons that shed_under_pressure() must never kill.
 bool is_protected_daemon(const char* path);
 // True for restartable background widget/poster/wallpaper .appex extensions that may be

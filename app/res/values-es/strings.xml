@@ -394,15 +394,4 @@
     <string name="safemode_body_culprit">SpringBoard falló varias veces con los tweaks activados, así que se desactivaron temporalmente.\n\nTweak sospechoso: %1$s\n\nAbre Sileo para eliminarlo.</string>
     <string name="safemode_body_loaded">SpringBoard falló varias veces con los tweaks activados, así que se desactivaron temporalmente.\n\nTweaks cargados: %1$s\n\nAbre Sileo para eliminar los tweaks incompatibles.</string>
     <string name="safemode_body_unknown">SpringBoard falló varias veces con los tweaks activados, así que se desactivaron temporalmente.\n\nAbre Sileo para eliminar los tweaks instalados recientemente.</string>
-    <string name="settings_privilege">Puente con privilegios (Shizuku / Root)</string>
-    <string name="settings_privilege_help">Método opcional para buscar redes Wi-Fi sin limitaciones y consultar el estado del Wi-Fi con privilegios mediante Shizuku o Root directo. Si está desactivado o no está disponible, se siguen usando las API estándar del SDK de Android.</string>
-    <string name="settings_priv_mode_off">Desactivado (SDK estándar de Android)</string>
-    <string name="settings_priv_mode_auto">Automático (Shizuku o Root directo)</string>
-    <string name="settings_priv_mode_shizuku">Solo Shizuku</string>
-    <string name="settings_priv_mode_root">Solo Root directo</string>
-    <string name="settings_priv_status_off">Desactivado · SDK estándar de Android</string>
-    <string name="settings_priv_status_root">Activo (Root directo)</string>
-    <string name="settings_priv_status_shizuku_root">Activo (Shizuku con root)</string>
-    <string name="settings_priv_status_shizuku_adb">Activo (Shizuku con ADB)</string>
-    <string name="settings_priv_status_waiting">%1$s · Toca para conectar o cambiar de modo</string>
 </resources>

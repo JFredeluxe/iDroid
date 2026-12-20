@@ -446,6 +446,11 @@ final class GuestFiles {
                 command.add("-island-fill");
                 command.add(islandFill);
             }
+            if (Device.current(c) != Device.MAC) {
+                // What launchd keeps alive goes by the mode (Setup.processLimit).
+                command.add("-processes");
+                command.add(Setup.processLimit(c) > 0 ? "standard" : "full");
+            }
             Process p = new ProcessBuilder(command)
                     .redirectErrorStream(true)
                     .redirectOutput(new File(root.getParentFile(), "fwprep-job.log"))

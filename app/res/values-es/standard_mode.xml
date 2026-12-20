@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="standard_item">Modo de procesos</string>
+    <string name="standard_body">iOS se compone de muchos programas pequeños. iDroid ejecuta a la vez solo los que Android permite a una app, cierra los inactivos y los vuelve a iniciar cuando hacen falta. No tienes que cambiar ningún ajuste del sistema.</string>
+    <string name="standard_on">Estándar: hasta %1$d procesos de iOS a la vez</string>
+    <string name="standard_full">Completo: sin límite de procesos de iOS</string>
+    <string name="standard_new">El modo estándar es nuevo. Los widgets y las tareas en segundo plano de iOS pueden detenerse o tardar un momento en volver.</string>
+    <string name="standard_detail">El modo estándar no requiere cambiar los ajustes de Android.\n\nEl modo completo ejecuta todos los servicios de iOS a la vez. Requiere quitar el límite de procesos secundarios de Android, algo que solo se puede hacer desde las opciones para desarrolladores o un ordenador. Elígelo solo si ya lo has hecho: de lo contrario, Android detendrá iOS.\n\nEl cambio se aplica la próxima vez que se inicie iOS.</string>
+    <string name="standard_use">Usar el modo estándar</string>
+    <string name="standard_use_full">Usar el modo completo</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="standard_item">プロセスモード</string>
+    <string name="standard_body">iOS は多数の小さなプログラムで動いています。iDroid は Android がアプリに許す数の範囲で同時に実行し、待機中のものを終了して、必要になると再び起動します。システム設定を変更する必要はありません。</string>
+    <string name="standard_on">標準：iOS のプロセスは同時に最大 %1$d 個</string>
+    <string name="standard_full">フル：iOS のプロセス数に制限なし</string>
+    <string name="standard_new">標準モードは新しい機能です。iOS のウィジェットやバックグラウンド処理が一時停止したり、復帰に少し時間がかかったりすることがあります。</string>
+    <string name="standard_detail">標準モードでは Android の設定を変更する必要はありません。\n\nフルモードではすべての iOS サービスを同時に実行します。Android の子プロセス数の制限を解除しておく必要があり、これは開発者向けオプションまたはパソコンでのみ行えます。解除済みの場合にだけ選択してください。そうでないと Android が iOS を停止します。\n\n変更は次回の iOS 起動時に適用されます。</string>
+    <string name="standard_use">標準モードを使う</string>
+    <string name="standard_use_full">フルモードを使う</string>
+</resources>

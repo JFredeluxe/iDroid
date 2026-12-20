@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="standard_item">處理程序模式</string>
+    <string name="standard_body">iOS 由許多小程式組成。iDroid 同時執行的數量不超過 Android 對應用程式的限制，會關閉閒置的程式，並在需要時重新啟動。你不必更改任何系統設定。</string>
+    <string name="standard_on">標準：最多同時執行 %1$d 個 iOS 處理程序</string>
+    <string name="standard_full">完整：不限制 iOS 處理程序數量</string>
+    <string name="standard_new">標準模式是新功能。iOS 中的小工具和背景工作可能會暫停，或需要片刻才能恢復。</string>
+    <string name="standard_detail">標準模式不必更改 Android 設定。\n\n完整模式會同時執行所有 iOS 服務，需要先解除 Android 的子處理程序限制，而這只能透過開發人員選項或電腦完成。僅在你已解除限制時選擇，否則 Android 會終止 iOS。\n\n變更會在下次啟動 iOS 時生效。</string>
+    <string name="standard_use">使用標準模式</string>
+    <string name="standard_use_full">使用完整模式</string>
+</resources>

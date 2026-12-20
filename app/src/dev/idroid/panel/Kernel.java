@@ -291,6 +291,13 @@ final class Kernel {
             cmd.add("--system-env");
             cmd.add("CA_DISABLE_ASYNCHRONOUS=1");
         }
+        // Standard mode: iOS within the child processes Android allows. Not for a program of
+        // ikernel.run, which is a test's.
+        int processes = program.isEmpty() ? Setup.processLimit(c) : 0;
+        if (processes > 0) {
+            cmd.add("--process-limit");
+            cmd.add(String.valueOf(processes));
+        }
         if (customSerial != null) {
             cmd.add("--serial");
             cmd.add(customSerial);

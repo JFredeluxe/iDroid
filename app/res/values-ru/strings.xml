@@ -387,15 +387,4 @@
     <string name="running_channel">Работа системы</string>
     <string name="running_title">iOS работает</string>
     <string name="running_text">Продолжает работать в фоне, чтобы уведомления и таймеры не прерывались.</string>
-    <string name="settings_privilege">Мост с расширенными правами (Shizuku / root)</string>
-    <string name="settings_privilege_help">Shizuku или прямой root-доступ позволяют сканировать сети Wi-Fi без ограничения частоты и получать расширенные сведения о состоянии Wi-Fi. Если мост отключён или недоступен, стандартные API Android SDK продолжают работать.</string>
-    <string name="settings_priv_mode_off">Выкл. (стандартный Android SDK)</string>
-    <string name="settings_priv_mode_auto">Авто (Shizuku или прямой root-доступ)</string>
-    <string name="settings_priv_mode_shizuku">Только Shizuku</string>
-    <string name="settings_priv_mode_root">Только прямой root-доступ</string>
-    <string name="settings_priv_status_off">Отключён · стандартный Android SDK</string>
-    <string name="settings_priv_status_root">Активен (прямой root-доступ)</string>
-    <string name="settings_priv_status_shizuku_root">Активен (Shizuku с правами root)</string>
-    <string name="settings_priv_status_shizuku_adb">Активен (Shizuku через ADB)</string>
-    <string name="settings_priv_status_waiting">%1$s · Нажмите, чтобы подключиться или сменить режим</string>
 </resources>

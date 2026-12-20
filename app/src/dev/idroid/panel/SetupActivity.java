@@ -131,7 +131,7 @@ public final class SetupActivity extends Activity {
         else if (DownloadService.cleaning())
             step = getIntent().getBooleanExtra(FIRMWARE_STEP, false) ? Step.FIRMWARE : Step.DEVICE;
         else if (DownloadService.running() || getIntent().getBooleanExtra(FIRMWARE_STEP, false)) step = Step.FIRMWARE;
-        else if (Kernel.hasFirmware(this) && Setup.phantom(this) == Setup.Phantom.ON) step = Step.BACKGROUND;
+        else if (Kernel.hasFirmware(this) && Setup.limitBlocks(this)) step = Step.BACKGROUND;
         else if (bootRefused()) step = Step.GPU;
         else if (Setup.needsMacGuide(this)) step = Step.FIRST_BOOT;
         UpdateCheck.onLaunch(this);  // a newer release on GitHub: offered in a dialog
@@ -620,10 +620,36 @@ public final class SetupActivity extends Activity {
 
     private void background() {
         title.setText(words(getText(R.string.background_title)));
-        text(body, getString(R.string.background_body), 16, WHITE);
-
         Setup.Phantom p = Setup.phantom(this);
         shownPhantom = p;
+        boolean mac = Device.current(this) == Device.MAC;
+        text(body, getString(mac ? R.string.background_body : R.string.standard_body), 16, WHITE);
+        if (mac) macProcessLimit(p);
+        else item(R.string.standard_item, Setup.processMode(this), GREEN);
+        if (Setup.processLimit(this) > 0) text(body, getString(R.string.standard_new), 14, GREY);
+
+        boolean battery = Setup.batteryUnrestricted(this);
+        item(R.string.battery_item, getString(battery ? R.string.battery_off : R.string.battery_on), battery ? GREEN : AMBER);
+        if (!battery)
+            button(body, getString(R.string.battery_allow), v -> {
+                try {
+                    startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                            Uri.parse("package:" + getPackageName())));
+                } catch (RuntimeException e) {
+                    open(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+                }
+            });
+        String vendor = Build.MANUFACTURER.toLowerCase(Locale.ROOT);
+        for (String m : new String[] {"xiaomi", "redmi", "huawei", "honor", "oppo", "vivo", "realme", "oneplus", "meizu"})
+            if (vendor.contains(m)) {
+                text(body, getString(R.string.vendor_hint), 13, GREY);
+                break;
+            }
+        next.setEnabled(!Setup.limitBlocks(this));
+    }
+
+    /** macOS is more processes than Android allows an app: the limit has to be lifted first. */
+    private void macProcessLimit(Setup.Phantom p) {
         switch (p) {
             case NONE: item(R.string.phantom_item, getString(R.string.phantom_not_needed), GREEN); break;
             case OFF: item(R.string.phantom_item, getString(R.string.phantom_off), GREEN); break;
@@ -659,31 +685,12 @@ public final class SetupActivity extends Activity {
                 copy.setText(R.string.phantom_copied);
             });
             button(row, getString(R.string.phantom_did_adb), v -> {
-                Setup.phantomLiftedWithAdb(this);
+                Setup.phantomLiftedWithAdb(this, true);
                 render();
             });
             body.addView(row);
             text(body, getString(R.string.phantom_adb_note), 13, GREY);
         }
-
-        boolean battery = Setup.batteryUnrestricted(this);
-        item(R.string.battery_item, getString(battery ? R.string.battery_off : R.string.battery_on), battery ? GREEN : AMBER);
-        if (!battery)
-            button(body, getString(R.string.battery_allow), v -> {
-                try {
-                    startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-                            Uri.parse("package:" + getPackageName())));
-                } catch (RuntimeException e) {
-                    open(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
-                }
-            });
-        String vendor = Build.MANUFACTURER.toLowerCase(Locale.ROOT);
-        for (String m : new String[] {"xiaomi", "redmi", "huawei", "honor", "oppo", "vivo", "realme", "oneplus", "meizu"})
-            if (vendor.contains(m)) {
-                text(body, getString(R.string.vendor_hint), 13, GREY);
-                break;
-            }
-        next.setEnabled(p != Setup.Phantom.ON);
     }
 
     /** What the firmware step looks like, other than its numbers: rebuilt when this changes. */

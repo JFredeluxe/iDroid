@@ -394,15 +394,4 @@
     <string name="safemode_body_culprit">Tweak\'ler etkinken SpringBoard art arda çöktüğü için tweak\'ler geçici olarak devre dışı bırakıldı.\n\nŞüphelenilen tweak: %1$s\n\nBu tweak\'i kaldırmak için Sileo\'yu açın.</string>
     <string name="safemode_body_loaded">Tweak\'ler etkinken SpringBoard art arda çöktüğü için tweak\'ler geçici olarak devre dışı bırakıldı.\n\nYüklü tweak\'ler: %1$s\n\nUyumsuz tweak\'leri kaldırmak için Sileo\'yu açın.</string>
     <string name="safemode_body_unknown">Tweak\'ler etkinken SpringBoard art arda çöktüğü için tweak\'ler geçici olarak devre dışı bırakıldı.\n\nYakın zamanda yüklenen tweak\'leri kaldırmak için Sileo\'yu açın.</string>
-    <string name="settings_privilege">Ayrıcalıklı köprü (Shizuku / Root)</string>
-    <string name="settings_privilege_help">Shizuku veya Doğrudan Root üzerinden kısıtlanmamış Wi-Fi taraması ve ayrıcalıklı Wi-Fi durum sorguları için isteğe bağlı arka uç. Kapalıyken veya kullanılamadığında standart Android SDK API\'leri etkin kalır.</string>
-    <string name="settings_priv_mode_off">Kapalı (standart Android SDK)</string>
-    <string name="settings_priv_mode_auto">Otomatik (Shizuku veya Doğrudan Root)</string>
-    <string name="settings_priv_mode_shizuku">Yalnızca Shizuku</string>
-    <string name="settings_priv_mode_root">Yalnızca Doğrudan Root</string>
-    <string name="settings_priv_status_off">Kapalı · Standart Android SDK</string>
-    <string name="settings_priv_status_root">Etkin (Doğrudan Root)</string>
-    <string name="settings_priv_status_shizuku_root">Etkin (Shizuku Root)</string>
-    <string name="settings_priv_status_shizuku_adb">Etkin (Shizuku ADB)</string>
-    <string name="settings_priv_status_waiting">%1$s · Bağlanmak veya modu değiştirmek için dokunun</string>
 </resources>

@@ -100,10 +100,6 @@ final class WifiLink {
     }
 
     static synchronized void start(Context c) {
-        // The privileged Wi-Fi backend is an iOS feature; Mac keeps the standard Android
-        // APIs and the location-permission path so switching guests does not silently
-        // activate a backend the Mac settings cannot inspect.
-        if (Device.current(c).ios()) HostPrivilege.onWifiLinkStarted(c);
         if (instance == null) instance = new WifiLink(c.getApplicationContext());
         instance.begin();
     }
@@ -123,7 +119,6 @@ final class WifiLink {
 
     static synchronized void stop() {
         if (instance != null) instance.shutdown();
-        HostPrivilege.onWifiLinkStopped();
     }
 
     /** Nudges the link to re-send when Android's default IPv4 route changes (e.g. VPN or cellular). */
@@ -421,10 +416,6 @@ final class WifiLink {
 
     @SuppressWarnings("deprecation")
     private WifiInfo currentWifiInfo(NetworkCapabilities caps) {
-        if (useHostPrivilege()) {
-            WifiInfo priv = HostPrivilege.getPrivilegedConnectionInfo();
-            if (priv != null) return priv;
-        }
         WifiInfo fromCaps = null;
         if (Build.VERSION.SDK_INT >= 29 && caps != null) {
             TransportInfo ti = caps.getTransportInfo();
@@ -643,16 +634,13 @@ final class WifiLink {
 
     @SuppressWarnings("deprecation")
     private void publishScans() {
-        List<ScanResult> raw = useHostPrivilege()
-                ? HostPrivilege.getPrivilegedWifiScanResults() : null;
-        if (raw == null) {
-            WifiManager wm = app.getSystemService(WifiManager.class);
-            if (wm != null) {
-                try {
-                    raw = wm.getScanResults();
-                } catch (SecurityException ignored) {
-                    raw = null;
-                }
+        List<ScanResult> raw = null;
+        WifiManager wm = app.getSystemService(WifiManager.class);
+        if (wm != null) {
+            try {
+                raw = wm.getScanResults();
+            } catch (SecurityException ignored) {
+                // no location permission: iOS sees the connected network only
             }
         }
 
@@ -722,22 +710,17 @@ final class WifiLink {
         b.getInt(); // arg
 
         if (op == CMD_SCAN) {
-            boolean startedScan = useHostPrivilege() && HostPrivilege.startWifiScan();
-            if (!startedScan) {
-                WifiManager wm = app.getSystemService(WifiManager.class);
-                if (wm != null) {
-                    try {
-                        wm.startScan();
-                    } catch (SecurityException ignored) {
-                    }
+            // Android allows an app in front four scans in two minutes. A refused one answers
+            // with the results of the last scan, its own or another app's.
+            WifiManager wm = app.getSystemService(WifiManager.class);
+            if (wm != null) {
+                try {
+                    wm.startScan();
+                } catch (SecurityException ignored) {
                 }
             }
             publishScansIfStarted();
         }
-    }
-
-    private boolean useHostPrivilege() {
-        return Device.current(app).ios() && HostPrivilege.isAvailable();
     }
 
     private static void readFully(InputStream in, byte[] buf) throws IOException {

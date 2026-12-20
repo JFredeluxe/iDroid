@@ -7,18 +7,11 @@ import android.content.Context;
 import android.content.res.Resources;
 
 /**
- * Gives the application context the language chosen in Settings (AppLanguage) and starts the
- * optional privilege backend listener without blocking startup.
+ * Gives the application context the language chosen in Settings (AppLanguage).
  */
 public final class IdroidApp extends Application {
     private volatile String localizedTag = "";
     private volatile Context localized;
-
-    @Override
-    public void onCreate() {
-        super.onCreate();
-        HostPrivilege.init(this);
-    }
 
     @Override
     public Resources getResources() {

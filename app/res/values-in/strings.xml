@@ -395,15 +395,4 @@
     <string name="safemode_body_culprit">SpringBoard mengalami crash berulang kali saat tweak aktif, sehingga tweak dinonaktifkan sementara.\n\nTweak yang diduga menyebabkan masalah: %1$s\n\nBuka Sileo untuk menghapus tweak ini.</string>
     <string name="safemode_body_loaded">SpringBoard mengalami crash berulang kali saat tweak aktif, sehingga tweak dinonaktifkan sementara.\n\nTweak yang dimuat: %1$s\n\nBuka Sileo untuk menghapus tweak yang tidak kompatibel.</string>
     <string name="safemode_body_unknown">SpringBoard mengalami crash berulang kali saat tweak aktif, sehingga tweak dinonaktifkan sementara.\n\nBuka Sileo untuk menghapus tweak yang baru diinstal.</string>
-    <string name="settings_privilege">Jembatan hak istimewa (Shizuku / Root)</string>
-    <string name="settings_privilege_help">Backend opsional untuk pemindaian Wi-Fi tanpa batas frekuensi dan kueri status Wi-Fi dengan hak istimewa melalui Shizuku atau Direct Root. API SDK Android standar tetap dipakai jika opsi ini nonaktif atau tidak tersedia.</string>
-    <string name="settings_priv_mode_off">Nonaktif (SDK Android standar)</string>
-    <string name="settings_priv_mode_auto">Otomatis (Shizuku atau Direct Root)</string>
-    <string name="settings_priv_mode_shizuku">Hanya Shizuku</string>
-    <string name="settings_priv_mode_root">Hanya Direct Root</string>
-    <string name="settings_priv_status_off">Nonaktif · SDK Android standar</string>
-    <string name="settings_priv_status_root">Aktif (Direct Root)</string>
-    <string name="settings_priv_status_shizuku_root">Aktif (Shizuku Root)</string>
-    <string name="settings_priv_status_shizuku_adb">Aktif (Shizuku ADB)</string>
-    <string name="settings_priv_status_waiting">%1$s · Ketuk untuk menghubungkan atau mengubah mode</string>
 </resources>

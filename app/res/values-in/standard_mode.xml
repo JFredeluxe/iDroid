@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="standard_item">Mode proses</string>
+    <string name="standard_body">iOS terdiri dari banyak program kecil. iDroid hanya menjalankan sebanyak yang diizinkan Android untuk sebuah aplikasi, menutup yang sedang tidak dipakai, dan memulainya lagi saat dibutuhkan. Anda tidak perlu mengubah pengaturan sistem apa pun.</string>
+    <string name="standard_on">Standar: hingga %1$d proses iOS sekaligus</string>
+    <string name="standard_full">Penuh: tanpa batas proses iOS</string>
+    <string name="standard_new">Mode standar masih baru. Widget dan tugas latar belakang di iOS mungkin berhenti sementara atau perlu waktu sejenak untuk kembali.</string>
+    <string name="standard_detail">Mode standar tidak memerlukan perubahan pengaturan Android.\n\nMode penuh menjalankan semua layanan iOS sekaligus. Batas proses turunan Android harus dicabut terlebih dahulu, yang hanya bisa dilakukan lewat Opsi developer atau komputer. Pilih hanya jika Anda sudah melakukannya: jika tidak, Android akan menghentikan iOS.\n\nPerubahan berlaku saat iOS dimulai berikutnya.</string>
+    <string name="standard_use">Gunakan mode standar</string>
+    <string name="standard_use_full">Gunakan mode penuh</string>
+</resources>

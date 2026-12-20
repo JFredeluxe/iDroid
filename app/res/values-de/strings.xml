@@ -398,15 +398,4 @@
     <string name="safemode_body_culprit">SpringBoard ist mit aktivierten Tweaks wiederholt abgestürzt, daher wurden die Tweaks vorübergehend deaktiviert.\n\nVerdächtiger Tweak: %1$s\n\nÖffne Sileo, um diesen Tweak zu entfernen.</string>
     <string name="safemode_body_loaded">SpringBoard ist mit aktivierten Tweaks wiederholt abgestürzt, daher wurden die Tweaks vorübergehend deaktiviert.\n\nGeladene Tweaks: %1$s\n\nÖffne Sileo, um unverträgliche Tweaks zu entfernen.</string>
     <string name="safemode_body_unknown">SpringBoard ist mit aktivierten Tweaks wiederholt abgestürzt, daher wurden die Tweaks vorübergehend deaktiviert.\n\nÖffne Sileo, um kürzlich installierte Tweaks zu entfernen.</string>
-    <string name="settings_privilege">Privilegierte Brücke (Shizuku / Root)</string>
-    <string name="settings_privilege_help">Optionales Backend für ungedrosseltes WLAN-Scannen und privilegierte WLAN-Statusabfragen über Shizuku oder Direct Root. Standard-Android-SDK-APIs bleiben aktiv, wenn es aus oder nicht verfügbar ist.</string>
-    <string name="settings_priv_mode_off">Aus (Standard-Android-SDK)</string>
-    <string name="settings_priv_mode_auto">Auto (Shizuku oder Direct Root)</string>
-    <string name="settings_priv_mode_shizuku">Nur Shizuku</string>
-    <string name="settings_priv_mode_root">Nur Direct Root</string>
-    <string name="settings_priv_status_off">Aus · Standard-Android-SDK</string>
-    <string name="settings_priv_status_root">Aktiv (Direct Root)</string>
-    <string name="settings_priv_status_shizuku_root">Aktiv (Shizuku Root)</string>
-    <string name="settings_priv_status_shizuku_adb">Aktiv (Shizuku ADB)</string>
-    <string name="settings_priv_status_waiting">%1$s · Tippen zum Verbinden oder Modus wechseln</string>
 </resources>

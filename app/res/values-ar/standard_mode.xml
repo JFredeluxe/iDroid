@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="standard_item">وضع العمليات</string>
+    <string name="standard_body">يتكوّن iOS من برامج صغيرة كثيرة. يشغّل iDroid في الوقت نفسه العدد الذي يسمح به Android للتطبيق فقط، ويغلق الخامل منها ثم يعيد تشغيله عند الحاجة. لا يلزمك تغيير أي إعداد في النظام.</string>
+    <string name="standard_on">قياسي: حتى %1$d من عمليات iOS في الوقت نفسه</string>
+    <string name="standard_full">كامل: بلا حد لعمليات iOS</string>
+    <string name="standard_new">الوضع القياسي جديد. قد تتوقف الأدوات ومهام الخلفية في iOS مؤقتًا أو تستغرق لحظة لتعود.</string>
+    <string name="standard_detail">لا يتطلب الوضع القياسي أي تغيير في إعدادات Android.\n\nيشغّل الوضع الكامل كل خدمات iOS في الوقت نفسه. ويتطلب رفع حد العمليات الفرعية في Android، ولا يمكن ذلك إلا من خيارات المطورين أو باستخدام كمبيوتر. اختره فقط إذا كنت قد فعلت ذلك، وإلا فسيوقف Android نظام iOS.\n\nيسري التغيير عند بدء iOS في المرة القادمة.</string>
+    <string name="standard_use">استخدام الوضع القياسي</string>
+    <string name="standard_use_full">استخدام الوضع الكامل</string>
+</resources>

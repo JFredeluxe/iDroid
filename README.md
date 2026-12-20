@@ -109,14 +109,26 @@ The in-app setup guide checks your device automatically. See
    **Settings → About and updates → Beta builds** to be offered them in the app.
 2. Follow the first-run setup guide:
    - **Check device:** checks processor, kernel, memory, storage, and GPU.
-   - **Allow processes:** lifts Android's child-process ("phantom process") limit
-     (Developer options on Android 13+, ADB on Android 12) and allows background running.
+   - **Keep it running:** allows background running. No Developer options, ADB, Shizuku or
+     root: see [Standard mode](#standard-mode-experimental).
    - **Get firmware:** downloads the required firmware (~11 GB, resumable) from Apple's
      servers, or lets you pick a local IPSW file already on your phone.
    - **Prepare:** unpacks and prepares the firmware on the phone (about two minutes).
 3. **Boot iOS.** The first boot takes a few minutes at the Apple logo, like setting up a
    newly restored iPhone. Later boots take under a minute and go straight to the Home Screen
    (there is no lock screen, and the side button does not lock).
+
+### Standard mode (experimental)
+
+Android 12 and later end an app's child processes beyond 32, and iOS is about 210. Where that
+limit is on, iDroid runs at most 24 iOS processes at once: it closes idle services and iOS
+starts them again when they are needed. Nothing has to be turned on for it.
+
+This is new and **has not been confirmed on a phone yet**. Expect a slower boot, and widgets,
+background apps and background tasks that come and go. Full mode, with every service running,
+still needs Android's limit lifted in Developer options or with ADB; macOS always does. See
+[docs/standard-mode.md](docs/standard-mode.md) for how it works, what is tested and what Android
+does not allow.
 
 ### External keyboards
 
@@ -205,6 +217,7 @@ Want to build iDroid from source, inspect how it works, or contribute?
 
 | Document | Contents |
 | --- | --- |
+| [docs/standard-mode.md](docs/standard-mode.md) | Running without Developer options: design, feature matrix, test results, remaining limits |
 | [docs/building.md](docs/building.md) | Building from source, deploying from a computer, and host-side firmware setup |
 | [docs/development.md](docs/development.md) | Running tests, `ikernel` options, remote panel/audio tools, and debugging |
 | [docs/architecture.md](docs/architecture.md) | System internals, Android app details, host links, and repository layout |

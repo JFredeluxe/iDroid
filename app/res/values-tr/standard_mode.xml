@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="standard_item">İşlem modu</string>
+    <string name="standard_body">iOS çok sayıda küçük programdan oluşur. iDroid, Android’in bir uygulamaya izin verdiği kadarını aynı anda çalıştırır, boşta olanları kapatır ve gerektiğinde yeniden başlatır. Hiçbir sistem ayarını değiştirmeniz gerekmez.</string>
+    <string name="standard_on">Standart: aynı anda en fazla %1$d iOS işlemi</string>
+    <string name="standard_full">Tam: iOS işlemlerinde sınır yok</string>
+    <string name="standard_new">Standart mod yenidir. iOS’teki araç takımları ve arka plan görevleri duraklayabilir veya geri gelmesi biraz sürebilir.</string>
+    <string name="standard_detail">Standart mod için Android ayarlarını değiştirmek gerekmez.\n\nTam mod tüm iOS hizmetlerini aynı anda çalıştırır. Bunun için Android’in alt işlem sınırının kaldırılmış olması gerekir; bu yalnızca Geliştirici seçenekleri veya bir bilgisayarla yapılabilir. Yalnızca bunu yaptıysanız seçin: aksi halde Android, iOS’i durdurur.\n\nDeğişiklik, iOS bir sonraki başlatıldığında geçerli olur.</string>
+    <string name="standard_use">Standart modu kullan</string>
+    <string name="standard_use_full">Tam modu kullan</string>
+</resources>

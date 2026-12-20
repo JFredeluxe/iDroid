@@ -77,7 +77,11 @@ What `scripts/demo.sh` does:
 - On every run, regenerates the IOKit registry from `work/fw/dt/d27ap.dtree` and brings Data
   volume preparation (`fwprep data`) up to date.
 - Lifts Android's child-process ("phantom process") limit with `device_config` (this is a
-  device-wide setting and persists).
+  device-wide setting and persists). Without it the app boots in
+  [standard mode](standard-mode.md).
+
+`IDROID_RELEASE=1 scripts/build-apk.sh` makes an APK that is not debuggable. `run-as`, and so
+`scripts/demo.sh`, does not work with it.
 
 Marker files in the app's `files/` directory (useful during development):
 

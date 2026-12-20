@@ -1,0 +1,150 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Standard mode (docs/standard-mode.md): iOS within the child processes Android allows an app.
+#
+# `boot` starts the whole system under ikernel --process-limit on an arm64 runner and asks for
+# the Home Screen, then once more without the limit, which tells a fault of the mode from one of
+# the runner. It makes the firmware itself, from Apple's servers, as test.yml's guest job does,
+# and keeps nothing of it: the artifact is ikernel's log alone.
+#
+# `apk` builds what Linux can: without the parts only Xcode builds (apk.yml's ios job), so no
+# sound, no IPA installer and no Metal in iOS. It is for the emulator below, not for a phone.
+# The emulator is stock, not rooted, with Developer options off; adb only drives it. It has no
+# arm64 processor for iOS, so what is tested there is the app: that it installs, opens its guide
+# and survives having its permissions taken away.
+name: Standard mode
+
+on:
+  push:
+    branches: ['standard-mode**']
+    paths-ignore: ['site/**', '**/*.md']
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Processes at once
+        default: '24'
+
+concurrency:
+  group: standard-mode-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NDK_VERSION: 29.0.14206865
+  IPSW_URL: https://updates.cdn-apple.com/2026FallFCS/c88fcdd7-5c0b-4f57-81f3-42fc081327fc/iPhone14,7_27.2.1_24B156_Restore.ipsw
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: tools/fwprep/go.mod
+          cache-dependency-path: tools/fwprep/go.sum
+      - name: Toolchains
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          NDK="$ANDROID_HOME/ndk/$NDK_VERSION"
+          [ -d "$NDK" ] || yes | "$SDKMANAGER" "ndk;$NDK_VERSION" >/dev/null
+          echo "ANDROID_NDK=$NDK" >> "$GITHUB_ENV"
+          [ -f "$ANDROID_HOME/platforms/android-37.0/android.jar" ] || yes | "$SDKMANAGER" "platforms;android-37.0" >/dev/null
+          command -v ninja >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ninja-build; }
+      - name: Firmware preparation's tests
+        working-directory: tools/fwprep
+        env:
+          IDROID_KERNEL_DIR: ${{ github.workspace }}/kernel
+        run: ./with-apfs.sh test ./...
+      - name: ikernel and host tests
+        run: |
+          scripts/build.sh
+          scripts/test-host.sh build
+      - name: APK (without Xcode's parts)
+        run: IDROID_RELEASE=1 scripts/build-apk.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ikernel
+          path: |
+            build/android/ikernel
+            build/host/budgettest
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk-without-ios-parts
+          path: build/apk/idroid.apk
+          if-no-files-found: error
+
+  boot:
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    env:
+      IDROID_LOCAL_DIR: ${{ github.workspace }}/work/local
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: tools/fwprep/go.mod
+          cache-dependency-path: tools/fwprep/go.sum
+      - uses: actions/download-artifact@v8
+        with:
+          name: ikernel
+          path: build
+      - name: The ceiling, on real processes
+        run: |
+          chmod 755 build/android/ikernel build/host/budgettest
+          build/host/budgettest
+      - name: Firmware
+        run: |
+          set -o pipefail
+          mkdir -p "$IDROID_LOCAL_DIR"
+          scripts/build-fwprep.sh host
+          command -v aria2c >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q aria2; }
+          aria2c -x 8 -s 8 -k 16M --file-allocation=none --max-tries=5 --retry-wait=3 \
+            --console-log-level=warn --summary-interval=0 -d "$IDROID_LOCAL_DIR" -o fw.ipsw "$IPSW_URL"
+          build/host/fwprep install -local-ipsw -firmware "$IDROID_LOCAL_DIR/firmware" \
+            -root "$IDROID_LOCAL_DIR/root" -ikernel "$PWD/build/android/ikernel" \
+            < "$IDROID_LOCAL_DIR/fw.ipsw" 2>&1 | grep -v '^progress ' | tail -40
+          rm -f "$IDROID_LOCAL_DIR/fw.ipsw"
+      - name: Boot in standard mode
+        id: standard
+        run: LOG="$RUNNER_TEMP/standard.log" scripts/test-standard-mode.sh "${{ inputs.limit || '24' }}" 1500
+      - name: Boot without the limit, to compare
+        if: always() && steps.standard.outcome != 'skipped'
+        run: LOG="$RUNNER_TEMP/full.log" scripts/test-standard-mode.sh 0 1500
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: boot-logs
+          path: ${{ runner.temp }}/*.log
+
+  app:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [31, 34, 35]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk-without-ios-parts
+          path: build/apk
+      - name: Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          IMAGE="system-images;android-${{ matrix.api }};google_apis;x86_64"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$IMAGE" emulator platform-tools >/dev/null
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n t -k "$IMAGE" -d pixel_6
+          nohup "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+      - name: Install, open, take permissions away
+        run: PATH="$ANDROID_HOME/platform-tools:$PATH" tests/android/smoke.sh build/apk/idroid.apk

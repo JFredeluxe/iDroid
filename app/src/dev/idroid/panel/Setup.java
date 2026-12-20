@@ -72,7 +72,7 @@ final class Setup {
         if (!Kernel.hasFirmware(c)) return true;
         if (new File(Kernel.home(c), "setup-by-script").exists()) return false;
         if (needsMacGuide(c)) return true;
-        return !prefs(c).getBoolean(DONE, false) || phantom(c) == Phantom.ON;
+        return !prefs(c).getBoolean(DONE, false) || limitBlocks(c);
     }
 
     static void markDone(Context c) {
@@ -251,8 +251,39 @@ final class Setup {
         return v == null || v.isEmpty() || Boolean.parseBoolean(v);
     }
 
-    static void phantomLiftedWithAdb(Context c) {
-        prefs(c).edit().putBoolean(PHANTOM_ADB, true).apply();
+    static void phantomLiftedWithAdb(Context c, boolean lifted) {
+        prefs(c).edit().putBoolean(PHANTOM_ADB, lifted).apply();
+    }
+
+    /**
+     * Standard mode's most processes of iOS at once (ikernel --process-limit). Android ends the
+     * oldest child processes beyond 32, over all apps together, and iOS's oldest is launchd.
+     * The eight left are for the GPU's host and its compiler, the short-lived helpers of
+     * ikernel and fwprep, and other apps' child processes, which this app cannot count.
+     */
+    static final int STANDARD_PROCESSES = 24;
+
+    /** The limit for the next boot, or 0 where iOS may have as many processes as it likes. */
+    static int processLimit(Context c) {
+        return limitsProcesses(c) && phantom(c) == Phantom.ON ? STANDARD_PROCESSES : 0;
+    }
+
+    /**
+     * Whether standard mode is there at all: macOS's desktop session alone is more processes
+     * than Android allows, so a Mac still needs the limit lifted.
+     */
+    static boolean limitsProcesses(Context c) {
+        return Build.VERSION.SDK_INT >= 31 && Device.current(c) != Device.MAC;
+    }
+
+    /** Whether Android's limit keeps this device from starting (a Mac only). */
+    static boolean limitBlocks(Context c) {
+        return Device.current(c) == Device.MAC && phantom(c) == Phantom.ON;
+    }
+
+    static String processMode(Context c) {
+        int limit = processLimit(c);
+        return limit > 0 ? c.getString(R.string.standard_on, limit) : c.getString(R.string.standard_full);
     }
 
     /** What the user runs on a computer to lift the limit (scripts/demo.sh does the same). */

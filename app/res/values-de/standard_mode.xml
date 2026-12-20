@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="standard_item">Prozessmodus</string>
+    <string name="standard_body">iOS besteht aus vielen kleinen Programmen. iDroid führt gleichzeitig nur so viele aus, wie Android einer App erlaubt, beendet untätige und startet sie wieder, wenn sie gebraucht werden. Du musst keine Systemeinstellung ändern.</string>
+    <string name="standard_on">Standard: bis zu %1$d iOS-Prozesse gleichzeitig</string>
+    <string name="standard_full">Voll: keine Begrenzung der iOS-Prozesse</string>
+    <string name="standard_new">Der Standardmodus ist neu. Widgets und Hintergrundaufgaben in iOS können pausieren oder brauchen einen Moment, bis sie zurück sind.</string>
+    <string name="standard_detail">Der Standardmodus kommt ohne Änderung der Android-Einstellungen aus.\n\nDer volle Modus führt alle iOS-Dienste gleichzeitig aus. Dafür muss Androids Grenze für untergeordnete Prozesse aufgehoben sein, was nur über die Entwickleroptionen oder einen Computer geht. Wähle ihn nur, wenn du das getan hast: Sonst beendet Android iOS.\n\nEine Änderung gilt ab dem nächsten Start von iOS.</string>
+    <string name="standard_use">Standardmodus verwenden</string>
+    <string name="standard_use_full">Vollen Modus verwenden</string>
+</resources>

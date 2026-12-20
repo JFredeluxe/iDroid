@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="standard_item">Process mode</string>
+    <string name="standard_body">iOS is many small programs. iDroid runs as many at once as Android allows an app, closes idle ones and starts them again when they are needed. You do not have to change any system setting.</string>
+    <string name="standard_on">Standard: up to %1$d iOS processes at once</string>
+    <string name="standard_full">Full: no limit on iOS processes</string>
+    <string name="standard_new">Standard mode is new. Widgets and background tasks in iOS may pause or take a moment to come back.</string>
+    <string name="standard_detail">Standard mode needs no change to Android’s settings.\n\nFull mode runs every iOS service at once. It needs Android’s child process limit lifted, which only Developer options or a computer can do. Choose it only if you have done that: otherwise Android stops iOS.\n\nA change applies the next time iOS starts.</string>
+    <string name="standard_use">Use standard mode</string>
+    <string name="standard_use_full">Use full mode</string>
+</resources>

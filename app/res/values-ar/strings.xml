@@ -394,15 +394,4 @@
     <string name="safemode_body_culprit">تعطّل SpringBoard مرارًا مع تفعيل التعديلات، لذا عُطّلت التعديلات مؤقتًا.\n\nالتعديل المشتبه به: %1$s\n\nافتح Sileo لإزالة هذا التعديل.</string>
     <string name="safemode_body_loaded">تعطّل SpringBoard مرارًا مع تفعيل التعديلات، لذا عُطّلت التعديلات مؤقتًا.\n\nالتعديلات المحمَّلة: %1$s\n\nافتح Sileo لإزالة التعديلات غير المتوافقة.</string>
     <string name="safemode_body_unknown">تعطّل SpringBoard مرارًا مع تفعيل التعديلات، لذا عُطّلت التعديلات مؤقتًا.\n\nافتح Sileo لإزالة التعديلات المثبَّتة مؤخرًا.</string>
-    <string name="settings_privilege">جسر الصلاحيات (Shizuku / Root)</string>
-    <string name="settings_privilege_help">واجهة خلفية اختيارية لفحص Wi-Fi دون قيود ولاستعلامات حالة Wi-Fi المميزة عبر Shizuku أو Root المباشر. تظل واجهات Android SDK القياسية فعالة عند إيقافها أو عدم توفرها.</string>
-    <string name="settings_priv_mode_off">متوقف (Android SDK القياسي)</string>
-    <string name="settings_priv_mode_auto">تلقائي (Shizuku أو Root المباشر)</string>
-    <string name="settings_priv_mode_shizuku">Shizuku فقط</string>
-    <string name="settings_priv_mode_root">Root المباشر فقط</string>
-    <string name="settings_priv_status_off">متوقف · Android SDK القياسي</string>
-    <string name="settings_priv_status_root">نشط (Root المباشر)</string>
-    <string name="settings_priv_status_shizuku_root">نشط (Shizuku Root)</string>
-    <string name="settings_priv_status_shizuku_adb">نشط (Shizuku ADB)</string>
-    <string name="settings_priv_status_waiting">%1$s · انقر للاتصال أو لتغيير الوضع</string>
 </resources>

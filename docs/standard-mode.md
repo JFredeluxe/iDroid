@@ -1,0 +1,130 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+# Standard mode
+
+iOS without Developer options, USB or wireless debugging, ADB, Shizuku or root: what each of
+them was for, what stands in its place, and what Android still does not allow.
+
+> **State: experimental.** The process ceiling is tested on real processes. Whether iOS reaches
+> the Home Screen under it, and how well it runs there, has not been confirmed yet on a phone
+> or on the CI runner. See [What is tested](#what-is-tested).
+
+## Why iDroid needed Developer options
+
+One reason: the number of processes. Each iOS process is a Linux process that `ikernel` forks,
+and a booted system has about 210. Android 12 and later look for processes an app forked itself
+("phantom processes"), count them **over all apps together**, and end those beyond 32, the
+oldest first. The oldest is `launchd`, so the first process too many ends iOS.
+
+The count cannot be raised by an app. Only `device_config` (ADB), or a switch in Developer
+options on Android 13 or 14 and later, turns it off. There is no permission for it.
+
+## What standard mode does
+
+It stays within the limit instead of lifting it.
+
+1. **A ceiling in the kernel.** `ikernel --process-limit 24`. Every start of a guest process,
+   `posix_spawn` or `fork`, first needs a place (`lock_with_room`, `kernel/proc.cpp`). With none
+   free, an idle process is ended, the start waits until it is gone, and takes the place under
+   the same lock. The guest never has more, not for a moment. If nothing may be ended within
+   five seconds the start fails with `EAGAIN`, as it does on XNU at its own limit.
+2. **A choice like jetsam's** (`kernel/budget.h`). iOS ends idle processes itself when memory
+   is short, and its daemons are made for it: `launchd` keeps their Mach services and starts
+   them again when somebody asks. The longest idle goes, weighed by what it costs: widgets, then
+   extensions, on-demand daemons, background apps, shared services. The essential processes
+   (`is_essential`) and the app in front never go. Nor does anything younger than two seconds.
+3. **Jobs that stay ended** (`fwprep job -processes standard`). `launchd` restarts a `KeepAlive`
+   job at once, whether or not anybody asked, which would take the next place, and so on without
+   end. Only the essential jobs keep `KeepAlive`. A test holds the two lists together.
+
+24 and not 32: the GPU's host, its shader compiler, short-lived helpers and other apps' child
+processes (Termux, for instance) count too, and an app cannot see how many there are.
+
+The app picks the mode at each boot (`Setup.processLimit`): standard where Android's limit is
+on, full where Android says that it is off or the user says so under **Settings → Feedback and
+diagnostics → Process mode**. `--process-limit` in `ikernel.args` overrides it, 0 for none.
+
+### What was not done, and why
+
+- **Hiding processes from Android** (another cgroup, children of an app zygote, which the count
+  passes over). That is evading a limit of the platform's, not working within it.
+- **Each iOS process in an Android service process of its own.** Android counts those as app
+  processes, so this is the supported way to have more than 32. `ikernel` relies on `fork` for
+  its shared memory, descriptors and address space, and would have to be rebuilt around
+  processes it does not create; each would also carry an Android runtime. It is the way to go if
+  24 turn out too few.
+
+## Replaced dependencies
+
+| Dependency | What it was for | Now |
+| --- | --- | --- |
+| Developer options, *Disable child process restrictions* | More than 32 processes | Standard mode. Optional, for full mode |
+| ADB, `device_config max_phantom_processes` | The same on Android 12 and 13 | Standard mode. Optional, for full mode |
+| USB debugging | Only for the ADB commands above | Not needed |
+| Shizuku (4 libraries, a provider, a permission) | Wi-Fi scans without Android's throttling | `WifiManager` with the location permission |
+| Root (`su`, `app_process` server) | The same | The same |
+| Hidden framework stubs (`app/hidden-api`) | Compiling the two above | Removed |
+
+Still there: `HiddenApiBypass`, for two cosmetic things with no public API, the colour of Night
+Shift and True Tone (`ColorTransform`) and RichTap motors (`RichTapHaptics`). It needs no setting
+or permission, gives no privilege, and where it fails the app goes on without the effect.
+
+## Features
+
+"Expected" is what the design should give; none of that column has been seen on a phone yet.
+
+| Feature | Full mode | Standard mode, expected |
+| --- | --- | --- |
+| Boot, Home Screen, touch, sound, GPU | Yes | Yes. Slower boot: more starts than places |
+| The app in front | Yes | Yes, never ended for room |
+| Apps in the background | Kept while memory lasts | Often ended; they start afresh |
+| Widgets, Live Activities, posters | Yes | Come and go, may show old content |
+| Safari and apps with web views | Yes | Yes. Background tabs reload |
+| Background downloads, sync, notifications from iOS apps | Yes | Unreliable |
+| Location | Yes | May stop until the next start of iOS, once its daemon was ended |
+| Wi-Fi list in iOS | As Android's scans | The same: four scans in two minutes |
+| iPad | Yes | As the iPhone, with less tried |
+| Apple Watch | Yes | Not looked at, beyond keeping its Home Screen |
+| macOS | Yes | No: needs full mode, and the guide says so |
+| macOS on a computer's screen | With scrcpy, which needs ADB | The same |
+| Android 8 to 11 | No such limit: always full | Not used |
+
+## What Android does not allow
+
+- More than 32 forked processes over all apps without Developer options or ADB. If another app
+  forks many, Android may still end iOS, and iDroid cannot see it coming.
+- Wi-Fi scans at any rate an app likes, or the names of networks without location permission.
+- Running in the background without a notification. Some makers stop apps all the same; the
+  guide links to the battery setting.
+- Processor, kernel, memory and GPU requirements are as before
+  ([KNOWN-ISSUES.md](../KNOWN-ISSUES.md#what-a-device-needs)): no setting was ever involved.
+
+## What is tested
+
+| Test | Where | Result |
+| --- | --- | --- |
+| Choice of the process to end (`tests/host/budgettest.cpp`) | arm64 under QEMU | Passed |
+| Ceiling: 80 starts by 4 processes at once, limit 24, counted from outside | arm64 under QEMU | Passed: 24 at the most, every start served |
+| The same with the ceiling off by one, which has to fail | arm64 under QEMU | Failed, as it should |
+| Only essential processes left: `EAGAIN` | arm64 under QEMU | Passed |
+| `locktest`, `procsignaltest`, `coalitionpolicytest` | arm64 under QEMU | Passed |
+| `proclifecycle` | arm64 under QEMU | Fails in the same place without the change: not judged here |
+| `ikernel` builds | GCC 13, arm64 | Passed |
+| Job profile (`tools/fwprep/standard_test.go`) | Go 1.24, on its own | Passed |
+| All of `fwprep`'s tests | | Not run yet |
+| App's Java | Type-checked against API 23 | No error that `main` does not have too |
+| Translations | `check-translations.py` | Passed. Not read by native speakers |
+| APK built | | Not yet |
+| iOS booted under the ceiling (`scripts/test-standard-mode.sh`) | | **Not yet** |
+| App on stock emulators, Android 12, 14 and 15 (`tests/android/smoke.sh`) | | Not yet |
+| A phone with Developer options off | | **Not yet** |
+
+The [Standard mode workflow](../.github/workflows/standard-mode.yml) runs every "not yet" above
+but the last. On an arm64 Linux machine with the firmware in `work/local/root`:
+
+```sh
+scripts/test-standard-mode.sh 24    # Home Screen, and never more than the limit
+scripts/test-standard-mode.sh 0     # without the limit, to compare
+```
+
+On a phone, `ikernel.log` names each process ended for room. If one comes back again and again,
+either the limit is too low or it belongs in the essential list.

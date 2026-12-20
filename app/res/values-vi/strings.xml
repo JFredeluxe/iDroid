@@ -397,15 +397,4 @@
     <string name="safemode_body_culprit">SpringBoard bị lỗi liên tục khi bật tweak nên tweak đã tạm thời bị vô hiệu hóa.\n\nTweak nghi gây lỗi: %1$s\n\nMở Sileo để gỡ tweak này.</string>
     <string name="safemode_body_loaded">SpringBoard bị lỗi liên tục khi bật tweak nên tweak đã tạm thời bị vô hiệu hóa.\n\nCác tweak đã nạp: %1$s\n\nMở Sileo để gỡ tweak không tương thích.</string>
     <string name="safemode_body_unknown">SpringBoard bị lỗi liên tục khi bật tweak nên tweak đã tạm thời bị vô hiệu hóa.\n\nMở Sileo để gỡ các tweak mới cài gần đây.</string>
-    <string name="settings_privilege">Cầu nối đặc quyền (Shizuku / Root)</string>
-    <string name="settings_privilege_help">Backend tùy chọn giúp quét Wi-Fi không bị giới hạn và truy vấn trạng thái Wi-Fi đặc quyền qua Shizuku hoặc Root trực tiếp. Các API Android SDK chuẩn vẫn hoạt động khi tắt hoặc không khả dụng.</string>
-    <string name="settings_priv_mode_off">Tắt (Android SDK chuẩn)</string>
-    <string name="settings_priv_mode_auto">Tự động (Shizuku hoặc Root trực tiếp)</string>
-    <string name="settings_priv_mode_shizuku">Chỉ Shizuku</string>
-    <string name="settings_priv_mode_root">Chỉ Root trực tiếp</string>
-    <string name="settings_priv_status_off">Tắt · Android SDK chuẩn</string>
-    <string name="settings_priv_status_root">Đang hoạt động (Root trực tiếp)</string>
-    <string name="settings_priv_status_shizuku_root">Đang hoạt động (Shizuku Root)</string>
-    <string name="settings_priv_status_shizuku_adb">Đang hoạt động (Shizuku ADB)</string>
-    <string name="settings_priv_status_waiting">%1$s · Chạm để kết nối hoặc đổi chế độ</string>
 </resources>

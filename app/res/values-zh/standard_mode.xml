@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="standard_item">进程模式</string>
+    <string name="standard_body">iOS 由许多小程序组成。iDroid 同时运行的数量不超过 Android 对应用的限制，会关闭空闲的程序，并在需要时重新启动。你无需更改任何系统设置。</string>
+    <string name="standard_on">标准：最多同时运行 %1$d 个 iOS 进程</string>
+    <string name="standard_full">完整：不限制 iOS 进程数量</string>
+    <string name="standard_new">标准模式是新功能。iOS 中的小组件和后台任务可能会暂停，或需要片刻才能恢复。</string>
+    <string name="standard_detail">标准模式无需更改 Android 设置。\n\n完整模式会同时运行所有 iOS 服务，需要先解除 Android 的子进程限制，而这只能通过开发者选项或电脑完成。仅在你已解除限制时选择，否则 Android 会终止 iOS。\n\n更改将在下次启动 iOS 时生效。</string>
+    <string name="standard_use">使用标准模式</string>
+    <string name="standard_use_full">使用完整模式</string>
+</resources>

@@ -117,15 +117,9 @@ public final class SettingsActivity extends Activity {
         }
     }
 
-    private final HostPrivilege.Listener privilegeListener = tier ->
-            runOnUiThread(() -> {
-                if (!isFinishing() && !isDestroyed() && page == Page.MAIN) render();
-            });
-
     @Override protected void onStart() {
         super.onStart();
         diagnostics.resume();
-        HostPrivilege.addListener(privilegeListener);
         if (Device.current(this) == Device.MAC) {
             if (displayManager == null) displayManager = getSystemService(DisplayManager.class);
             if (displayManager != null) {
@@ -164,7 +158,6 @@ public final class SettingsActivity extends Activity {
     }
 
     @Override protected void onStop() {
-        HostPrivilege.removeListener(privilegeListener);
         diagnostics.pause();
         if (displayManager != null) displayManager.unregisterDisplayListener(desktopDisplayListener);
         if (panelPrefs != null) panelPrefs.unregisterOnSharedPreferenceChangeListener(panelPrefListener);
@@ -1099,9 +1092,6 @@ public final class SettingsActivity extends Activity {
                         R.drawable.ic_ui_home_hardware, blue);
             }
             if (ios) {
-                indexSetting(R.string.settings_privilege,
-                        "privilege shizuku root adb 权限 提权", Page.HARDWARE,
-                        R.drawable.ic_ui_home_hardware, blue);
                 indexSetting(R.string.location_access,
                         "location gps permission 位置 定位 权限", Page.HARDWARE,
                         R.drawable.ic_ui_home_hardware, blue);
@@ -1641,11 +1631,6 @@ public final class SettingsActivity extends Activity {
                         button.post(this::render);
                     });
         }
-        if (Device.current(this).ios()) {
-            LinearLayout priv = group(null);
-            ui.row(priv, getString(R.string.settings_privilege), privilegeStatusText(),
-                    R.string.settings_privilege_help, v -> choosePrivilegeMode());
-        }
         g = group(null);
         if (current.ios())
             locationDetail = row(g, getString(R.string.location_access), getString(locationSummary()),
@@ -1679,6 +1664,8 @@ public final class SettingsActivity extends Activity {
             row(g, getString(R.string.net_check), getString(R.string.net_check_detail),
                     v -> NetworkCheck.show(this, current));
         row(g, getString(R.string.diag_title), null, v -> diagnostics.show(this));
+        if (Setup.limitsProcesses(this))
+            row(g, getString(R.string.standard_item), Setup.processMode(this), v -> chooseProcessMode());
         row(g, getString(R.string.exit_title), getString(R.string.exit_detail), v -> ExitReport.preview(this));
         if (Device.current(this).ios())
             row(g, getString(R.string.crashes_title), getString(R.string.crashes_detail), v -> showCrashes());
@@ -1701,48 +1688,23 @@ public final class SettingsActivity extends Activity {
         });
     }
 
-    private String privilegeModeLabel(HostPrivilege.Mode mode) {
-        switch (mode) {
-            case OFF: return getString(R.string.settings_priv_mode_off);
-            case SHIZUKU: return getString(R.string.settings_priv_mode_shizuku);
-            case ROOT: return getString(R.string.settings_priv_mode_root);
-            default: return getString(R.string.settings_priv_mode_auto);
+    /**
+     * Standard mode needs nothing of the user's. Full mode is for who lifted Android's limit
+     * with ADB, which the app cannot see: where Android tells, the choice is made by itself.
+     */
+    private void chooseProcessMode() {
+        boolean standard = Setup.processLimit(this) > 0;
+        Dialogs.Builder dialog = Dialogs.builder(this).setTitle(R.string.standard_item)
+                .setMessage(R.string.standard_detail);
+        if (Setup.phantom(this) == Setup.Phantom.OFF) {  // Android says so itself: nothing to choose
+            dialog.setPositiveButton(android.R.string.ok, null).show();
+            return;
         }
-    }
-
-    private String privilegeStatusText() {
-        HostPrivilege.Mode mode = HostPrivilege.getMode(this);
-        if (mode == HostPrivilege.Mode.OFF) return getString(R.string.settings_priv_status_off);
-        switch (HostPrivilege.activeTier()) {
-            case DIRECT_ROOT:
-                return getString(R.string.settings_priv_status_root);
-            case SHIZUKU_ROOT:
-                return getString(R.string.settings_priv_status_shizuku_root);
-            case SHIZUKU_ADB:
-                return getString(R.string.settings_priv_status_shizuku_adb);
-            default:
-                return getString(R.string.settings_priv_status_waiting, privilegeModeLabel(mode));
-        }
-    }
-
-    private void choosePrivilegeMode() {
-        HostPrivilege.Mode[] modes = {
-                HostPrivilege.Mode.OFF,
-                HostPrivilege.Mode.AUTO,
-                HostPrivilege.Mode.SHIZUKU,
-                HostPrivilege.Mode.ROOT
-        };
-        String[] labels = new String[modes.length];
-        HostPrivilege.Mode cur = HostPrivilege.getMode(this);
-        int selected = 1;
-        for (int i = 0; i < modes.length; i++) {
-            labels[i] = privilegeModeLabel(modes[i]);
-            if (modes[i] == cur) selected = i;
-        }
-        ui.choose(getString(R.string.settings_privilege), labels, selected, which -> {
-            HostPrivilege.setMode(this, modes[which], true);
-            render();
-        });
+        dialog.setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(standard ? R.string.standard_use_full : R.string.standard_use, (d, which) -> {
+                    Setup.phantomLiftedWithAdb(this, standard);
+                    render();
+                }).show();
     }
 
     /** Inline three-way theme control: System, Light, Dark. */

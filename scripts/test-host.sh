@@ -17,6 +17,7 @@ sh tests/host/triagelogtest.sh
 PREBUILT_TESTS="
   bluetoothaudiotest
   bluetoothtest
+  budgettest
   credtest
   deviceidtest
   gpuperftest
@@ -46,6 +47,7 @@ HOST_TESTS="
   fdtest
   proclifecycle
   procsignaltest
+  budgettest
   waittest
   rlimittest
   socktest
@@ -201,6 +203,15 @@ if [ -x "$CXX" ]; then
   link_test locktest       tests/host/locktest.cpp "$OBJ/commpage.o" "$OBJ/shm.o" "$OBJ/counter.o" "$OBJ/bsd_lock.o" "$OBJ/proc.o" "$OBJ/darwin.o"
   link_test proclifecycle  -Wl,--wrap=waitid -Wl,--wrap=waitpid -Wl,--wrap=wait4 tests/host/proclifecycle.cpp "$OBJ/fileport.o" "$OBJ/kevent.o" "$OBJ/commpage.o" "$OBJ/shm.o" "$OBJ/counter.o" "$OBJ/darwin.o" "$OBJ/log.o" "$OBJ/sysv_sem.o"
   link_test procsignaltest -Wl,--wrap=kill tests/host/procsignaltest.cpp "$OBJ/shm.o" "$OBJ/counter.o" "$OBJ/darwin.o" "$OBJ/log.o"
+  # The process budget runs the kernel's own fork(), which prepares every other part of it.
+  WHOLE="kernel/entry.S"
+  for src in kernel/*.cpp; do
+    k="$(basename "$src" .cpp)"
+    case "$k" in main|proc) continue ;; esac
+    if [ -f "$OBJ/$k.o" ]; then WHOLE="$WHOLE $OBJ/$k.o"; else WHOLE="$WHOLE $src"; fi
+  done
+  # shellcheck disable=SC2086
+  link_test budgettest     tests/host/budgettest.cpp $WHOLE
   link_test waittest       tests/host/waittest.cpp "$OBJ/shm.o" "$OBJ/counter.o"
   link_test rlimittest     tests/host/rlimittest.cpp "$OBJ/rlimit.o"
   link_test semtest        tests/host/semtest.cpp "$OBJ/sem.o" "$OBJ/shm.o"

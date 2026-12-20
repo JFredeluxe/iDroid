@@ -63,6 +63,14 @@ Still open in v0.5 and on `main`:
   edge of the screen, or the Back button. A swipe an iOS app takes from the right edge itself
   (Safari's forward) does not reach it for that.
 
+## Standard mode
+
+Without Android's child process limit lifted, iDroid runs at most 24 iOS processes at once
+([docs/standard-mode.md](docs/standard-mode.md)). Idle widgets, extensions, daemons and
+background apps are ended to make room and start again when asked for. This is experimental. If
+iOS does not reach the Home Screen, share the logs: they name each process that was ended. macOS
+does not run in this mode.
+
 ## How long it takes
 
 On the test phone (Adreno 840), preparing the firmware takes about two minutes after the download,

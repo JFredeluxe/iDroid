@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="standard_item">Chế độ tiến trình</string>
+    <string name="standard_body">iOS gồm nhiều chương trình nhỏ. iDroid chỉ chạy cùng lúc số lượng mà Android cho phép một ứng dụng, đóng những chương trình đang rảnh và khởi động lại khi cần. Bạn không phải thay đổi cài đặt hệ thống nào.</string>
+    <string name="standard_on">Tiêu chuẩn: tối đa %1$d tiến trình iOS cùng lúc</string>
+    <string name="standard_full">Đầy đủ: không giới hạn tiến trình iOS</string>
+    <string name="standard_new">Chế độ tiêu chuẩn còn mới. Tiện ích và tác vụ nền trong iOS có thể tạm dừng hoặc mất một lúc mới hoạt động lại.</string>
+    <string name="standard_detail">Chế độ tiêu chuẩn không cần thay đổi cài đặt Android.\n\nChế độ đầy đủ chạy mọi dịch vụ iOS cùng lúc. Chế độ này cần gỡ bỏ giới hạn tiến trình con của Android, việc chỉ làm được qua Tùy chọn cho nhà phát triển hoặc máy tính. Chỉ chọn nếu bạn đã làm việc đó: nếu không, Android sẽ dừng iOS.\n\nThay đổi có hiệu lực vào lần khởi động iOS tiếp theo.</string>
+    <string name="standard_use">Dùng chế độ tiêu chuẩn</string>
+    <string name="standard_use_full">Dùng chế độ đầy đủ</string>
+</resources>
