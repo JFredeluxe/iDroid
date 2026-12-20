@@ -126,5 +126,21 @@ scripts/test-standard-mode.sh 24    # Home Screen, and never more than the limit
 scripts/test-standard-mode.sh 0     # without the limit, to compare
 ```
 
+### The APK
+
+The workflow above builds the app, `ikernel` and `fwprep`, which is all a Linux runner does without
+a Mac. It leaves out what only Xcode's SDKs build: the speaker's driver, the IPA installer, the DNS
+bridge, the location daemon and the Metal bundles (`apk.yml`, job `ios`, on a runner labelled
+`xcode-27`). Such an APK installs and opens, and is what the emulator test uses, but iOS in it has
+no sound, no network bridge and no hardware rendering. A fork has no `xcode-27` runner, so the
+complete APK is built one of two ways:
+
+- On a Mac with Xcode 27.2, run the `scripts/build-*.sh` scripts of
+  [building.md](building.md), then `IDROID_RELEASE=1 scripts/build-apk.sh`.
+- Or register that Mac as a self-hosted runner with the label `xcode-27` and run `apk.yml` from the
+  Actions page, choosing the branch `standard-mode`.
+
+A build you hand on carries a name, icon and package ID of its own ([TRADEMARKS.md](../TRADEMARKS.md)).
+
 On a phone, `ikernel.log` names each process ended for room. If one comes back again and again,
 either the limit is too low or it belongs in the essential list.
