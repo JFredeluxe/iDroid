@@ -1,0 +1,109 @@
+crw-rw---- 1 root kvm 10, 232 Dec 20 05:22 /dev/kvm
+crw-rw-rw- 1 root kvm 10, 232 Dec 20 05:30 /dev/kvm
+yes: standard output: Broken pipe
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
+Auto-selecting single ABI x86_64
+Available Android Virtual Devices:
+    Name: t
+  Device: pixel_6 (Google)
+    Path: /home/runner/.android/avd/t.avd
+  Target: Google APIs (Google Inc.)
+          Based on: Android 12.0 ("S") Tag/ABI: google_apis/x86_64
+  Sdcard: 512 MB
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+x86_64,arm64-v8a
+ok      installs
+ok      is not debuggable
+ok      a fresh install opens
+ok      the setup guide is in front
+ok      nothing asks for developer tools
+ok      opens with every permission
+ok      opens with every permission taken away
+ok      opens after an update
+done
+== emulator.log (tail)
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+INFO         | Boot completed in 68923 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+ERROR        | Failed to find ColorBuffer: 129
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 168
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 250
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 263
+ERROR        | Failed to bind to texture: invalid color buffer.
+== logcat (app and crashes)
+12-20 05:32:51.001   533   595 I ActivityManager: Killing 3550:dev.idroid.panel/u0a145 (adj 0): permissions revoked
+12-20 05:32:51.002   533   595 W ActivityTaskManager: Force removing ActivityRecord{aa6018f u0 dev.idroid.panel/.SetupActivity t14}: app died, no saved state
+12-20 05:32:51.249   533  1287 I WindowManager: WIN DEATH: Window{c216c77 u0 dev.idroid.panel/dev.idroid.panel.SetupActivity}
+12-20 05:32:51.249   533  1287 W InputManager-JNI: Input channel object 'c216c77 dev.idroid.panel/dev.idroid.panel.SetupActivity (client)' was disposed without first being removed with the input manager!
+12-20 05:32:51.250   533  3373 I WindowManager: WIN DEATH: Window{85486d0 u0 dev.idroid.panel/dev.idroid.panel.SetupActivity}
+12-20 05:32:51.250   533  3373 W InputManager-JNI: Input channel object '85486d0 dev.idroid.panel/dev.idroid.panel.SetupActivity (client)' was disposed without first being removed with the input manager!
+12-20 05:32:51.335   533  2437 V ActivityManager: Got obituary of 3550:dev.idroid.panel
+12-20 05:32:52.494   533  2239 I ActivityManager: Force stopping dev.idroid.panel appid=10145 user=0: from pid 4161
+12-20 05:32:52.530   533  2440 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=dev.idroid.panel/.MainActivity} from uid 2000
+12-20 05:32:52.534   801   847 D StartingSurfaceDrawer: addSplashScreen dev.idroid.panel theme=7f090005 task=15 suggestType=3
+12-20 05:32:52.544   533   577 I ActivityManager: Start proc 4171:dev.idroid.panel/u0a145 for pre-top-activity {dev.idroid.panel/dev.idroid.panel.MainActivity}
+12-20 05:32:52.813  4171  4171 V GraphicsEnvironment: ANGLE Developer option for 'dev.idroid.panel' set to: 'default'
+12-20 05:32:52.876   533  2435 I ActivityTaskManager: START u0 {cmp=dev.idroid.panel/.SetupActivity} from uid 10145
+12-20 05:32:53.882   533   565 W system_server: Failed to determine oat file name for dex location /data/app/~~A1Fc82TbxTPt1WQUFFJr-w==/dev.idroid.panel-slyruA22696OOPHauWV6lg==/base.apk: Dalvik cache directory does not exist
+12-20 05:32:53.882   533   565 I ActivityTaskManager: Displayed dev.idroid.panel/.SetupActivity: +1s290ms
+12-20 05:32:54.411   533  2439 W InputManager-JNI: Input channel object 'de8c34d Splash Screen dev.idroid.panel (client)' was disposed without first being removed with the input manager!
+12-20 05:33:02.864   533   576 I ActivityManager: Force stopping dev.idroid.panel appid=10145 user=-1: installPackageLI
+12-20 05:33:02.864   533   576 I ActivityManager: Killing 4171:dev.idroid.panel/u0a145 (adj 0): stop dev.idroid.panel due to installPackageLI
+12-20 05:33:02.870   533   576 W ActivityTaskManager: Force removing ActivityRecord{c8dec2d u0 dev.idroid.panel/.SetupActivity t15 f}}: app died, no saved state
+12-20 05:33:02.870   533   597 I PackageManager: Update package dev.idroid.panel code path from /data/app/~~A1Fc82TbxTPt1WQUFFJr-w==/dev.idroid.panel-slyruA22696OOPHauWV6lg== to /data/app/~~OQauJhoce3LrOYJeY7V3gA==/dev.idroid.panel-ixl6kSZeyVk49ZOctafntA==; Retain data and using new
+12-20 05:33:03.104   533   597 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~OQauJhoce3LrOYJeY7V3gA==/dev.idroid.panel-ixl6kSZeyVk49ZOctafntA==/base.apk pkg=dev.idroid.panel isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~OQauJhoce3LrOYJeY7V3gA==/dev.idroid.panel-ixl6kSZeyVk49ZOctafntA==/oat classLoaderContext=PCL[]{}
+12-20 05:33:03.105   469   558 V installd: DexInv: --- BEGIN '/data/app/~~OQauJhoce3LrOYJeY7V3gA==/dev.idroid.panel-ixl6kSZeyVk49ZOctafntA==/base.apk' ---
+12-20 05:33:03.105   469   558 V installd: Running /apex/com.android.art/bin/dex2oat64 in=base.apk out=/data/app/~~OQauJhoce3LrOYJeY7V3gA==/dev.idroid.panel-ixl6kSZeyVk49ZOctafntA==/oat/x86_64/base.odex
+12-20 05:33:03.120   533   846 I WindowManager: WIN DEATH: Window{a9ce574 u0 dev.idroid.panel/dev.idroid.panel.SetupActivity}
+12-20 05:33:03.120   533   849 V ActivityManager: Got obituary of 4171:dev.idroid.panel
+12-20 05:33:03.120   533   846 W InputManager-JNI: Input channel object 'a9ce574 dev.idroid.panel/dev.idroid.panel.SetupActivity (client)' was disposed without first being removed with the input manager!
+12-20 05:33:03.121   533  1084 I WindowManager: WIN DEATH: Window{385608c u0 dev.idroid.panel/dev.idroid.panel.SetupActivity}
+12-20 05:33:03.121   533  1084 W InputManager-JNI: Input channel object '385608c dev.idroid.panel/dev.idroid.panel.SetupActivity (client)' was disposed without first being removed with the input manager!
+12-20 05:33:03.136  4356  4356 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=8 --zip-location=base.apk --oat-fd=9 --oat-location=/data/app/~~OQauJhoce3LrOYJeY7V3gA==/dev.idroid.panel-ixl6kSZeyVk49ZOctafntA==/oat/x86_64/base.odex --input-vdex-fd=-1 --output-vdex-fd=10 --swap-fd=11 --classpath-dir=/data/app/~~OQauJhoce3LrOYJeY7V3gA==/dev.idroid.panel-ixl6kSZeyVk49ZOctafntA== --class-loader-context=PCL[]{} --compact-dex-level=none --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m
+12-20 05:33:03.136  4356  4356 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --input-vdex-fd=-1 --output-vdex-fd=10 --classpath-dir=/data/app/~~OQauJhoce3LrOYJeY7V3gA==/dev.idroid.panel-ixl6kSZeyVk49ZOctafntA== --class-loader-context=PCL[]{} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+12-20 05:33:03.724  4356  4360 W dex2oat64: Verification of void dev.idroid.panel.GuestQuickActions.show() took 103.870ms (4139.77 bytecodes/s) (10240B approximate peak alloc)
+12-20 05:33:03.895   469   558 V installd: DexInv: --- END '/data/app/~~OQauJhoce3LrOYJeY7V3gA==/dev.idroid.panel-ixl6kSZeyVk49ZOctafntA==/base.apk' (success) ---
+12-20 05:33:03.940   533   597 I ActivityManager: Force stopping dev.idroid.panel appid=10145 user=0: pkg removed
+12-20 05:33:03.951   533   533 I Telecom : CarModeTracker: Package dev.idroid.panel is not tracked.: SSH.oR@ALE
+12-20 05:33:03.962  1556  1556 I MediaProvider: Invalidating LocalCallingIdentity cache for package dev.idroid.panel. Reason: package android.intent.action.PACKAGE_REMOVED
+12-20 05:33:03.964  1556  1556 I MediaProvider: Invalidating LocalCallingIdentity cache for package dev.idroid.panel. Reason: package android.intent.action.PACKAGE_ADDED
+12-20 05:33:03.971  1574  1574 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.idroid.panel flg=0x4000010 (has extras) }
+12-20 05:33:03.977   787   787 D MediaPlayerList: Name of package changed: dev.idroid.panel
+12-20 05:33:03.980   533   565 D CompanionDeviceManagerService: onPackageModified(packageName = dev.idroid.panel)
+12-20 05:33:03.987  1574  1574 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:dev.idroid.panel flg=0x4000010 (has extras) }
+12-20 05:33:03.991  1574  1574 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:dev.idroid.panel flg=0x4000010 (has extras) }
+12-20 05:33:03.992   533  1084 I ActivityManager: Force stopping dev.idroid.panel appid=10145 user=0: from pid 4365
+12-20 05:33:04.055   945   945 D ImsResolver: maybeAddedImsService, packageName: dev.idroid.panel
+12-20 05:33:04.099   533   846 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=dev.idroid.panel/.MainActivity} from uid 2000
+12-20 05:33:04.118   801   847 D StartingSurfaceDrawer: addSplashScreen dev.idroid.panel theme=7f090005 task=16 suggestType=3
+12-20 05:33:04.232   533   577 I ActivityManager: Start proc 4398:dev.idroid.panel/u0a145 for pre-top-activity {dev.idroid.panel/dev.idroid.panel.MainActivity}
+12-20 05:33:04.485  1087  4404 I FontLog : Package dev.idroid.panel has no metadata [CONTEXT service_id=132 ]
+12-20 05:33:04.701  4398  4398 V GraphicsEnvironment: ANGLE Developer option for 'dev.idroid.panel' set to: 'default'
+12-20 05:33:04.798   533  2239 I ActivityTaskManager: START u0 {cmp=dev.idroid.panel/.SetupActivity} from uid 10145
+12-20 05:33:05.063  1197  4311 W SQLiteLog: (28) double-quoted string literal: "dev.idroid.panel"
+12-20 05:33:05.398   533   565 W system_server: Failed to determine oat file name for dex location /data/app/~~OQauJhoce3LrOYJeY7V3gA==/dev.idroid.panel-ixl6kSZeyVk49ZOctafntA==/base.apk: Dalvik cache directory does not exist
+12-20 05:33:05.399   533   565 I ActivityTaskManager: Displayed dev.idroid.panel/.SetupActivity: +1s298ms
+12-20 05:33:05.864   533   846 W InputManager-JNI: Input channel object 'bd9b7b Splash Screen dev.idroid.panel (client)' was disposed without first being removed with the input manager!

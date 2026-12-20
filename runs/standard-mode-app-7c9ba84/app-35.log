@@ -1,0 +1,75 @@
+crw-rw---- 1 root kvm 10, 232 Dec 20 05:29 /dev/kvm
+crw-rw-rw- 1 root kvm 10, 232 Dec 20 05:30 /dev/kvm
+yes: standard output: Broken pipe
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
+Auto-selecting single ABI x86_64
+Available Android Virtual Devices:
+    Name: t
+  Device: pixel_6 (Google)
+    Path: /home/runner/.android/avd/t.avd
+  Target: Google APIs (Google Inc.)
+          Based on: Android API 35 Tag/ABI: google_apis/x86_64
+  Sdcard: 512 MB
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+x86_64,arm64-v8a
+ok      installs
+ok      is not debuggable
+ok      a fresh install opens
+ok      the setup guide is in front
+ok      nothing asks for developer tools
+ok      opens with every permission
+ok      opens with every permission taken away
+ok      opens after an update
+done
+== emulator.log (tail)
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fcdcf201000 as it is in the protected range from 0x7fcd0f200000 to 0x7fcdcf400000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2284/jwks/91e48c5f-633c-4ea3-a555-51cf32f17521/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2284/jwks/91e48c5f-633c-4ea3-a555-51cf32f17521 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2284.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 59226 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+== logcat (app and crashes)
+12-20 05:32:38.589   566  2212 I ActivityTaskManager: START u0 {cmp=dev.idroid.panel/.SetupActivity} with LAUNCH_MULTIPLE from uid 10209 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-20 05:32:38.594   963  1023 V WindowManagerShell: Transition requested (#26): android.os.BinderProxy@be7270c TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.idroid.panel/.MainActivity } baseActivity=ComponentInfo{dev.idroid.panel/dev.idroid.panel.MainActivity} topActivity=ComponentInfo{dev.idroid.panel/dev.idroid.panel.SetupActivity} origActivity=null realActivity=ComponentInfo{dev.idroid.panel/dev.idroid.panel.MainActivity} numActivities=2 lastActiveTime=103976 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e997855} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{c0526a dev.idroid.panel.SetupActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 26 }
+12-20 05:32:38.771   566   682 D CoreBackPreview: Window{814317a u0 dev.idroid.panel/dev.idroid.panel.SetupActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@27b11ee, mPriority=-1, mIsAnimationCallback=false}
+12-20 05:32:38.801  1566  4202 W SQLiteLog: (28) double-quoted string literal: "dev.idroid.panel"
+12-20 05:32:39.022  1311  4227 I FontLog : Package dev.idroid.panel has no metadata [CONTEXT service_id=132 ]
+12-20 05:32:39.412   566   590 W system_server: Failed to determine oat file name for dex location /data/app/~~p2MCdwa5UCL_EO8akLDVgA==/dev.idroid.panel-rS4GHHv5Sdgpz0QTXufsgg==/base.apk: Dalvik cache directory does not exist
+12-20 05:32:39.413   566   590 W ziparchive: Unable to open '/data/app/~~p2MCdwa5UCL_EO8akLDVgA==/dev.idroid.panel-rS4GHHv5Sdgpz0QTXufsgg==/base.dm': No such file or directory
+12-20 05:32:39.414   566   590 I ActivityTaskManager: Displayed dev.idroid.panel/.SetupActivity for user 0: +1s882ms
+12-20 05:32:39.422   963  1023 V WindowManagerShell: onTransitionReady (#26) android.os.BinderProxy@be7270c: {id=26 t=OPEN f=0x0 trk=0 opt={t=FROM_STYLE} r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{33f9f40 u0 dev.idroid.panel/.SetupActivity)/@0x2fb935b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1 bc=fff2f2f7 component=dev.idroid.panel/.SetupActivity},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{9a1a07d u0 dev.idroid.panel/.MainActivity)/@0xf65a7f8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 bc=fff2f2f7 component=dev.idroid.panel/.MainActivity}]}
+12-20 05:32:39.423   963  1023 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=26 t=OPEN f=0x0 trk=0 opt={t=FROM_STYLE} r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{33f9f40 u0 dev.idroid.panel/.SetupActivity)/@0x2fb935b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1 bc=fff2f2f7 component=dev.idroid.panel/.SetupActivity},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{9a1a07d u0 dev.idroid.panel/.MainActivity)/@0xf65a7f8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 bc=fff2f2f7 component=dev.idroid.panel/.MainActivity}]}
+12-20 05:32:39.423   963  1023 V WindowManagerShell: start default transition animation, info = {id=26 t=OPEN f=0x0 trk=0 opt={t=FROM_STYLE} r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{33f9f40 u0 dev.idroid.panel/.SetupActivity)/@0x2fb935b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1 bc=fff2f2f7 component=dev.idroid.panel/.SetupActivity},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{9a1a07d u0 dev.idroid.panel/.MainActivity)/@0xf65a7f8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 bc=fff2f2f7 component=dev.idroid.panel/.MainActivity}]}
+12-20 05:32:39.485   566   590 V WindowManager: Sent Transition (#26) createdAt=12-20 05:32:38.524 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.idroid.panel/.MainActivity } baseActivity=ComponentInfo{dev.idroid.panel/dev.idroid.panel.MainActivity} topActivity=ComponentInfo{dev.idroid.panel/dev.idroid.panel.SetupActivity} origActivity=null realActivity=ComponentInfo{dev.idroid.panel/dev.idroid.panel.MainActivity} numActivities=2 lastActiveTime=103976 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{701dd6b Task{6659b72 #11 type=standard A=10209:dev.idroid.panel}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{52a23a9 dev.idroid.panel.SetupActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 26 }
+12-20 05:32:39.485   566   590 V WindowManager:         {null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{33f9f40 u0 dev.idroid.panel/.SetupActivity)/@0xaf73073 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1 bc=fff2f2f7 component=dev.idroid.panel/.SetupActivity},
+12-20 05:32:39.485   566   590 V WindowManager:         {null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{9a1a07d u0 dev.idroid.panel/.MainActivity)/@0x69254e2 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 bc=fff2f2f7 component=dev.idroid.panel/.MainActivity}
+12-20 05:32:39.830  4187  4285 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=dev.idroid.panel
+12-20 05:32:40.455   566  2571 D ShortcutService: Getting shortcuts for launcher= com.google.android.asuser=0 pkg=dev.idroid.panel
+12-20 05:32:40.562   566  1988 D CoreBackPreview: Window{333b8f4 u0 dev.idroid.panel/dev.idroid.panel.SetupActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@99c29c2, mPriority=-1, mIsAnimationCallback=false}
+12-20 05:32:40.626   566  2571 D ShortcutService: Getting shortcuts for launcher= com.google.android.asuser=0 pkg=dev.idroid.panel
+12-20 05:32:41.213   566  2063 W InputManager-JNI: Input channel object '8166570 Splash Screen dev.idroid.panel (client)' was disposed without first being removed with the input manager!
