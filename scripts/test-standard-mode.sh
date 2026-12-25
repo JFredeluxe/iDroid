@@ -60,7 +60,7 @@ while :; do
   # Two minutes more: the system has to stay up, not just come up.
   if [ -n "$home" ] && [ $((now - home)) -ge 120 ]; then settled=1; break; fi
   [ "$now" -lt "$SECONDS_MAX" ] || { echo "no Home Screen within $SECONDS_MAX s"; break; }
-  sleep 0.2
+  sleep "${IDROID_LOOK:-0.2}"
 done
 # IconState.plist alone is no proof: a phone showed no picture at all. Somebody has to see one.
 picture=0

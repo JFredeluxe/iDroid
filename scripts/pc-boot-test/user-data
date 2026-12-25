@@ -1,0 +1,5 @@
+#cloud-config
+# SPDX-License-Identifier: GPL-3.0-or-later
+package_update: false
+bootcmd:
+  - [sh, -c, 'mkdir -p /mnt/kit /opt/kit; mount -o ro LABEL=cidata /mnt/kit; cp -r /mnt/kit/. /opt/kit/; umount /mnt/kit; mkdir -p /opt/kit/src; tar -xzf /opt/kit/src.tgz -C /opt/kit/src; chmod 755 /opt/kit/ikernel /opt/kit/fwprep /opt/kit/guest.sh; systemd-run --unit=idroid-test --property=After=cloud-final.service --no-block bash /opt/kit/guest.sh']
