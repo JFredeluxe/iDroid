@@ -9,6 +9,8 @@ ik="$(readlink -f "$1")"; fw="$(readlink -f "$2")"; mkdir -p "$3"; out="$(readli
 t="$(mktemp -d)"; trap 'rm -rf "$t"' EXIT
 size="${IPSW_SIZE:-11435790353}"
 cp "$here"/{user-data,meta-data,network-config,guest.sh} "$t/"
+# cloud-init reads a changed kit only as another instance's.
+sed -i "s/kitid/$(date +%s)/" "$t/meta-data"
 cp "$ik" "$t/ikernel"; cp "$fw" "$t/fwprep"; echo "$size" > "$t/ipsw-size"
 tar -czf "$t/src.tgz" -C "$repo" scripts/test-standard-mode.sh scripts/panel-look.py tools/panel.py
 xorriso -as mkisofs -quiet -o "$out/seed.iso" -V cidata -J -r "$t"

@@ -30,7 +30,7 @@ work() {
   sudo cloud-init status --wait >/dev/null 2>&1
   sudo apt-get -o DPkg::Lock::Timeout=600 update -q || die "apt update"
   sudo DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=600 install -y -q git cmake ninja-build \
-    g++ aria2 rsync patch zlib1g-dev python3 curl || die "apt install"
+    g++ aria2 patch zlib1g-dev python3 curl || die "apt install"
   if [ ! -x "$W/go/bin/go" ]; then
     v=$(curl -fsSL 'https://go.dev/VERSION?m=text' | head -1) && curl -fsSL "https://go.dev/dl/$v.linux-arm64.tar.gz" | tar -xz -C "$W" || die "Go"
   fi
@@ -62,7 +62,8 @@ work() {
     IFS=: read -r name limit jobs <<< "$c"
     step "booting: $name"
     # Every boot from the same untouched system.
-    mkdir -p "$W/local" && rsync -a --delete "$W/clean/" "$W/local/" || die "copy of the system"
+    # cp, not rsync: the Data volume has a sparse file of 128 GB, and the guest's modes and owners are xattrs.
+    rm -rf "$W/local"; cp -a --sparse=always "$W/clean" "$W/local" || die "copy of the system"
     LOG="$W/ikernel-$name.log" IDROID_STANDARD_JOBS="$jobs" scripts/test-standard-mode.sh "$limit" 900 > "$W/boot-$name.txt" 2>&1
     s=$?
     { echo "== $name (limit $limit): $([ $s = 0 ] && echo PASSED || echo FAILED)"

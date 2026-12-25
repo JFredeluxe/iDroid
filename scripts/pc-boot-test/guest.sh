@@ -35,7 +35,8 @@ for c in full:0: ui28:28:ui,noappex shell28:28:shell,noappex core28:28:core,noap
   IFS=: read -r name limit jobs <<< "$c"
   [ ! -f "$W/done-$name" ] || continue
   say "booting iOS: $name (up to $((limit_s / 60)) min)"
-  mkdir -p $W/local && rsync -a --delete $W/clean/ $W/local/ || end "FAILED: copy of the system"
+  # cp, not rsync: the Data volume has a sparse file of 128 GB, and the guest's modes and owners are xattrs.
+  rm -rf $W/local; cp -a --sparse=always $W/clean $W/local 2> $W/copy.log || end "FAILED: copy of the system: $(tail -n 1 $W/copy.log) $(df -h / | tail -n 1)"
   LOG=$W/ikernel-$name.log IDROID_LOOK=3 IDROID_STANDARD_JOBS=$jobs $K/src/scripts/test-standard-mode.sh "$limit" $limit_s > $W/boot-$name.txt 2>&1 \
     && r=PASSED || r=FAILED
   say "RESULT $name: $r. $(grep -aE '^(Home Screen|no Home|limit |ended for|picture:|launchd ended|no picture)' $W/boot-$name.txt | tr '\n' ';')"
@@ -45,4 +46,5 @@ for c in full:0: ui28:28:ui,noappex shell28:28:shell,noappex core28:28:core,noap
   [ "$name" != full ] || [ -z "$home" ] || limit_s=$((home * 3 > 1200 ? home * 3 : 1200))
   touch "$W/done-$name"
 done
+rm -rf $W/local; fstrim / 2>/dev/null
 end "ALL DONE"
