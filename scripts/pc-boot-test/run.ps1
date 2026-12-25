@@ -63,9 +63,11 @@ try {
   $a = @('-M', 'virt,gic-version=3', '-cpu', 'neoverse-n1', '-accel', 'tcg,thread=multi,tb-size=1024',
     '-smp', [math]::Max(4, [math]::Min(8, $cores)), '-m', "${mem}G", '-bios', "`"$($fw.FullName)`"",
     '-drive', 'file=disk.qcow2,if=virtio,cache=unsafe,discard=unmap', '-drive', 'file=ios.ipsw,if=virtio,format=raw,readonly=on',
-    '-drive', 'file=seed.iso,if=virtio,format=raw,readonly=on', '-nic', 'none',
+    '-drive', 'file=seed.iso,if=virtio,format=raw,readonly=on', '-nic', 'user,model=virtio-net-pci',
     '-device', 'virtio-serial-pci', '-chardev', 'file,id=l,path=logs.txt,append=on', '-device', 'virtserialport,chardev=l,name=logs',
     '-display', 'none', '-monitor', 'none', '-serial', 'file:results.txt')
+  # A run that failed left its lines here: only this one's count.
+  if (Test-Path results.txt) { Move-Item -Force results.txt results-before.txt }
   Say 'running. This takes hours: leave this window open and the PC awake.'
   $p = Start-Process -FilePath "$q\qemu-system-aarch64.exe" -ArgumentList $a -WorkingDirectory $d -PassThru -NoNewWindow -RedirectStandardError 'qemu-errors.txt'
   $null = $p.Handle

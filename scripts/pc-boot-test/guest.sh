@@ -11,11 +11,17 @@ logs() { { echo "##### $1"; tail -c "${3:-400000}" "$2"; echo; } > /dev/virtio-p
 end() { say "$1"; sync; sleep 3; poweroff; exit; }
 size="$(cat $K/ipsw-size)"
 say "started: $(uname -r), $(nproc) CPUs, $(free -g | awk '/Mem:/{print $2}') GB"
+if [ ! -f $W/swap ]; then fallocate -l 8G $W/swap && chmod 600 $W/swap && mkswap -q $W/swap; fi
+swapon $W/swap 2>/dev/null || say "no swap"
 export IKERNEL=$K/ikernel FWPREP=$K/fwprep IDROID_LOCAL_DIR=$W/local
 if [ ! -f $W/clean/.done ]; then
-  say "copying iOS in"
-  head -c "$size" /dev/vdb > $W/fw.ipsw && [ "$(stat -c %s $W/fw.ipsw)" = "$size" ] || end "FAILED: the iOS file could not be read"
-  say "installing iOS (the long part)"
+  if [ "$(stat -c %s $W/fw.ipsw 2>/dev/null)" != "$size" ]; then say "copying iOS in"; head -c "$size" /dev/vdb > $W/fw.ipsw; fi
+  [ "$(stat -c %s $W/fw.ipsw)" = "$size" ] || end "FAILED: the iOS file could not be read"
+  # The images are encrypted: fwprep asks Apple for each one's key as it goes.
+  keys=wkms-public.apple.com
+  for _ in $(seq 60); do timeout 20 bash -c "exec 3<>/dev/tcp/$keys/443" 2>/dev/null && break; sleep 5; done
+  timeout 20 bash -c "exec 3<>/dev/tcp/$keys/443" 2>/dev/null || end "FAILED: no internet in the emulator: $(ip -br addr | tr '\n' ';')"
+  say "internet works; installing iOS (the long part)"
   rm -rf $W/clean; mkdir -p $W/clean
   ( while sleep 300; do say "still installing: $(tail -c 300 $W/install.log | tr '\r' '\n' | tail -n 1 | cut -c1-120)"; done ) & beat=$!
   $FWPREP install -local-ipsw -firmware $W/clean/firmware -root $W/clean/root -ikernel $IKERNEL < $W/fw.ipsw > $W/install.log 2>&1
