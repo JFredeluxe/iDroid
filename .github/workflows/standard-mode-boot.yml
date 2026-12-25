@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # The quick half of Standard mode's tests (docs/standard-mode.md): builds ikernel alone and boots iOS
-# under --process-limit with four settings at once on arm64 runners, asking for the Home Screen, and writes
+# under --process-limit with several sets of launchd jobs at once on arm64 runners, asking for the Home Screen, and writes
 # the console output to the branch ci-results (scripts/ci-report.sh). standard-mode.yml is the whole
 # of it (the tests, the APK, the emulators) and takes an hour; this one takes a third of that.
 # The firmware is made from Apple's servers, as test.yml's guest job does, and nothing of it is kept:
@@ -16,6 +16,7 @@ on:
       - 'tools/fwprep/**'
       - 'scripts/test-standard-mode.sh'
       - 'scripts/ci-report.sh'
+      - 'scripts/panel-look.py'
       - '.github/workflows/standard-mode-boot.yml'
   workflow_dispatch:
 
@@ -60,16 +61,21 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      # The policy (kernel/budget.h, Policy) in four ways at once: the failures of a boot say which.
+      # Sets of jobs (tools/fwprep/standard_jobs.go): at 200 places, how many processes each comes
+      # to by itself; at 28, whether it starts within them. full: no limit, what to compare with.
       matrix:
         include:
-          - {name: v1, limit: 40, budget: 'age=6000,idle=3000,pin=2'}
-          - {name: v2, limit: 64, budget: 'age=6000,idle=3000,pin=2'}
-          - {name: v3, limit: 100, budget: 'age=6000,idle=3000,pin=2'}
-          - {name: v4, limit: 160, budget: 'age=6000,idle=3000,pin=2'}
+          - {name: full, limit: 0, jobs: ''}
+          - {name: core200, limit: 200, jobs: 'core'}
+          - {name: core28, limit: 28, jobs: 'core'}
+          - {name: shell200, limit: 200, jobs: 'shell'}
+          - {name: shell28, limit: 28, jobs: 'shell'}
+          - {name: shellnx28, limit: 28, jobs: 'shell,noappex'}
+          - {name: ui200, limit: 200, jobs: 'ui'}
+          - {name: uinx28, limit: 28, jobs: 'ui,noappex'}
     env:
       IDROID_LOCAL_DIR: ${{ github.workspace }}/work/local
-      IDROID_BUDGET: ${{ matrix.budget }}
+      IDROID_STANDARD_JOBS: ${{ matrix.jobs }}
       CI_LOG: /tmp/ci-logs/boot-${{ matrix.name }}.log
     steps:
       - run: mkdir -p /tmp/ci-logs
@@ -97,7 +103,7 @@ jobs:
             rm -f "$IDROID_LOCAL_DIR/fw.ipsw"
           } 2>&1 | tee -a "$CI_LOG"
       - name: Boot at the limit
-        run: LOG="$RUNNER_TEMP/boot.log" scripts/test-standard-mode.sh "${{ matrix.limit }}" 600 2>&1 | tee -a "$CI_LOG"
+        run: LOG="$RUNNER_TEMP/boot.log" scripts/test-standard-mode.sh "${{ matrix.limit }}" 420 2>&1 | tee -a "$CI_LOG"
       - uses: actions/upload-artifact@v7
         if: always()
         with:

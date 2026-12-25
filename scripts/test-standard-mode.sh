@@ -20,6 +20,9 @@ ICONS="$D/root/private/var/mobile/Library/SpringBoard/IconState.plist"
 [ -x "$D/root/sbin/launchd" ] || [ -f "$D/root/sbin/launchd" ] || { echo "no firmware in $D/root" >&2; exit 2; }
 MODE=standard
 [ "$LIMIT" -gt 0 ] || MODE=full
+PORT="${IDROID_PANEL_PORT:-27042}"
+export IDROID_PANEL_PORT="$PORT"
+echo "jobs: ${IDROID_STANDARD_JOBS:-(all)}"
 "$FWPREP" job -root "$D/root" -processes "$MODE" || { echo "fwprep job failed" >&2; exit 2; }
 rm -f "$ICONS"
 IKERNEL="$(readlink -f "$IKERNEL")"
@@ -35,7 +38,7 @@ end_all() {
 }
 [ -z "$(guests)" ] || { echo "an ikernel runs already" >&2; exit 2; }
 # CA_DISABLE_ASYNCHRONOUS: as the app passes it where iOS is drawn on the CPU (Kernel.java).
-setsid "$IKERNEL" --root "$D/root" --panel-port 0 --system-env CA_DISABLE_ASYNCHRONOUS=1 \
+setsid "$IKERNEL" --root "$D/root" --panel-port "$PORT" --system-env CA_DISABLE_ASYNCHRONOUS=1 \
   --process-limit "$LIMIT" /sbin/launchd > "$LOG" 2>&1 &
 BOOT=$!
 trap end_all EXIT INT TERM
@@ -59,6 +62,9 @@ while :; do
   [ "$now" -lt "$SECONDS_MAX" ] || { echo "no Home Screen within $SECONDS_MAX s"; break; }
   sleep 0.2
 done
+# IconState.plist alone is no proof: a phone showed no picture at all. Somebody has to see one.
+picture=0
+python3 scripts/panel-look.py && picture=1
 echo "limit $LIMIT: at most $peak processes in $looks looks"
 echo "ended for room: $(grep -ac 'ended for room' "$LOG"), refused: $(grep -ac 'no room for another process' "$LOG")"
 echo "most often ended:"
@@ -69,7 +75,8 @@ grep -a 'ikernel: budget:' "$LOG" | tail -2
 echo "running at the end:"
 for p in $(guests); do ps -o pid=,etimes=,time=,rss=,stat= -p "$p"; done
 fail=0
-[ "$settled" = 1 ] || fail=1
+[ "$settled" = 1 ] || { echo "did not settle on the Home Screen"; fail=1; }
+[ "$picture" = 1 ] || { echo "no picture on the panel"; fail=1; }
 # ikernel's own check of an executable is a helper process for a moment, outside its count.
 [ "$LIMIT" -le 0 ] || [ "$peak" -le $((LIMIT + 2)) ] || { echo "more processes than the limit and its helpers"; fail=1; }
 [ "$fail" = 0 ] && echo "ok: standard mode" || { echo "FAILED: standard mode"; tail -60 "$LOG"; }

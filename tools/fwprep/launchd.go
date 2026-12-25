@@ -576,6 +576,9 @@ func launchdPruneStamp(root string) string {
 	}
 	if standardMode(root) {
 		stamp += "-standard"
+		if spec := standardJobSpec(); spec != "" {
+			stamp += "-" + spec
+		}
 	}
 	return stamp + "\n"
 }
@@ -674,6 +677,7 @@ func pruneLaunchdCache(root string) error {
 	pruneLaunchdDocWith(doc, watch, appCryptex)
 	if standardMode(root) {
 		standardLaunchdDoc(doc)
+		standardKeepJobs(doc, standardJobSpec())
 	}
 	if jobs, ok := doc["LaunchDaemons"].(map[string]any); origErr == nil && !watch && (!ok || !hasNativeJobs(jobs)) {
 		return fmt.Errorf("launchd.plist.orig has no usable LaunchDaemons after pruning; restore the matching firmware's original and retry")
