@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""Says whether ikernel's panel shows a picture, and roughly what, without keeping the picture:
+"""Says whether ikernel's panel shows a picture, and roughly what, without keeping the picture itself:
 the share of lit pixels, how many colours, and a coarse map of brightness (0 dark to 9 bright).
 Exit status 0: a picture; 1: a black or plain one; 2: no frame at all."""
 import os
